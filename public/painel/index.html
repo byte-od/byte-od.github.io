@@ -469,7 +469,7 @@
         </div>
         <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3">
           <div id="kpi4Label" class="text-xs text-[var(--muted-foreground)]">Placar nos Benchmarks</div>
-          <div class="text-lg font-bold tabular-nums mt-0.5 leading-snug" id="scoreSummary">1 Isolada (Sint.) &middot; 13 Pareto &middot; 3 Mercado</div>
+          <div class="text-lg font-bold tabular-nums mt-0.5 leading-snug" id="scoreSummary">1 Isolada (Sint. Estresse) &middot; 13 Pareto &middot; 3 Mercado</div>
           <div id="kpi4Sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">Calculado ao vivo &middot; Real vs. Sint&eacute;tico</div>
         </div>
       </div>
@@ -895,18 +895,18 @@
     const BENCH_ITEMS = [
       {
         id: "sol1",
-        tag: "Solução 1 · Sintético + Real",
+        tag: "Solução 1 · Sintético (Estresse Extremo) + Real",
         name: "Tabelas Multi-Escala (SC2DSCAR v3 + .scar v6 1D)",
         plain: "Comprime tabelas onde uma linha tem números minúsculos e outra tem números gigantes, sem que o gigante esmague o minúsculo.",
-        benchmark: "[Sintético] Matriz 18 décadas [32×77] (1e-12 vs 1e+6) · [Real] Tohoku 1D & Spitzer",
+        benchmark: "[Sintético · Estresse Extremo] Matriz 18 décadas [32×77] (1e-12 vs 1e+6) · [Real] Tohoku 1D & Spitzer",
         winnerKey: "win",
-        winnerLabel: "ScarCodec (Sintético 18 Décadas)",
-        summary: "Na bancada sintética multi-década (sem normalização externa), preserva a linha fraca (1,53% erro) enquanto concorrentes zeram ou contaminam em 10^11×–10^14×.",
+        winnerLabel: "ScarCodec (Sintético · Estresse Extremo 18 Décadas)",
+        summary: "No teste de estresse extremo multi-década (sem normalização externa), preserva a linha fraca (1,53% erro) enquanto concorrentes zeram ou contaminam em 10^11×–10^14×.",
         details: {
           analogy: "Imagine guardar na mesma tabela o peso de uma formiga (1e-12) e o de um porta-aviões (1e+6). Os concorrentes calibram tudo pelo porta-aviões e destroem a formiga; a equilibração do ScarCodec calibra cada linha e coluna separadamente.",
           plainWhy: "Cada linha recebe sua própria régua de escala em precisão dupla antes de comprimir, evitando que números enormes vazem sobre linhas minúsculas. Ressalva: em imagens 2D normais (Spitzer real), a Solução 2 (v2) é bem melhor que a v3.",
           numbers: [
-            "[Sintético] Matriz [32×77] 18 décadas (sem pré-normalização externa): ScarCodec SC2DSCAR v3 (3,67×, 0-malloc no hot path) = erro relativo 1,53% na linha 1e-12.",
+            "[Sintético · Estresse Extremo] Matriz [32×77] 18 décadas (sem pré-normalização externa): ScarCodec SC2DSCAR v3 (3,67×, 0-malloc no hot path) = erro relativo 1,53% na linha 1e-12.",
             "ZFP 1.0.1 (3,50×): erro relativo de 6,39 × 10^14 (valor salta para 2.176 em vez de 1e-12).",
             "SPERR 0.8.5 (3,62×): erro relativo de 2,89 × 10^11 (wavelet vaza 0,626 sobre 1e-12).",
             "SZ3 3.4.0 (3,68×): erro relativo de 100% (zera toda a linha 1e-12).",
@@ -1062,10 +1062,10 @@
       },
       {
         id: "sol6b",
-        tag: "Solução 6B · Real + Sintético",
+        tag: "Solução 6B · Real + Sintético (Microbenchmark)",
         name: "Arritmias em Holter + Cartucho em Disco (.uscar v2) + Wipe 0x00",
         plain: "Quando a memória rápida enche, salva anomalias em cartuchos no disco, sabe dizer 'não sei' (0x00) e sobrescreve um dado específico em microssegundos.",
-        benchmark: "[Real] MIT-BIH 119 (444 PVCs) + [Sintético] Dreno .uscar v2 RRR & Wipe 0x00 (mmap RAM)",
+        benchmark: "[Real] MIT-BIH 119 (444 PVCs) + [Sintético · Microbenchmark] Dreno .uscar v2 RRR & Wipe 0x00 (mmap RAM)",
         winnerKey: "split",
         winnerLabel: "Pareto: FD em Cos Denso · ScarCodec/SCache em Timestamps/Disco/Wipe",
         summary: "No MIT-BIH estacionário o FD lidera em cosseno (0,9952 vs 0,9766), mas só esta arquitetura retém timestamps (7,58 µs), drena para disco (cos 1,000) e apaga via 0x00 (GDPR) + CRC32 em 49,0 µs (mediana, RAM).",
@@ -1074,18 +1074,18 @@
           plainWhy: "Cartuchos separados permitem consultar eventos arquivados e sobrescrever um registro com zeros (0x00) mantendo integridade verificada por CRC32. Atenção: CRC32 não é criptografia contra hackers, e os 49,0 µs são em memória RAM mapeada (sem fsync forçado no SSD).",
           numbers: [
             "[Real] MIT-BIH 119 (444 PVCs .atr, dropout canal V1): FD = 0,9952 (0 timestamps) | SCache Tsallis-1.5 = 0,9766 | Biortogonal = 0,9092 (7,58 µs/query, delta = 0 B).",
-            "[Sintético] .uscar v2 Online RRR Drain (d=16, 16 slots): recall de anomalia evictada no disco = cos 1,0000 | abstenção fora do cone = 0,0 exato.",
-            "[Sintético] Wipe GDPR 0x00 (uscar_v2_wipe_gdpr_0x00 em mmap RAM, sem fsync/SSD TRIM): mediana 49,0 µs (25 rodadas, IQR 2,0 µs, faixa 47,0–52,0 µs) com integridade CRC32 verificada (CRC_OK — não-criptográfica)."
+            "[Sintético · Microbenchmark] .uscar v2 Online RRR Drain (d=16, 16 slots): recall de anomalia evictada no disco = cos 1,0000 | abstenção fora do cone = 0,0 exato.",
+            "[Sintético · Microbenchmark] Wipe GDPR 0x00 (uscar_v2_wipe_gdpr_0x00 em mmap RAM, sem fsync/SSD TRIM): mediana 49,0 µs (25 rodadas, IQR 2,0 µs, faixa 47,0–52,0 µs) com integridade CRC32 verificada (CRC_OK — não-criptográfica)."
           ],
           why: "Cartuchos modulares mmap com índices Gosset E8, sobrescrita determinística memset(0) + atualização local Cholesky/polos duais + CRC32 GF(2)."
         }
       },
       {
         id: "sol7",
-        tag: "Solução 7 · Real + Sintético",
+        tag: "Solução 7 · Real + Sintético (Estresse / Injeção)",
         name: "Limpeza Oblíqua de Interferência (Behrens–Scharf + Branch C Fail-Safe + Metal)",
         plain: "Remove interferências muito mais fortes que o sinal (como ruído sísmico em ondas gravitacionais) sem apagar o sinal verdadeiro, com trava de segurança contra explosão de ruído.",
-        benchmark: "[Real] LIGO GW150914 (H1 + L1) · [Sintético] RFI -60 dB & Branch C Fail-Safe · CPU vs Metal no mesmo tensor (LIGO 256×512, rank 32)",
+        benchmark: "[Real] LIGO GW150914 (H1 + L1) · [Sintético · Estresse / Injeção] RFI -60 dB & Branch C Fail-Safe · CPU vs Metal no mesmo tensor (LIGO 256×512, rank 32)",
         winnerKey: "split",
         winnerLabel: "Pareto: Pré-Filtro Essencial · SZ3/SPERR após Limpeza",
         summary: "Sem Behrens–Scharf TODOS os 4 codecs falham no LIGO H1 e L1; com ele todos recuperam (SZ3/SPERR lideram pós-limpeza). Branch C trava explosão de ganho (0% amplificação) e o projetor no Metal é 2,4× mais rápido que na CPU (mesmo tensor e posto).",
@@ -1095,8 +1095,8 @@
           numbers: [
             "[Real] LIGO H1 (10,4×): Sem Behrens, TODOS falham (-0,015 a +0,118). Com Behrens: Scar VQ4 = 0,781 vs. ZFP 0,728 vs. SPERR 0,786 vs. SZ3 0,809 (sem comparar contra passa-banda/whitening LIGO padrão).",
             "[Real] LIGO L1 (10,4×): Sem Behrens, TODOS falham (-0,143 a +0,088). Com Behrens: Scar VQ4 = 0,729 (+0,086 sobre ZFP 0,643) vs. SZ3 0,741 vs. SPERR 0,764.",
-            "[Sintético rank-1, direção u_s conhecida] RFI -60 dB (1.000× jammer a 31,8°): Behrens P_biorth = 100,0% (cos 0,99999) vs. Ortogonal P_perp = 27,7% vs. Nita–Gary SK (1-canal pós-beam) = 0,0018.",
-            "[Sintético] Branch C Fail-Safe (sinal desejado 100× na calibração): jammer_amp_ratio = 1,0000× (0% amplificação) e ganho térmico = 1,00× (impede explosão de 24,3×).",
+            "[Sintético · Estresse / Injeção rank-1, u_s conhecido] RFI -60 dB (1.000× jammer a 31,8°): Behrens P_biorth = 100,0% (cos 0,99999) vs. Ortogonal P_perp = 27,7% vs. Nita–Gary SK (1-canal pós-beam) = 0,0018.",
+            "[Sintético · Estresse Extremo] Branch C Fail-Safe (sinal desejado 100× na calibração): jammer_amp_ratio = 1,0000× (0% amplificação) e ganho térmico = 1,00× (impede explosão de 24,3×).",
             "Mesmo tensor e posto (LIGO H1 [256×512], Behrens–Scharf rank 32, mediana de 3): CPU C11 = 4,93 ms (107 MB/s) | Apple Metal = 2,07 ms (253 MB/s) → Metal 2,38× mais rápido, cosseno CPU×Metal = 1,000000."
           ],
           why: "Bifurcação fail-safe em 3 ramos (GoldenSlice A, Behrens–Scharf B, Blind OSP C) em aritmética 2^E; CPU e Metal medidos no mesmo tensor e posto."
@@ -1104,20 +1104,20 @@
       },
       {
         id: "sol8",
-        tag: "Solução 8 · Real + Sintético",
+        tag: "Solução 8 · Real + Sintético (Estresse & Controle Negativo)",
         name: "DSP Sísmico (STA/LTA), PDE Burgers 2D & Caixa-Preta 50k",
         plain: "Preserva alertas de terremoto (Tohoku Mw 9.1), mede com honestidade ondas lisas (Burgers 2D) e demonstra caixas-pretas que não apagam falhas antigas.",
-        benchmark: "[Real] Tohoku STA/LTA · [Sintético] PDE Burgers 2D [256×256] & Caixa-Preta 50.000 frames",
+        benchmark: "[Real] Tohoku STA/LTA · [Sintético · Estresse de Horizonte] Caixa-Preta 50.000 frames & [Sintético · Controle Negativo] PDE Burgers 2D [256×256]",
         winnerKey: "split",
         winnerLabel: "Pareto: SCache na Caixa-Preta 50k · Mercado em Burgers 2D",
-        summary: "Na bancada sintética 50k o SCache retém 4/4 falhas (cos 1,000 na 1ª) vs 0/4 FIFO; em Tohoku STA/LTA o ScarCodec preserva 99,69% do perfil (-65 amostras); em Burgers 2D liso o mercado vence com folga.",
+        summary: "No teste de estresse de horizonte (50k) o SCache retém 4/4 falhas (cos 1,000 na 1ª) vs 0/4 FIFO; em Tohoku STA/LTA o ScarCodec preserva 99,69% do perfil (-65 amostras); no controle negativo Burgers 2D liso o mercado vence com folga.",
         details: {
-          analogy: "Num gravador de voo comum com janela fixa, uma falha ocorrida há dias é sobrescrita por horas de voo tranquilo (0 de 4). O SCache O(1) fixa guarda 4 de 4 sem crescer memória. Já numa onda matemática super lisa sem buracos, os compressores clássicos vencem facilmente.",
+          analogy: "Num gravador de voo comum com janela fixa, uma falha ocorrida há dias é sobrescrita por horas de voo tranquilo (0 de 4). O SCache O(1) guarda 4 de 4 sem crescer memória. Já numa onda matemática super lisa sem buracos, os compressores clássicos vencem facilmente.",
           plainWhy: "A matemática do ScarCodec foi feita para anomalias raras, bordas e heterogeneidade — não para substituir wavelets e transformadas de Fourier em campos perfeitamente suaves.",
           numbers: [
-            "[Sintético] Caixa-Preta 50.000 frames (16 ch, 4 falhas de 81× SNR): SCache O(1) retém 4/4 (1ª falha early_fault_cos = 1,0000, delta = 0 B) vs. referência analítica Ring FIFO-512 = 0/4 retidas.",
+            "[Sintético · Estresse de Horizonte] Caixa-Preta 50.000 frames (16 ch, 4 falhas de 81× SNR): SCache O(1) retém 4/4 (1ª falha early_fault_cos = 1,0000, delta = 0 B) vs. referência analítica Ring FIFO-512 = 0/4 retidas.",
             "[Real] IRIS Tohoku Mw 9.1 STA/LTA (sobre BHZ [112×640] VQ4, sem competidores nesta bancada): correlação do perfil = 0,99687 com deslocamento de gatilho peak_delta = -65 amostras em 71.680.",
-            "[Sintético] PDE Burgers 2D [256×256] (20 passos suaves): ScarCodec VQ4 9,39× (RMSE 0,02028) / E8 14,84× (0,06490) vs. ZFP (0,00052 / 0,00386) e SZ3/SPERR/2D rFFT (0,00000)."
+            "[Sintético · Controle Negativo] PDE Burgers 2D [256×256] (20 passos suaves): ScarCodec VQ4 9,39× (RMSE 0,02028) / E8 14,84× (0,06490) vs. ZFP (0,00052 / 0,00386) e SZ3/SPERR/2D rFFT (0,00000)."
           ],
           why: "Transparência experimental: separa claramente bancada sísmica real de testes controlados sintéticos e expõe a derrota em campos suaves."
         }
@@ -2349,8 +2349,8 @@
     const BENCH_PLAIN = {
       sol1: {
         name: "Tabelas com Números Gigantes e Minúsculos Juntos",
-        benchmark: "Teste controlado com diferença de 1 trilhão de vezes entre linhas + terremoto real (Japão) e telescópio NASA",
-        winnerLabel: "ScarCodec vence (teste controlado)",
+        benchmark: "Teste de estresse extremo (18 ordens de grandeza entre linhas) + terremoto real (Japão) e telescópio NASA",
+        winnerLabel: "ScarCodec vence (estresse extremo)",
         summary: "A linha minúscula permanece praticamente intacta (1,5% de erro) enquanto os líderes de mercado a apagam ou destroem com vazamento."
       },
       sol2a: {
@@ -2710,11 +2710,11 @@
       const cMarket = BENCH_ITEMS.filter(i => i.winnerKey === "market").length;
       document.getElementById("scoreSummary").textContent = isEn
         ? (simpleMode
-            ? `${cWin} Standalone Win · ${cSplit} Pareto Splits · ${cMarket} Market Leads`
-            : `${cWin} Standalone (Synth.) · ${cSplit} Pareto · ${cMarket} Market`)
+            ? `${cWin} Standalone Win (Stress) · ${cSplit} Pareto Splits · ${cMarket} Market Leads`
+            : `${cWin} Standalone (Synth. Stress) · ${cSplit} Pareto · ${cMarket} Market`)
         : (simpleMode
-            ? `${cWin} Vitória Isolada · ${cSplit} Empates Técnicos · ${cMarket} Mercado`
-            : `${cWin} Isolada (Sint.) · ${cSplit} Pareto · ${cMarket} Mercado`);
+            ? `${cWin} Vitória Isolada (Estresse) · ${cSplit} Empates Técnicos · ${cMarket} Mercado`
+            : `${cWin} Isolada (Sint. Estresse) · ${cSplit} Pareto · ${cMarket} Mercado`);
       document.getElementById("benchTabCount").textContent = String(BENCH_ITEMS.length);
 
       const qObj = prepareQuery(searchTerm);
@@ -3361,7 +3361,7 @@
       setText("kpi3Label", "Gates Adversariais (HEAD)", "Adversarial Gates (HEAD)");
       setText("kpi3Val", "47.214 / 0 falhas", "47,214 / 0 failures");
       setText("kpi4Label", "Placar nos Benchmarks", "Benchmark Scoreboard");
-      setText("kpi4Sub", "Calculado ao vivo · Real vs. Sintético", "Live count · Real vs. Synthetic");
+      setText("kpi4Sub", "Calculado ao vivo · Real vs. Sintético (Estresse/Controle)", "Live count · Real vs. Synthetic (Stress/Control)");
 
       setText("tabLbl1", "1. Tabela Consolidada & Benchmarks", "1. Consolidated Benchmarks");
       setText("tabLbl2", "2. Resumo Rápido para Leigos", "2. Plain-Language Guide");
