@@ -52,14 +52,24 @@ type RealWorkbenchSliceKey =
 
 const REAL_SLICE_TOLERANCE_PRESETS: Record<
   RealWorkbenchSliceKey,
-  { min: number; max: number; step: number; defaultEps: number; unit: string; stdPt: string; stdEn: string }
+  {
+    min: number;
+    max: number;
+    step: number;
+    defaultEps: number;
+    unitPt: string;
+    unitEn: string;
+    stdPt: string;
+    stdEn: string;
+  }
 > = {
   ligo_gw150914: {
     min: 1.0e-22,
     max: 1.2e-21,
     step: 0.5e-22,
     defaultEps: 2.5e-22,
-    unit: 'strain',
+    unitPt: 'deformação',
+    unitEn: 'strain',
     stdPt: 'Cota Sub-Chirp Gravitacional LIGO (h ≤ ε)',
     stdEn: 'LIGO Sub-Chirp Gravitational Strain Bound (h ≤ ε)',
   },
@@ -68,7 +78,8 @@ const REAL_SLICE_TOLERANCE_PRESETS: Record<
     max: 0.1,
     step: 0.005,
     defaultEps: 0.05,
-    unit: 'mV',
+    unitPt: 'mV',
+    unitEn: 'mV',
     stdPt: 'Norma Médica IEC 60601-2-47 Holter (±50 µV = 0,050 mV)',
     stdEn: 'IEC 60601-2-47 Clinical Holter Standard (±50 µV = 0.050 mV)',
   },
@@ -77,8 +88,9 @@ const REAL_SLICE_TOLERANCE_PRESETS: Record<
     max: 60000,
     step: 2500,
     defaultEps: 25000,
-    unit: 'counts',
-    stdPt: 'Cota Geofísica de Crista Rayleigh Mw 9.1 (±counts)',
+    unitPt: 'contagens',
+    unitEn: 'counts',
+    stdPt: 'Cota Geofísica de Crista Rayleigh Mw 9.1 (±contagens)',
     stdEn: 'Mw 9.1 Rayleigh Crest Geophysical Bound (±counts)',
   },
   noaa_oisst_gulf_stream: {
@@ -86,7 +98,8 @@ const REAL_SLICE_TOLERANCE_PRESETS: Record<
     max: 0.6,
     step: 0.05,
     defaultEps: 0.3,
-    unit: '°C',
+    unitPt: '°C',
+    unitEn: '°C',
     stdPt: 'Incerteza Radiômetro Satélite NOAA AVHRR (±0,30 °C)',
     stdEn: 'NOAA AVHRR Satellite Radiometer Bound (±0.30 °C)',
   },
@@ -95,13 +108,15 @@ const REAL_SLICE_TOLERANCE_PRESETS: Record<
     max: 200,
     step: 10,
     defaultEps: 50,
-    unit: 'counts',
-    stdPt: 'Fotometria de Raios-X Moles Sco X-1 (±counts)',
+    unitPt: 'contagens',
+    unitEn: 'counts',
+    stdPt: 'Fotometria de Raios-X Moles Sco X-1 (±contagens)',
     stdEn: 'Sco X-1 Soft X-Ray Photometry Bound (±counts)',
   },
 };
 
 export const PhysicalScarLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
+  const locale = lang === 'pt' ? 'pt-BR' : 'en-US';
   const [activeTab, setActiveTab] = useState<ProofTab>('rfi');
   const [selectedArchive, setSelectedArchive] = useState<PublicDatasetKey>('ligo_gw150914');
   const [liveSliceKey, setLiveSliceKey] = useState<RealWorkbenchSliceKey>('ligo_gw150914');
@@ -158,10 +173,13 @@ export const PhysicalScarLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
     async function verifyWebGpuButterfly() {
       const nav = navigator as unknown as { gpu?: any };
       if (!nav.gpu) return;
+      let device: any = null;
+      let gpuBuf: any = null;
+      let readBuf: any = null;
       try {
         const adapter = await nav.gpu.requestAdapter();
         if (!adapter) return;
-        const device = await adapter.requestDevice();
+        device = await adapter.requestDevice();
         // Race-free FWHT-64 butterfly check matching `vq4_equilibrate_fwht64` in `mos_scache_kernels.wgsl`
         const wgslSafe = `
 @group(0) @binding(0) var<storage, read_write> data: array<f32>;
@@ -203,11 +221,11 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
 
         const GPUBufferUsageAny = (window as unknown as { GPUBufferUsage: any }).GPUBufferUsage;
         const GPUMapModeAny = (window as unknown as { GPUMapMode: any }).GPUMapMode;
-        const gpuBuf = device.createBuffer({
+        gpuBuf = device.createBuffer({
           size: 256,
           usage: GPUBufferUsageAny.STORAGE | GPUBufferUsageAny.COPY_DST | GPUBufferUsageAny.COPY_SRC,
         });
-        const readBuf = device.createBuffer({
+        readBuf = device.createBuffer({
           size: 256,
           usage: GPUBufferUsageAny.MAP_READ | GPUBufferUsageAny.COPY_DST,
         });
@@ -240,6 +258,22 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         if (!cancelled) setWebgpuFwhtCosine(cos);
       } catch {
         // Ignore if headless or adapter restricted
+      } finally {
+        try {
+          gpuBuf?.destroy?.();
+        } catch {
+          // ignore
+        }
+        try {
+          readBuf?.destroy?.();
+        } catch {
+          // ignore
+        }
+        try {
+          device?.destroy?.();
+        } catch {
+          // ignore
+        }
       }
     }
     verifyWebGpuButterfly();
@@ -302,7 +336,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
       inspectRow: safeRow,
       inspectBlock: safeBlk,
     });
-  }, [liveSliceKey, liveCodecMode, liveEpsBySlice, liveInspectRow, liveInspectBlk]);
+  }, [activeTab, liveSliceKey, liveCodecMode, liveEpsBySlice, liveInspectRow, liveInspectBlk]);
 
   const o1BlockInspection = useMemo(() => {
     if (!cfdProof) return null;
@@ -408,7 +442,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
       strip,
       '#f59e0b',
       lang === 'pt'
-        ? `3. Quantizador Escalares VLBI 2-Bit Legado -> Saturação ADC (cos = ${rfiProof.vlbi2BitCosine.toFixed(3)})`
+        ? `3. Quantizador Escalar VLBI 2-Bit Legado -> Saturação ADC (cos = ${rfiProof.vlbi2BitCosine.toFixed(3)})`
         : `3. Legacy 2-Bit Scalar VLBI Quantizer -> ADC Saturation (cos = ${rfiProof.vlbi2BitCosine.toFixed(3)})`
     );
     drawStrip(
@@ -478,12 +512,14 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
 
     ctx.fillStyle = '#d4d4d8';
     ctx.font = '11px ui-monospace, SFMono-Regular, monospace';
+    const bbLocale = lang === 'pt' ? 'pt-BR' : 'en-US';
     ctx.fillText(
       lang === 'pt'
-        ? `Linha do Tempo da Missão (${blackboxProof.totalFrames.toLocaleString()} quadros) · Pinos Verdes = 5 Falhas Precoces Retidas no SCache 34.8 KB · Faixa Âmbar = Únicos 256 Quadros Vivos no Buffer Circular`
-        : `Mission Timeline (${blackboxProof.totalFrames.toLocaleString()} frames) · Lime Pins = 5 Early Shocks Retained in 34.8 KB SCache · Amber Zone = Only 256 Frames Alive in Circular Ring`,
+        ? `Missão (${blackboxProof.totalFrames.toLocaleString(bbLocale)} quadros) · Pinos Verdes = 5 Falhas no SCache 34,8 KB · Âmbar = Últimos 256 Quadros no Anel`
+        : `Mission (${blackboxProof.totalFrames.toLocaleString(bbLocale)} frames) · Lime Pins = 5 Faults in 34.8 KB SCache · Amber = Last 256 Frames in Ring`,
       10,
-      14
+      14,
+      w - 20
     );
 
     // Bottom half: Associative Widrow-Hoff W_scar 64-channel fault signature recall
@@ -619,13 +655,14 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         plotCurve(values, '#38bdf8', false, 1.8);
 
         ctx.fillStyle = '#d4d4d8';
-        ctx.font = '11px ui-monospace, SFMono-Regular, monospace';
+        ctx.font = '10.5px ui-monospace, SFMono-Regular, monospace';
         ctx.fillText(
           lang === 'pt'
-            ? `Bloco O(1) [linha=${selectedBlock.row}, cols=${selectedBlock.block * 64}..${selectedBlock.block * 64 + 63}] · Verde=EDP Burgers · Ciano=ScarCodec (${cfdProof.scarBytes} B) · Âmbar=DCT-2D FP16 (${cfdProof.spectralBytes} B)`
-            : `O(1) Block [row=${selectedBlock.row}, cols=${selectedBlock.block * 64}..${selectedBlock.block * 64 + 63}] · Lime=Burgers PDE · Cyan=ScarCodec (${cfdProof.scarBytes} B) · Amber=2D-DCT FP16 (${cfdProof.spectralBytes} B)`,
+            ? `Bloco O(1) [r=${selectedBlock.row}, c=${selectedBlock.block * 64}..${selectedBlock.block * 64 + 63}] · Verde=EDP · Ciano=Scar (${cfdProof.scarBytes} B) · Âmbar=DCT (${cfdProof.spectralBytes} B)`
+            : `O(1) Blk [r=${selectedBlock.row}, c=${selectedBlock.block * 64}..${selectedBlock.block * 64 + 63}] · Lime=PDE · Cyan=Scar (${cfdProof.scarBytes} B) · Amber=DCT (${cfdProof.spectralBytes} B)`,
           10,
-          16
+          16,
+          w - 20
         );
       }
     }
@@ -699,7 +736,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         key: 'rosat_xray' as PublicDatasetKey,
         hdr: ros.hdr_peak_to_median_ratio_x,
         gain: ros.scar_peak_gain_over_rfft_x,
-        label: `ROSAT X-Ray (${ros.scar_peak_gain_over_rfft_x.toFixed(0)}x!)`,
+        label:
+          lang === 'pt'
+            ? `Raios-X ROSAT (${ros.scar_peak_gain_over_rfft_x.toFixed(0)}x!)`
+            : `ROSAT X-Ray (${ros.scar_peak_gain_over_rfft_x.toFixed(0)}x!)`,
       },
       {
         key: 'nasa_spitzer' as PublicDatasetKey,
@@ -740,16 +780,16 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
 
       ctx.fillStyle = active ? '#adff2f' : '#cbd5e1';
       ctx.font = `${active ? 'bold ' : ''}10px ui-monospace, SFMono-Regular, monospace`;
-      const tx = idx >= 2 ? px - 135 : px + 8;
-      const ty = idx === 2 ? py - 9 : idx === 3 ? py + 5 : py + 12;
-      ctx.fillText(pt.label, tx, ty);
+      const tx = idx === 2 ? px - 148 : idx === 3 ? px - 150 : px + 8;
+      const ty = idx === 2 ? py + 15 : idx === 3 ? py - 8 : py + 12;
+      ctx.fillText(pt.label, tx, ty, 146);
     });
 
     ctx.fillStyle = '#71717a';
     ctx.font = '10px ui-monospace, SFMono-Regular, monospace';
     ctx.fillText(
       lang === 'pt'
-        ? 'Eixo X: Contraste Real (11.7x -> 968.9x) · Eixo Y: Redução de Erro no Pico'
+        ? 'Eixo X: Contraste Real (11,7x -> 968,9x) · Eixo Y: Redução de Erro no Pico'
         : 'X-Axis: True Contrast (11.7x -> 968.9x) · Y-Axis: Peak Error Reduction',
       14,
       h - 10
@@ -764,27 +804,37 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
     let rightTitle = '';
     let bars: { label: string; baseText: string; scarText: string; basePct: number; scarPct: number }[] = [];
 
+    const numLoc = lang === 'pt' ? 'pt-BR' : 'en-US';
     if (selectedArchive === 'ligo_gw150914') {
       rightTitle = lang === 'pt' ? 'LIGO GW150914 (Ondas Gravitacionais 10⁻¹⁹)' : 'LIGO GW150914 (Gravitational Waves 10⁻¹⁹)';
       bars = [
         {
           label: lang === 'pt' ? 'Amostras Não-Zero vs Underflow FP16' : 'Non-Zero Samples vs FP16 Underflow',
-          baseText: 'FP16 ingênuo: 0 / 131.072 (0%)',
-          scarText: `Escala 2⁻⁷⁶ sem perdas: 100% viva (${ligo.scar_gosset_e8_compression_x}x E8)`,
+          baseText: lang === 'pt' ? 'FP16 ingênuo: 0 / 131.072 (0%)' : 'Naive FP16: 0 / 131,072 (0%)',
+          scarText:
+            lang === 'pt'
+              ? `Escala 2⁻⁷⁶ sem perdas: 100% viva (${ligo.scar_gosset_e8_compression_x}x E8)`
+              : `Lossless 2⁻⁷⁶ scale: 100% intact (${ligo.scar_gosset_e8_compression_x}x E8)`,
           basePct: 2,
           scarPct: 100,
         },
         {
           label: lang === 'pt' ? 'Recuperação do Chirp de Fusão (t=15,42s)' : 'GW150914 Merger Chirp Recovery (t=15.42s)',
-          baseText: `ZFP bruto cos = ${ligo.unshielded_zfp_merger_chirp_cosine}`,
+          baseText:
+            lang === 'pt'
+              ? `ZFP bruto cos = ${ligo.unshielded_zfp_merger_chirp_cosine}`
+              : `Raw ZFP cos = ${ligo.unshielded_zfp_merger_chirp_cosine}`,
           scarText: `P_⊥ + Scar cos = ${ligo.scar_vq4_whitened_merger_chirp_cosine} (EB: ${ligo.scar_eb_whitened_merger_chirp_cosine})`,
           basePct: 6,
           scarPct: 84.3,
         },
         {
           label: lang === 'pt' ? 'Coincidência H1+L1 (+7,08 ms luz) no SCache' : 'H1+L1 (+7.08 ms light delay) in O(1) SCache',
-          baseText: 'Ring 192 quadros: PERDEU fusão',
-          scarText: 'SCache (Δ=0 B): CAPTUROU fusão [1845..1846]',
+          baseText: lang === 'pt' ? 'Anel 192 quadros: PERDEU fusão' : '192-frame Ring: MISSED merger',
+          scarText:
+            lang === 'pt'
+              ? 'SCache (Δ=0 B): CAPTUROU fusão [1845..1846]'
+              : 'SCache (Δ=0 B): CAPTURED merger [1845..1846]',
           basePct: 4,
           scarPct: 98,
         },
@@ -794,22 +844,28 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
       bars = [
         {
           label: lang === 'pt' ? 'Faixa Dinâmica Real Acima do Teto FP16' : 'Dynamic Range Above FP16 Ceiling (65,504)',
-          baseText: 'FP16 corta 3.059.841 counts!',
-          scarText: `Escala 2¹³ (8192x): HDR ${seis.hdr_dynamic_range_x}x (${seis.scar_vq4_compression_x}x)`,
+          baseText: lang === 'pt' ? 'FP16 corta 3.059.841 contagens!' : 'FP16 clips 3,059,841 counts!',
+          scarText:
+            lang === 'pt'
+              ? `Escala 2¹³ (8192x): HDR ${seis.hdr_dynamic_range_x}x (${seis.scar_vq4_compression_x}x)`
+              : `Lossless 2¹³ (8192x): HDR ${seis.hdr_dynamic_range_x}x (${seis.scar_vq4_compression_x}x)`,
           basePct: 12,
           scarPct: 97,
         },
         {
           label: lang === 'pt' ? 'Erro Global Ondas 3 Eixos vs ZFP Pareado' : 'Global 3-Axis Wavefield RMSE vs ZFP',
-          baseText: `ZFP ${seis.zfp_rmse_counts.toLocaleString()} counts`,
-          scarText: `Scar ${seis.scar_rmse_counts.toLocaleString()} (${seis.scar_global_rmse_gain_over_zfp_x}x↓ · +${seis.scar_snr_gain_over_zfp_db} dB)`,
+          baseText: `ZFP ${seis.zfp_rmse_counts.toLocaleString(numLoc)} ${lang === 'pt' ? 'contagens' : 'counts'}`,
+          scarText: `Scar ${seis.scar_rmse_counts.toLocaleString(numLoc)} (${seis.scar_global_rmse_gain_over_zfp_x}x↓ · +${seis.scar_snr_gain_over_zfp_db} dB)`,
           basePct: 40,
           scarPct: 95,
         },
         {
           label: lang === 'pt' ? 'Chegada Sutil Onda-P Inicial (1 hora SCache)' : 'Subtle Early P-Wave Onset (1-hr SCache)',
-          baseText: 'Ring igual em bytes: PERDEU onda-P',
-          scarText: `SCache retém onda-P · cos 3-eixos = ${seis.p_wave_onset_3axis_cosine_scar}`,
+          baseText: lang === 'pt' ? 'Anel igual em bytes: PERDEU onda-P' : 'Equal-byte Ring: MISSED P-wave',
+          scarText:
+            lang === 'pt'
+              ? `SCache retém onda-P · cos 3-eixos = ${seis.p_wave_onset_3axis_cosine_scar}`
+              : `SCache retains P-wave · 3-axis cos = ${seis.p_wave_onset_3axis_cosine_scar}`,
           basePct: 5,
           scarPct: 99.6,
         },
@@ -826,15 +882,21 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         },
         {
           label: lang === 'pt' ? 'Garantia Médica IEC 60601-2-47 (±50 µV)' : 'IEC 60601-2-47 Ambulatory Bound (±50 µV)',
-          baseText: '0 violações em 1.299.200 amostras!',
-          scarText: `max |erro| = ${(ecg.iec_holter_50uv_bound_mode.measured_max_abs_err_mv * 1000).toFixed(1)} µV (${ecg.iec_holter_50uv_bound_mode.iec_compression_vs_fp32_x}x)`,
+          baseText: lang === 'pt' ? '0 violações em 1.299.200 amostras!' : '0 violations across 1,299,200 samples!',
+          scarText:
+            lang === 'pt'
+              ? `max |erro| = ${(ecg.iec_holter_50uv_bound_mode.measured_max_abs_err_mv * 1000).toFixed(1)} µV (${ecg.iec_holter_50uv_bound_mode.iec_compression_vs_fp32_x}x)`
+              : `max |err| = ${(ecg.iec_holter_50uv_bound_mode.measured_max_abs_err_mv * 1000).toFixed(1)} µV (${ecg.iec_holter_50uv_bound_mode.iec_compression_vs_fp32_x}x)`,
           basePct: 50,
           scarPct: 100,
         },
         {
           label: lang === 'pt' ? 'Eletrodo V1 Desconectado + Retenção PVCs' : 'Lead-V1 Dropout Recall + PVC Retention',
-          baseText: 'Ring FIFO: 0 PVCs pré-horizonte',
-          scarText: `37 PVCs salvos (${ecg.holter_scache_o1_audit.pvc_arrhythmia_slot_purity_pct}%) · V1 cos=${ecg.holter_scache_o1_audit.lead_v1_dropout_pvc_recall_cosine}`,
+          baseText: lang === 'pt' ? 'Anel FIFO: 0 PVCs pré-horizonte' : 'FIFO Ring: 0 pre-horizon PVCs',
+          scarText:
+            lang === 'pt'
+              ? `37 PVCs salvos (${ecg.holter_scache_o1_audit.pvc_arrhythmia_slot_purity_pct}%) · V1 cos=${ecg.holter_scache_o1_audit.lead_v1_dropout_pvc_recall_cosine}`
+              : `37 PVCs kept (${ecg.holter_scache_o1_audit.pvc_arrhythmia_slot_purity_pct}%) · V1 cos=${ecg.holter_scache_o1_audit.lead_v1_dropout_pvc_recall_cosine}`,
           basePct: 3,
           scarPct: 99.2,
         },
@@ -851,15 +913,24 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         },
         {
           label: lang === 'pt' ? 'Pureza Máscara Continental Seca (31,8% Terra)' : 'Dry Continental Mask Purity (31.8% Land)',
-          baseText: `rFFT vaza ${noaa.pure_continent_rows_max_err_c.fp16_2d_rfft} °C na Antártida`,
-          scarText: 'ScarCodec: 0.0000 °C exato nos continentes!',
+          baseText:
+            lang === 'pt'
+              ? `rFFT vaza ${noaa.pure_continent_rows_max_err_c.fp16_2d_rfft} °C na Antártida`
+              : `rFFT leaks ${noaa.pure_continent_rows_max_err_c.fp16_2d_rfft} °C on Antarctica`,
+          scarText:
+            lang === 'pt'
+              ? 'ScarCodec: 0,0000 °C exato nos continentes!'
+              : 'ScarCodec: exact 0.0000 °C on continents!',
           basePct: 24,
           scarPct: 100,
         },
         {
           label: lang === 'pt' ? 'Plugin Nuvem ScarZarrCodec (AVHRR ±0,30 °C)' : 'Cloud ScarZarrCodec (AVHRR ±0.30 °C Bound)',
-          baseText: 'Cota estresse ±0.05 °C: 0 violações',
-          scarText: `±0.30 °C: ${noaa.zarr_avhrr_0p30c_mode.compression_vs_fp32_x}x (0 violações em 777.600 células)`,
+          baseText: lang === 'pt' ? 'Cota ±0,05 °C: 0 violações' : '±0.05 °C bound: 0 violations',
+          scarText:
+            lang === 'pt'
+              ? `±0,30 °C: ${noaa.zarr_avhrr_0p30c_mode.compression_vs_fp32_x}x (0 violações em 777.600 células)`
+              : `±0.30 °C: ${noaa.zarr_avhrr_0p30c_mode.compression_vs_fp32_x}x (0 violations across 777,600 cells)`,
           basePct: 75,
           scarPct: 100,
         },
@@ -870,21 +941,30 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         {
           label: lang === 'pt' ? 'Ultra-Compressão Gosset E8 (1,000 bpw)' : 'Gosset E8 Ultra-Compression (1.000 bpw)',
           baseText: `zlib ${ros.zlib_compression_x}x · VQ4 ${ros.scar_vq4.compression_x}x`,
-          scarText: `Gosset E8 ${ros.scar_gosset_e8_1bpw.compression_x}x (26,9 KB vs 460,8 KB!)`,
+          scarText:
+            lang === 'pt'
+              ? `Gosset E8 ${ros.scar_gosset_e8_1bpw.compression_x}x (26,9 KB vs 460,8 KB)`
+              : `Gosset E8 ${ros.scar_gosset_e8_1bpw.compression_x}x (26.9 KB vs 460.8 KB)`,
           basePct: 14,
           scarPct: 97,
         },
         {
           label: lang === 'pt' ? 'Erro nas 32 Fontes de Raios-X Mais Fortes' : 'Top-32 X-Ray Point-Source Peak Error',
           baseText: `ZFP ${ros.zfp_matched.top32_peak_max_err.toFixed(0)} · rFFT ${ros.fp16_2d_rfft_matched.top32_peak_max_err.toFixed(0)}`,
-          scarText: `Scar ${ros.scar_vq4.top32_peak_max_err.toFixed(1)} (${ros.scar_peak_gain_over_zfp_x}x < ZFP · ${ros.scar_peak_gain_over_rfft_x.toFixed(0)}x < rFFT!)`,
+          scarText: `Scar ${ros.scar_vq4.top32_peak_max_err.toFixed(1)} (${ros.scar_peak_gain_over_zfp_x}x < ZFP · ${ros.scar_peak_gain_over_rfft_x.toFixed(0)}x < rFFT)`,
           basePct: 8,
           scarPct: 99,
         },
         {
           label: lang === 'pt' ? 'Duelo Franco vs FITS fpack (Piso de Alta Taxa)' : 'Candid Audit vs FITS fpack High-Ratio Floor',
-          baseText: `fpack 46 KB: ${ros.fits_fpack_rice_1.top32_peak_max_err} · piso 36 KB: ${ros.fits_fpack_rice_1.high_compression_floor_peak_err}`,
-          scarText: `E8 26,9 KB: ${ros.scar_gosset_e8_1bpw.top32_peak_max_err} (${ros.fits_fpack_rice_1.e8_peak_gain_over_fpack_floor_x}x < piso fpack!)`,
+          baseText:
+            lang === 'pt'
+              ? `fpack 46 KB: ${ros.fits_fpack_rice_1.top32_peak_max_err} · piso 36 KB: ${ros.fits_fpack_rice_1.high_compression_floor_peak_err}`
+              : `fpack 46 KB: ${ros.fits_fpack_rice_1.top32_peak_max_err} · 36 KB floor: ${ros.fits_fpack_rice_1.high_compression_floor_peak_err}`,
+          scarText:
+            lang === 'pt'
+              ? `E8 26,9 KB: ${ros.scar_gosset_e8_1bpw.top32_peak_max_err} (${ros.fits_fpack_rice_1.e8_peak_gain_over_fpack_floor_x}x < piso fpack)`
+              : `E8 26.9 KB: ${ros.scar_gosset_e8_1bpw.top32_peak_max_err} (${ros.fits_fpack_rice_1.e8_peak_gain_over_fpack_floor_x}x < fpack floor)`,
           basePct: 49,
           scarPct: 96,
         },
@@ -902,7 +982,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         {
           label: lang === 'pt' ? 'Fidelidade nas 32 Estrelas Mais Fortes' : 'Top-32 Brightest Stars Fidelity',
           baseText: lang === 'pt' ? 'rFFT perde 53% do brilho' : 'rFFT loses 53% peak flux',
-          scarText: `99.97% (${sp.peak_error_reduction_vs_fp16_rfft_x.toFixed(0)}x < erro!)`,
+          scarText:
+            lang === 'pt'
+              ? `99,97% (${sp.peak_error_reduction_vs_fp16_rfft_x.toFixed(0)}x < erro)`
+              : `99.97% (${sp.peak_error_reduction_vs_fp16_rfft_x.toFixed(0)}x lower err)`,
           basePct: 46.9,
           scarPct: 99.97,
         },
@@ -920,7 +1003,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
       bars = [
         {
           label: lang === 'pt' ? 'Panes Raras Válvula Bypass Salvas' : 'Rare Bypass-Valve Faults Saved',
-          baseText: `Ring ${sh.circular_ring_bypass_valve_recall} (0%)`,
+          baseText: `${lang === 'pt' ? 'Anel' : 'Ring'} ${sh.circular_ring_bypass_valve_recall} (0%)`,
           scarText: `SCache ${sh.scache_bypass_valve_recall} (100%!)`,
           basePct: 2,
           scarPct: 100,
@@ -928,13 +1011,16 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         {
           label: lang === 'pt' ? 'Economia de Memória (464 KB -> 3,1 KB)' : 'RAM Reduction (464 KB -> 3.1 KB)',
           baseText: 'Delta = 0 Bytes',
-          scarText: `${(sh.raw_fp32_bytes / sh.scache_bytes_final).toFixed(1)}x menor (O(1))`,
+          scarText:
+            lang === 'pt'
+              ? `${(sh.raw_fp32_bytes / sh.scache_bytes_final).toFixed(1)}x menor (O(1))`
+              : `${(sh.raw_fp32_bytes / sh.scache_bytes_final).toFixed(1)}x smaller (O(1))`,
           basePct: 12,
           scarPct: 95,
         },
         {
           label: lang === 'pt' ? 'Saturação Honesta Matriz 8×8 (99 escritas)' : 'Honest 8×8 Matrix Saturation (99 writes)',
-          baseText: '1 sensor -> |cos| 0.3237',
+          baseText: lang === 'pt' ? '1 sensor -> |cos| 0,3237' : '1 sensor -> |cos| 0.3237',
           scarText: lang === 'pt' ? 'Slots FP16 100% intactos' : 'FP16 Slots 100% intact',
           basePct: 32.4,
           scarPct: 100,
@@ -952,9 +1038,12 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
           scarPct: 92.7,
         },
         {
-          label: lang === 'pt' ? 'Reconstruir 32 Eletrodos Desligados (34.8 KB)' : 'Predict 32 Masked Electrodes (34.8 KB)',
-          baseText: 'Ring 0/3 retidos',
-          scarText: `cos = ${p64.blind_32even_to_32odd_masked_cosine.toFixed(4)} (99.67%!)`,
+          label: lang === 'pt' ? 'Reconstruir 32 Eletrodos Desligados (34,8 KB)' : 'Predict 32 Masked Electrodes (34.8 KB)',
+          baseText: lang === 'pt' ? 'Anel 0/3 retidos' : 'Ring 0/3 retained',
+          scarText:
+            lang === 'pt'
+              ? `cos = ${p64.blind_32even_to_32odd_masked_cosine.toFixed(4)} (99,67%!)`
+              : `cos = ${p64.blind_32even_to_32odd_masked_cosine.toFixed(4)} (99.67%!)`,
           basePct: 2,
           scarPct: 99.67,
         },
@@ -967,7 +1056,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         },
       ];
     } else if (selectedArchive === 'cso_bolocam') {
-      rightTitle = lang === 'pt' ? 'CSO Bolocam 1.1 mm (Centro Galáctico Sgr A*)' : 'CSO Bolocam 1.1 mm (Galactic Center Sgr A*)';
+      rightTitle = lang === 'pt' ? 'CSO Bolocam 1,1 mm (Centro Galáctico Sgr A*)' : 'CSO Bolocam 1.1 mm (Galactic Center Sgr A*)';
       bars = [
         {
           label: lang === 'pt' ? 'Compressão vs Arquivo FITS Bruto' : 'Compression vs Raw FITS',
@@ -978,7 +1067,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         },
         {
           label: lang === 'pt' ? 'Precisão nos Núcleos Sgr A* / Sgr B2' : 'Sgr A* / Sgr B2 Core Precision',
-          baseText: `rFFT erro ${bo.fp16_rfft_top32_peak_max_err} Jy`,
+          baseText:
+            lang === 'pt'
+              ? `rFFT erro ${bo.fp16_rfft_top32_peak_max_err} Jy`
+              : `rFFT err ${bo.fp16_rfft_top32_peak_max_err} Jy`,
           scarText: `Scar ${bo.scar_codec_top32_peak_max_err} Jy (${bo.peak_error_reduction_vs_fp16_rfft_x}x↓)`,
           basePct: 22,
           scarPct: 98,
@@ -986,7 +1078,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         {
           label: lang === 'pt' ? 'Limpeza nas Linhas de Céu Vazio (NaN)' : 'Unmapped Sky Row Purity (NaN)',
           baseText: `rFFT Gibbs ${bo.pure_zero_row_max_err_fp16_rfft} Jy`,
-          scarText: 'Scar 0.0000 Jy exato!',
+          scarText: lang === 'pt' ? 'Scar 0,0000 Jy exato!' : 'Scar 0.0000 Jy exact!',
           basePct: 28,
           scarPct: 100,
         },
@@ -1018,19 +1110,19 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
       ];
     }
 
-    ctx.fillText(rightTitle, rx0, 18);
+    ctx.fillText(rightTitle, rx0, 18, rw);
 
     bars.forEach((b, idx) => {
       const yBase = 40 + idx * 74;
       ctx.fillStyle = '#d4d4d8';
       ctx.font = '10px ui-monospace, SFMono-Regular, monospace';
-      ctx.fillText(b.label, rx0, yBase);
+      ctx.fillText(b.label, rx0, yBase, rw);
 
       // Baseline bar
       ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
       ctx.fillRect(rx0, yBase + 6, Math.max(8, (rw * b.basePct) / 100), 15);
       ctx.fillStyle = '#fbbf24';
-      ctx.fillText(b.baseText, rx0 + 6, yBase + 17);
+      ctx.fillText(b.baseText, rx0 + 6, yBase + 17, rw - 10);
 
       // ScarCodec bar
       ctx.fillStyle = 'rgba(16, 185, 129, 0.28)';
@@ -1040,7 +1132,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
       ctx.strokeRect(rx0, yBase + 25, Math.max(12, (rw * b.scarPct) / 100), 17);
       ctx.fillStyle = '#adff2f';
       ctx.font = 'bold 10px ui-monospace, SFMono-Regular, monospace';
-      ctx.fillText(b.scarText, rx0 + 6, yBase + 37);
+      ctx.fillText(b.scarText, rx0 + 6, yBase + 37, rw - 10);
     });
   }, [activeTab, selectedArchive, lang]);
 
@@ -1134,10 +1226,11 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
     ctx.font = 'bold 10.5px ui-monospace, SFMono-Regular, monospace';
     ctx.fillText(
       lang === 'pt'
-        ? `Linha r=${rIdx}/${rows - 1} [Bloco O(1) ${bCol0}..${bCol1 - 1}: ${liveRealAudit.blockO1BytesTouched} B, Δ=${liveRealAudit.blockO1VsFullMaxDiff.toFixed(1)}] · Verde=Real · Ciano=Scar · Roxo=Wavelet CDF 9/7 · Âmbar=DCT-2D · Vermelho=FP16`
-        : `Row r=${rIdx}/${rows - 1} [O(1) Blk ${bCol0}..${bCol1 - 1}: ${liveRealAudit.blockO1BytesTouched} B, Δ=${liveRealAudit.blockO1VsFullMaxDiff.toFixed(1)}] · Lime=Real · Cyan=Scar · Purple=CDF 9/7 Wavelet · Amber=2D-DCT · Red=FP16`,
+        ? `Linha r=${rIdx}/${rows - 1} [O(1) ${bCol0}..${bCol1 - 1}: ${liveRealAudit.blockO1BytesTouched} B, Δ=${liveRealAudit.blockO1VsFullMaxDiff.toFixed(1)}] · Verde=Real · Ciano=Scar · Roxo=CDF 9/7 · Âmbar=DCT · Vermelho=FP16`
+        : `Row r=${rIdx}/${rows - 1} [O(1) ${bCol0}..${bCol1 - 1}: ${liveRealAudit.blockO1BytesTouched} B, Δ=${liveRealAudit.blockO1VsFullMaxDiff.toFixed(1)}] · Lime=Real · Cyan=Scar · Purple=CDF 9/7 · Amber=DCT · Red=FP16`,
       18,
-      18
+      18,
+      w - 36
     );
 
     const by0 = 194;
@@ -1214,12 +1307,15 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
     ctx.font = 'bold 10.5px ui-monospace, SFMono-Regular, monospace';
     ctx.fillText(
       lang === 'pt'
-        ? `Erro Absoluto Ponto a Ponto |X - X̂| nas 4.096 Medições Reais · max |erro| Scar=${liveRealAudit.scarMaxAbsErr.toExponential(2)} vs DCT-2D=${liveRealAudit.spectralMaxAbsErr.toExponential(2)}`
-        : `Pointwise Absolute Error |X - X̂| Across All 4,096 Real Measurements · max |err| Scar=${liveRealAudit.scarMaxAbsErr.toExponential(2)} vs 2D-DCT=${liveRealAudit.spectralMaxAbsErr.toExponential(2)}`,
+        ? `Erro Absoluto |X - X̂| (4.096 Medições) · max |e| Scar=${liveRealAudit.scarMaxAbsErr.toExponential(2)} vs DCT-2D=${liveRealAudit.spectralMaxAbsErr.toExponential(2)}`
+        : `Pointwise Error |X - X̂| (4,096 Samples) · max |e| Scar=${liveRealAudit.scarMaxAbsErr.toExponential(2)} vs 2D-DCT=${liveRealAudit.spectralMaxAbsErr.toExponential(2)}`,
       18,
-      186
+      186,
+      w - 36
     );
   }, [activeTab, liveRealAudit, liveCodecMode, liveEpsBySlice, liveSliceKey, lang]);
+
+  const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 
   return (
     <section
@@ -1232,8 +1328,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-mono text-[#adff2f] uppercase tracking-wider">
             {lang === 'pt'
-              ? '00. Biblioteca Independente ScarCodec (v6.1 C/SIMD · Biortogonal · Zero-PyTorch) · Física Aplicada & Dados Públicos'
-              : '00. Standalone ScarCodec (v6.1 C/SIMD · Biorthogonal · Zero-PyTorch) · Applied Physics & Public Archives'}
+              ? '03. Bancada Interativa no Navegador (ScarCodec) · Complemento Visual ao Paper 1 (v7.1.0 na Seção 01)'
+              : '03. Interactive Browser Workbench (ScarCodec) · Visual Companion to Paper 1 (v7.1.0 in Section 01)'}
           </span>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -1244,25 +1340,25 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               </span>
             )}
             <a
-              href="/webgpu/scar_codec_full_biorthogonal_physics_v6_2_audit.json"
+              href={`${basePrefix}/webgpu/scar_codec_full_biorthogonal_physics_v6_2_audit.json`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-mono text-amber-300 hover:text-white inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-400/35"
             >
-              <span>{lang === 'pt' ? 'JSON v6.2 Biortogonal (10 Arquivos + SOTA)' : 'v6.2 Biorthogonal JSON (10 Archives + SOTA)'}</span>
+              <span>{lang === 'pt' ? 'JSON v6.2 Biortogonal (10 Arquivos)' : 'v6.2 Biorthogonal JSON (10 Archives)'}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
-              href="/webgpu/scar_codec_modern_sota_v3_0_audit.json"
+              href={`${basePrefix}/webgpu/scar_codec_modern_sota_v3_0_audit.json`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-mono text-purple-300 hover:text-white inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-400/35"
             >
-              <span>{lang === 'pt' ? 'JSON SOTA 2026: SZ3 · SPERR · Blosc2 · FD' : '2026 SOTA JSON: SZ3 · SPERR · Blosc2 · FD'}</span>
+              <span>{lang === 'pt' ? 'JSON SOTA Histórico (SZ3/SPERR/Blosc2)' : 'Historical SOTA JSON (SZ3/SPERR/Blosc2)'}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
-              href="/webgpu/scar_codec_expanded_real_physics_v2_0_audit.json"
+              href={`${basePrefix}/webgpu/scar_codec_expanded_real_physics_v2_0_audit.json`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-mono text-[#adff2f] hover:text-white inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#adff2f]/10 border border-[#adff2f]/35"
@@ -1271,7 +1367,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
-              href="/webgpu/scar_codec_public_datasets_v1_1_audit.json"
+              href={`${basePrefix}/webgpu/scar_codec_public_datasets_v1_1_audit.json`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-mono text-emerald-300 hover:text-white inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30"
@@ -1280,21 +1376,21 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
-              href="/webgpu/scar_codec_v6_0_consolidation_audit.json"
+              href={`${basePrefix}/webgpu/scar_codec_v6_0_consolidation_audit.json`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-mono text-[#38bdf8] hover:text-white inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-sky-500/10 border border-sky-500/30"
             >
-              <span>{lang === 'pt' ? 'JSON v6.0 (0.388 µs C/E8)' : 'v6.0 JSON (0.388 µs C/E8)'}</span>
+              <span>{lang === 'pt' ? 'JSON v6.0 Histórico (0,388 µs)' : 'v6.0 Historical JSON (0.388 µs)'}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
-              href="https://github.com/byte-od/mixture-of-scars/tree/main/scar_codec"
+              href="https://github.com/byte-od/mixture-of-scars/tree/main/native"
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-mono text-zinc-400 hover:text-white inline-flex items-center gap-1"
             >
-              <span>scar_codec v6.0.0</span>
+              <span>native/ (C11/Metal/CUDA)</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -1302,8 +1398,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
 
         <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
           {lang === 'pt'
-            ? 'Physical Scar Lab: 4 Bancadas Ao Vivo + 10 Arquivos Científicos Reais (8 Ciências)'
-            : 'Physical Scar Lab: 4 Live Workbenches + 10 Real Scientific Archives (8 Sciences)'}
+            ? 'Laboratório Físico Scar: 4 Bancadas Ao Vivo + Fatias de 10 Arquivos Reais'
+            : 'Physical Scar Lab: 4 Live Browser Workbenches + 10 Real Archive Snapshots'}
         </h2>
       </div>
 
@@ -1319,8 +1415,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         </div>
         <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
           {lang === 'pt'
-            ? 'Para fazer inteligências artificiais gigantes caberem em pouca memória, criamos duas ideias matemáticas: (1) comprimir dados guardando um "rascunho leve" mais pequenas correções cirúrgicas ("cicatrizes") apenas onde o sinal muda bruscamente, e (2) usar uma memória de tamanho fixo (34,8 KB — menor que um ícone de celular) que ignora a rotina repetitiva e grava apenas choques inesperados. Aqui você pode tanto interagir ao vivo com 3 simulações físicas rodando no seu navegador quanto inspecionar os testes sem alterações em 5 arquivos científicos públicos reais (Telescópio Espacial Spitzer da NASA, Ônibus Espacial da NASA, Centro Galáctico Sgr A*, Radiotelescópio FCRAO e 64 eletrodos cerebrais do NIH/PhysioNet).'
-            : 'To fit massive AI models into tiny memory, we built two mathematical ideas: (1) compress data by storing a lightweight rough sketch plus tiny surgical corrections ("scars") only where sharp spikes happen, and (2) keep a fixed-size memory (34.8 KB — smaller than a phone app icon) that ignores routine noise and records only unexpected shocks. Here you can both interact live with 3 physics simulations running in your browser and inspect unmodified benchmarks on 5 real public scientific archives (NASA Spitzer Space Telescope, NASA Space Shuttle, Sgr A* Galactic Center, FCRAO Radio Telescope, and NIH/PhysioNet 64-electrode brain arrays).'}
+            ? 'Para comprimir dados científicos extremos e manter memória constante, desenvolvi duas ideias matemáticas: (1) guardar um "rascunho leve" mais pequenas correções cirúrgicas ("cicatrizes") apenas onde o sinal muda bruscamente, e (2) usar uma memória de tamanho fixo (34,8 KB — menor que um ícone de celular) que ignora a rotina repetitiva e grava apenas choques inesperados. Nesta bancada de navegador você interage ao vivo com 4 demonstrações (Abas 1–3 e 5) e explora fatias históricas de 10 arquivos públicos (os benchmarks completos de 25 arquivos do Paper 1 nativo C11/Metal/CUDA v7.1.0 estão na Seção 01 acima).'
+            : 'To compress extreme scientific arrays and retain anomalies in constant memory, I developed two mathematical ideas: (1) store a lightweight rough sketch plus surgical corrections ("scars") only where sharp spikes occur, and (2) use a fixed-size memory (34.8 KB — smaller than a phone app icon) that ignores routine noise and records only unexpected shocks. Here you can interact live with 4 browser workbenches (Tabs 1–3 and 5) and explore 10 historical archive snapshots (the full 25-archive native C11/Metal/CUDA v7.1.0 Paper 1 benchmarks are in Section 01 above).'}
         </p>
         <p className="text-[11px] sm:text-xs text-zinc-400 leading-relaxed border-t border-zinc-800/80 pt-2.5">
           {lang === 'pt'
@@ -1366,8 +1462,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         </div>
         <p className="text-zinc-400 leading-relaxed">
           {lang === 'pt'
-            ? 'Nota Epistemológica: Este módulo demonstra física matemática aplicada e engenharia de compressão/telemetria (não reivindica uma nova lei fundamental da natureza). Nas Abas 1–3 rodamos bancadas controladas ao vivo (covariância ruidosa cega, pista parcial 2/6 -> 4 ocultos cos = 0,9999 e EDP conservativa de Burgers 2D via Rusanov). Na Aba 4 auditamos o mesmo código sem modificações em 10 arquivos públicos reais (16 ficheiros SHA-256 em 8 ciências: LIGO GW150914 10⁻¹⁹, terremoto Mw 9.1 Tohoku 3,13M, Holter MIT-BIH 119 IEC ±50 µV, oceanos 3D NOAA OISST, raios-X ROSAT, NASA Spitzer, Space Shuttle, EEG 64-ch, Bolocam e FCRAO). E na Aba 5 o ScarCodec v6.0 roda AO VIVO no seu navegador sobre fatias reais verificadas de 4.096 amostras!'
-            : 'Epistemological Note: This module demonstrates applied mathematical physics and compression/telemetry engineering (it does not claim a new fundamental law of nature). Tabs 1–3 run controlled live testbeds (blind noisy covariance, 2/6 -> 4 hidden partial-cue recall cos = 0.9999, and conservative Rusanov 2D Burgers PDE). Tab 4 audits the exact unmodified code across 10 real public scientific archives (16 SHA-256 files across 8 sciences: LIGO GW150914 10⁻¹⁹, Mw 9.1 Tohoku 3.13M seismogram, MIT-BIH 119 Holter ECG IEC ±50 µV, NOAA OISST 3D oceans, ROSAT X-ray, NASA Spitzer, Space Shuttle, 64-ch EEG, Bolocam & FCRAO). And Tab 5 executes ScarCodec v6.0 LIVE in your browser on verbatim 4,096-sample real observational slices!'}
+            ? 'Nota Epistemológica: Este módulo demonstra física matemática aplicada e engenharia de compressão/telemetria (não reivindica uma nova lei fundamental da natureza). Nas Abas 1–3, bancadas controladas rodam ao vivo (covariância ruidosa cega, pista parcial 2/6 -> 4 ocultos cos = 0,9999 e EDP conservativa de Burgers 2D via Rusanov). Na Aba 4 está a auditoria histórica de 10 arquivos públicos reais (16 arquivos SHA-256 em 8 ciências: LIGO GW150914 10⁻¹⁹, terremoto Mw 9.1 Tohoku 3,13M, Holter MIT-BIH 119 IEC ±50 µV, oceanos 3D NOAA OISST, raios-X ROSAT, NASA Spitzer, Space Shuttle, EEG 64-ch, Bolocam e FCRAO — para a suíte completa Paper 1 v7.1.0 de 25 arquivos em C11/Metal/CUDA, veja a Seção 01 acima). E na Aba 5 o motor ScarCodec roda AO VIVO no navegador sobre fatias reais verificadas de 4.096 amostras!'
+            : 'Epistemological Note: This module demonstrates applied mathematical physics and compression/telemetry engineering (it does not claim a new fundamental law of nature). Tabs 1–3 run controlled live testbeds (blind noisy covariance, 2/6 -> 4 hidden partial-cue recall cos = 0.9999, and conservative Rusanov 2D Burgers PDE). Tab 4 presents the historical 10-archive public audit (16 SHA-256 files across 8 sciences: LIGO GW150914 10⁻¹⁹, Mw 9.1 Tohoku 3.13M seismogram, MIT-BIH 119 Holter ECG IEC ±50 µV, NOAA OISST 3D oceans, ROSAT X-ray, NASA Spitzer, Space Shuttle, 64-ch EEG, Bolocam & FCRAO — for the full 25-archive native C11/Metal/CUDA v7.1.0 Paper 1 suite, see Section 01 above). And Tab 5 executes the ScarCodec engine LIVE in the browser on verbatim 4,096-sample observational slices!'}
         </p>
       </div>
 
@@ -1457,7 +1553,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
           </div>
           <div className="text-xs text-zinc-300 mt-1">
             {lang === 'pt'
-              ? 'LIGO GW150914, Mw 9.1 Tohoku, Holter ECG, NOAA 3D, ROSAT X-Ray, Spitzer & NASA'
+              ? 'LIGO GW150914, Mw 9.1 Tohoku, Holter ECG, NOAA 3D, Raios-X ROSAT, Spitzer & NASA'
               : 'LIGO GW150914, Mw 9.1 Tohoku, Holter ECG, NOAA 3D, ROSAT X-Ray, Spitzer & NASA'}
           </div>
         </button>
@@ -1540,6 +1636,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               <div className="flex items-center gap-3 min-w-[260px]">
                 <input
                   type="range"
+                  aria-label={lang === 'pt' ? 'Intensidade da interferência de satélite' : 'Satellite interference strength'}
                   min={10}
                   max={1000}
                   step={10}
@@ -1557,7 +1654,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               ref={rfiCanvasRef}
               width={920}
               height={280}
-              className="w-full h-[260px] rounded-xl border border-zinc-800 bg-[#090b0f]"
+              className="w-full h-auto rounded-xl border border-zinc-800 bg-[#090b0f]"
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
@@ -1589,7 +1686,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               </div>
               <div className="p-3 rounded-lg bg-zinc-900/80 border border-zinc-800 space-y-1">
                 <span className="text-zinc-400 block">
-                  {lang === 'pt' ? 'Nosso Método (ScarCodec)' : 'Our Method (ScarCodec)'}
+                  {lang === 'pt' ? 'Método ScarCodec' : 'ScarCodec Method'}
                 </span>
                 <span className="text-sm font-bold text-[#adff2f] block">
                   cos = {rfiProof.scarCodecCosine.toFixed(4)} (+{rfiProof.scarCodecSnrDb.toFixed(1)} dB)
@@ -1669,6 +1766,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               <div className="flex items-center gap-3 min-w-[260px]">
                 <input
                   type="range"
+                  aria-label={lang === 'pt' ? 'Duração do apagão da missão em quadros' : 'Mission blackout duration in frames'}
                   min={1200}
                   max={20000}
                   step={400}
@@ -1677,7 +1775,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                   className="w-full accent-[#38bdf8] cursor-pointer"
                 />
                 <span className="text-xs font-mono font-bold text-[#38bdf8] tabular-nums whitespace-nowrap">
-                  {blackoutFrames.toLocaleString()} {lang === 'pt' ? 'quadros' : 'frames'}
+                  {blackoutFrames.toLocaleString(locale)} {lang === 'pt' ? 'quadros' : 'frames'}
                 </span>
               </div>
             </div>
@@ -1686,7 +1784,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               ref={blackboxCanvasRef}
               width={920}
               height={270}
-              className="w-full h-[255px] rounded-xl border border-zinc-800 bg-[#090b0f]"
+              className="w-full h-auto rounded-xl border border-zinc-800 bg-[#090b0f]"
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
@@ -1695,7 +1793,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                   {lang === 'pt' ? 'Tamanho Fixo da Memória' : 'Fixed Memory Size'}
                 </span>
                 <span className="text-sm font-bold text-[#38bdf8] block">
-                  {blackboxProof.scacheBytesFinal.toLocaleString()} B (Δ +{blackboxProof.scacheDeltaBytes} B)
+                  {blackboxProof.scacheBytesFinal.toLocaleString(locale)} B (Δ +{blackboxProof.scacheDeltaBytes} B)
                 </span>
                 <span className="text-[10px] text-zinc-500 font-sans block leading-snug">
                   {lang === 'pt'
@@ -1708,7 +1806,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                   {lang === 'pt' ? 'Panes Lembradas (SCache)' : 'Faults Remembered (SCache)'}
                 </span>
                 <span className="text-sm font-bold text-[#adff2f] block">
-                  {blackboxProof.scacheRetainedFaults.length}/{blackboxProof.faultTimestamps.length} (100.0%)
+                  {blackboxProof.scacheRetainedFaults.length}/{blackboxProof.faultTimestamps.length} ({lang === 'pt' ? '100,0%' : '100.0%'})
                 </span>
                 <span className="text-[10px] text-zinc-500 font-sans block leading-snug">
                   {lang === 'pt'
@@ -1721,7 +1819,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                   {lang === 'pt' ? 'Gravação Circular Comum' : 'Standard Loop Recorder'}
                 </span>
                 <span className="text-sm font-bold text-red-400 block">
-                  {blackboxProof.ringRetainedFaults.length}/{blackboxProof.faultTimestamps.length} (0.0%)
+                  {blackboxProof.ringRetainedFaults.length}/{blackboxProof.faultTimestamps.length} ({lang === 'pt' ? '0,0%' : '0.0%'})
                 </span>
                 <span className="text-[10px] text-zinc-500 font-sans block leading-snug">
                   {lang === 'pt'
@@ -1776,8 +1874,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 </div>
                 <p className="text-zinc-400 leading-relaxed">
                   {lang === 'pt'
-                    ? 'Nosso dicionário reserva a Entrada #0 para o zero matemático perfeito (vácuo com erro 0,000000!), aplica "cicatrizes" locais só onde o choque bate (erro 194x menor que DCT com os mesmos bytes!) e lê qualquer bloco isolado em microssegundos.'
-                    : 'Our codebook locks Entry #0 to mathematical zero (0.000000 vacuum error!), concentrates local "scars" right on the shock front (194x lower error than byte-matched DCT!), and decodes any single 64-point block in microseconds.'}
+                    ? 'O dicionário ScarCodec reserva a Entrada #0 para o zero matemático perfeito (vácuo com erro 0,000000!), aplica "cicatrizes" locais só onde o choque bate (erro 194x menor que DCT com os mesmos bytes!) e lê qualquer bloco isolado em microssegundos.'
+                    : 'The ScarCodec codebook locks Entry #0 to mathematical zero (0.000000 vacuum error!), concentrates local "scars" right on the shock front (194x lower error than byte-matched DCT!), and decodes any single 64-point block in microseconds.'}
                 </p>
               </div>
             </div>
@@ -1794,8 +1892,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 </div>
                 <div className="text-xs text-zinc-400">
                   {lang === 'pt'
-                    ? `À direita veja o zoom da fatia clicada: Verde = simulação física real; Azul = ScarCodec (${cfdProof.scarBytes.toLocaleString()} B, colado no verde!); Laranja tracejado = método DCT tradicional (${cfdProof.spectralBytes.toLocaleString()} B, tremendo no choque e no vácuo).`
-                    : `On the right see the zoomed slice: Green = true physics simulation; Blue = ScarCodec (${cfdProof.scarBytes.toLocaleString()} B, hugging green!); Dashed amber = standard DCT (${cfdProof.spectralBytes.toLocaleString()} B, ringing across shocks and vacuum).`}
+                    ? `À direita veja o zoom da fatia clicada: Verde = simulação física real; Azul = ScarCodec (${cfdProof.scarBytes.toLocaleString(locale)} B, colado no verde!); Laranja tracejado = método DCT tradicional (${cfdProof.spectralBytes.toLocaleString(locale)} B, tremendo no choque e no vácuo).`
+                    : `On the right see the zoomed slice: Green = true physics simulation; Blue = ScarCodec (${cfdProof.scarBytes.toLocaleString(locale)} B, hugging green!); Dashed amber = standard DCT (${cfdProof.spectralBytes.toLocaleString(locale)} B, ringing across shocks and vacuum).`}
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -1833,11 +1931,11 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                     const col = Math.floor(xNorm * cfdProof.cols);
                     setSelectedBlock({ row, block: col >>> 6 });
                   }}
-                  className="w-full h-[230px] rounded-xl border border-zinc-800 cursor-crosshair bg-[#07090e]"
+                  className="w-full max-w-[260px] mx-auto aspect-square h-auto rounded-xl border border-zinc-800 cursor-crosshair bg-[#07090e]"
                 />
                 <div className="text-[11px] text-zinc-500 font-mono text-center">
                   {lang === 'pt'
-                    ? 'Preto no topo = vácuo 0.0 · Azul = onda de choque · Pontos verdes = picos 500x'
+                    ? 'Preto no topo = vácuo 0,0 · Azul = onda de choque · Pontos verdes = picos 500x'
                     : 'Top black = 0.0 vacuum · Blue = shockwave · Lime dots = 500x spikes'}
                 </div>
               </div>
@@ -1847,7 +1945,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                   ref={cfdBlockCanvasRef}
                   width={560}
                   height={165}
-                  className="w-full h-[165px] rounded-xl border border-zinc-800 bg-[#090b0f]"
+                  className="w-full h-auto rounded-xl border border-zinc-800 bg-[#090b0f]"
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
@@ -1975,9 +2073,9 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'Coincidência SCache O(1)',
                   titleEn: 'O(1) SCache Merger Capture',
-                  val: 'Capturado vs 0 no Ring',
-                  descPt: `3.840 janelas duplas em ${ligo.scache_dual_detector_coincidence.scache_bytes.toLocaleString()} B (Δ = 0 B).`,
-                  descEn: `3,840 dual-detector frames in ${ligo.scache_dual_detector_coincidence.scache_bytes.toLocaleString()} B (Δ = 0 B).`,
+                  val: lang === 'pt' ? 'Capturado vs 0 no Anel' : 'Captured vs 0 in Ring',
+                  descPt: `3.840 janelas duplas em ${ligo.scache_dual_detector_coincidence.scache_bytes.toLocaleString(locale)} B (Δ = 0 B).`,
+                  descEn: `3,840 dual-detector frames in ${ligo.scache_dual_detector_coincidence.scache_bytes.toLocaleString(locale)} B (Δ = 0 B).`,
                   color: 'text-[#c4b5fd]',
                 },
               ],
@@ -1988,24 +2086,27 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               shortEn: '2. Mw 9.1 Tohoku Quake',
               liveSlice: 'iris_tohoku_mw91',
               story1Pt:
-                'Sismograma triaxial de banda larga real (BHZ/BH1/BH2, estação global IU.ANMO no Novo México, USGS/EarthScope) durante o megaterremoto Mw 9.1 de Tohoku-Oki (2011): da crosta silenciosa (472 counts) até ondas Rayleigh gigantes de 3.125.345 counts (HDR = 6.614,8x)!',
+                'Sismograma triaxial de banda larga real (BHZ/BH1/BH2, estação global IU.ANMO no Novo México, USGS/EarthScope) durante o megaterremoto Mw 9.1 de Tohoku-Oki (2011): da crosta silenciosa (472 contagens) até ondas Rayleigh gigantes de 3.125.345 contagens (HDR = 6.614,8x)!',
               story1En:
                 'Real 3-axis broadband seismogram (BHZ/BH1/BH2, global borehole station IU.ANMO, USGS/EarthScope) of the 2011 Mw 9.1 Tohoku-Oki megathrust: quiet crust (472 counts) exploding to 3,125,345-count Rayleigh waves (HDR = 6,614.8x)!',
               story2Pt:
-                'No extremo oposto do LIGO, o sismograma estoura 47,7 vezes acima do teto máximo do FP16 (65.504), decepando 3,06 milhões de counts! E um buffer circular de mesmo tamanho perde a chegada sutil da onda-P inicial após 45 minutos de coda.',
+                'No extremo oposto do LIGO, o sismograma estoura 47,7 vezes acima do teto máximo do FP16 (65.504), decepando 3,06 milhões de contagens! E um buffer circular de mesmo tamanho perde a chegada sutil da onda-P inicial após 45 minutos de coda.',
               story2En:
                 'At the opposite IEEE-754 extreme from LIGO, surface waves exceed FP16 max (65,504) by 47.7x, clipping 3.06M counts! Meanwhile, an equal-byte FIFO ring overwrites the subtle initial P-wave arrival under 45 minutes of megathrust coda.',
               story3Pt:
-                'Com escala 2¹³ (8.192x), o ScarCodec comprime 11,35x com RMSE global 2,47x menor (+7,86 dB) que ZFP pareado e cos = 0,9958 na onda-P triaxial! Reportamos com transparência que o ZFP tem leve vantagem nas 32 cristas suaves de 20s (110k vs 130k), sanável com abs_tolerance = 5.000 counts (0 violações)!',
+                'Com escala 2¹³ (8.192x), o ScarCodec comprime 11,35x com RMSE global 2,47x menor (+7,86 dB) que ZFP pareado e cos = 0,9958 na onda-P triaxial! Reporto com transparência que o ZFP tem leve vantagem nas 32 cristas suaves de 20s (110k vs 130k), sanável com abs_tolerance = 5.000 contagens (0 violações)!',
               story3En:
-                'With lossless 2¹³ (8,192x) scaling, ScarCodec compresses 11.35x at 2.47x lower global RMSE (+7.86 dB) than matched ZFP and 0.9958 3-axis P-wave cosine! We candidly report ZFP’s slight block-exponent edge on smooth 20s Rayleigh crests (110k vs 130k), solvable via abs_tolerance = 5,000 counts (0 violations)!',
+                'With lossless 2¹³ (8,192x) scaling, ScarCodec compresses 11.35x at 2.47x lower global RMSE (+7.86 dB) than matched ZFP and 0.9958 3-axis P-wave cosine! I candidly report ZFP’s slight block-exponent edge on smooth 20s Rayleigh crests (110k vs 130k), solvable via abs_tolerance = 5,000 counts (0 violations)!',
               kpis: [
                 {
                   titlePt: 'Ganho Global 3 Eixos vs ZFP',
                   titleEn: 'Global 3-Axis Gain vs ZFP',
-                  val: `${seis.scar_global_rmse_gain_over_zfp_x}x menor (+${seis.scar_snr_gain_over_zfp_db} dB)`,
-                  descPt: `RMSE ${seis.scar_rmse_counts.toLocaleString()} vs ${seis.zfp_rmse_counts.toLocaleString()} counts em ~76 KB (${seis.scar_vq4_compression_x}x).`,
-                  descEn: `RMSE ${seis.scar_rmse_counts.toLocaleString()} vs ${seis.zfp_rmse_counts.toLocaleString()} counts at ~76 KB (${seis.scar_vq4_compression_x}x).`,
+                  val:
+                    lang === 'pt'
+                      ? `${seis.scar_global_rmse_gain_over_zfp_x}x menor (+${seis.scar_snr_gain_over_zfp_db} dB)`
+                      : `${seis.scar_global_rmse_gain_over_zfp_x}x lower (+${seis.scar_snr_gain_over_zfp_db} dB)`,
+                  descPt: `RMSE ${seis.scar_rmse_counts.toLocaleString(locale)} vs ${seis.zfp_rmse_counts.toLocaleString(locale)} contagens em ~76 KB (${seis.scar_vq4_compression_x}x).`,
+                  descEn: `RMSE ${seis.scar_rmse_counts.toLocaleString(locale)} vs ${seis.zfp_rmse_counts.toLocaleString(locale)} counts at ~76 KB (${seis.scar_vq4_compression_x}x).`,
                   color: 'text-[#adff2f]',
                 },
                 {
@@ -2019,7 +2120,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'Retenção Onda-P (SCache O(1))',
                   titleEn: 'Early P-Wave in O(1) SCache',
-                  val: 'Salva vs Perdida no Ring',
+                  val: lang === 'pt' ? 'Salva vs Perdida no Anel' : 'Saved vs Lost in Ring',
                   descPt: 'Inovação STA/LTA retém o choque inicial [quadros 261..263] em Δ = 0 B.',
                   descEn: 'Causal STA/LTA innovation retains P-wave shock [frames 261..263] in Δ = 0 B.',
                   color: 'text-[#38bdf8]',
@@ -2048,14 +2149,17 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               story2En:
                 'Unbounded lossy codecs risk smoothing diagnostic QRS notches or ST shifts. And over a 30-minute Holter walk, if chest electrode V1 detaches during an ectopic beat, standard monitors lose the precordial V1 morphology.',
               story3Pt:
-                'Em modo VQ4 (13,18x), o ScarCodec vence o ZFP pareado em +5,59 dB! Sob a norma médica IEC 60601-2-47 (±50 µV), comprime 1,53x com ZERO violações em 1,30M amostras (e documentamos o piso ADC de 11 bits em ±15 µV: 0,81x). No SCache O(1), salva 37 PVCs pré-horizonte vs 0 no Ring e reconstrói V1 desligado com cos = 0,9922!',
+                'Em modo VQ4 (13,18x), o ScarCodec vence o ZFP pareado em +5,59 dB! Sob a norma médica IEC 60601-2-47 (±50 µV), comprime 1,53x com ZERO violações em 1,30M amostras (e documento o piso ADC de 11 bits em ±15 µV: 0,81x). No SCache O(1), salva 37 PVCs pré-horizonte vs 0 no Anel e reconstrói V1 desligado com cos = 0,9922!',
               story3En:
                 'Standard VQ4 (13.18x) beats matched ZFP by +5.59 dB! Under IEC 60601-2-47 (±50 µV), it compresses 1.53x with ZERO violations across 1.30M samples (and candidly documents the 11-bit 5 µV ADC floor crossover at ±15 µV: 0.81x). In 34.8 KB SCache, it retains 37 pre-horizon PVCs vs 0 in FIFO ring and reconstructs dropped lead V1 at cos = 0.9922!',
               kpis: [
                 {
                   titlePt: 'Norma Médica IEC (±50 µV)',
                   titleEn: 'IEC 60601-2-47 Bound (±50 µV)',
-                  val: `0 violações (${ecg.iec_holter_50uv_bound_mode.iec_compression_vs_fp32_x}x)`,
+                  val:
+                    lang === 'pt'
+                      ? `0 violações (${ecg.iec_holter_50uv_bound_mode.iec_compression_vs_fp32_x}x)`
+                      : `0 violations (${ecg.iec_holter_50uv_bound_mode.iec_compression_vs_fp32_x}x)`,
                   descPt: 'Erro máximo cravado em 50,0 µV ao longo de 1.299.200 amostras.',
                   descEn: 'Strict 50.0 µV max error across all 1,299,200 clinical ECG samples.',
                   color: 'text-[#adff2f]',
@@ -2079,7 +2183,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'PVCs Retidos (34,8 KB O(1))',
                   titleEn: 'PVCs Retained (34.8 KB O(1))',
-                  val: `${ecg.holter_scache_o1_audit.pre_horizon_pvcs_retained_scache} vs 0 (${ecg.holter_scache_o1_audit.pvc_arrhythmia_slot_purity_pct}% pureza)`,
+                  val:
+                    lang === 'pt'
+                      ? `${ecg.holter_scache_o1_audit.pre_horizon_pvcs_retained_scache} vs 0 (${ecg.holter_scache_o1_audit.pvc_arrhythmia_slot_purity_pct}% pureza)`
+                      : `${ecg.holter_scache_o1_audit.pre_horizon_pvcs_retained_scache} vs 0 (${ecg.holter_scache_o1_audit.pvc_arrhythmia_slot_purity_pct}% purity)`,
                   descPt: '3,64x de enriquecimento não-supervisionado de arritmias ventriculares.',
                   descEn: '3.64x unsupervised ventricular arrhythmia enrichment in Δ = 0 B.',
                   color: 'text-[#c4b5fd]',
@@ -2115,7 +2222,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'Vazamento na Antártida Seca',
                   titleEn: 'Pure Continent Mask Leakage',
-                  val: `0.0000 °C vs ${noaa.pure_continent_rows_max_err_c.fp16_2d_rfft} °C`,
+                  val:
+                    lang === 'pt'
+                      ? `0,0000 °C vs ${noaa.pure_continent_rows_max_err_c.fp16_2d_rfft} °C`
+                      : `0.0000 °C vs ${noaa.pure_continent_rows_max_err_c.fp16_2d_rfft} °C`,
                   descPt: 'Zero contaminação costeira nos blocos continentais 100% secos.',
                   descEn: 'Zero coastal Gibbs bleed into pure dry-land continental rows.',
                   color: 'text-emerald-400',
@@ -2123,7 +2233,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'ScarZarrCodec AVHRR (±0,30 °C)',
                   titleEn: 'ScarZarrCodec AVHRR (±0.30 °C)',
-                  val: `${noaa.zarr_avhrr_0p30c_mode.compression_vs_fp32_x}x (0 violações)`,
+                  val:
+                    lang === 'pt'
+                      ? `${noaa.zarr_avhrr_0p30c_mode.compression_vs_fp32_x}x (0 violações)`
+                      : `${noaa.zarr_avhrr_0p30c_mode.compression_vs_fp32_x}x (0 violations)`,
                   descPt: 'Compressão dentro da incerteza física do radiômetro orbital NOAA.',
                   descEn: 'Error-bounded within NOAA satellite radiometer uncertainty.',
                   color: 'text-[#38bdf8]',
@@ -2131,7 +2244,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'Teste Estresse Metrologia 50 mK',
                   titleEn: '50 mK Metrology Stress Test',
-                  val: `max |erro| = ${noaa.zarr_metrology_0p05c_mode.measured_max_abs_err_c} °C`,
+                  val:
+                    lang === 'pt'
+                      ? `max |erro| = ${noaa.zarr_metrology_0p05c_mode.measured_max_abs_err_c} °C`
+                      : `max |err| = ${noaa.zarr_metrology_0p05c_mode.measured_max_abs_err_c} °C`,
                   descPt: '0 violações em 777.600 células (reportando overhead 0,75x sub-ruído).',
                   descEn: '0 violations across 777,600 cells (candidly reporting 0.75x sub-noise cost).',
                   color: 'text-amber-300',
@@ -2152,9 +2268,9 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               story2En:
                 'At ~46 KB, ZFP misses bright X-ray binaries by 6,557 counts and FP16 2D rFFT misses by 17,656 counts! Meanwhile, FITS fpack (Rice_1) hits a 36.1 KB compression floor and lacks 64-pixel O(1) random access.',
               story3Pt:
-                'Confirmando nossa Lei Empírica HDR num 4º telescópio independente, o ScarCodec reduz o erro de pico em 422,8x vs ZFP e 1.138,5x vs rFFT! E em Gosset E8 (1,000 bpw) comprime 17,10x (26,9 KB) com erro de pico 2,04x menor que o menor arquivo possível do fpack!',
+                'Confirmando a Lei Empírica HDR num 4º telescópio independente, o ScarCodec reduz o erro de pico em 422,8x vs ZFP e 1.138,5x vs rFFT! E em Gosset E8 (1,000 bpw) comprime 17,10x (26,9 KB) com erro de pico 2,04x menor que o menor arquivo possível do fpack!',
               story3En:
-                'Confirming our Empirical HDR Law on an independent 4th space telescope, ScarCodec cuts peak error by 422.8x vs ZFP and 1,138.5x vs rFFT! And Gosset E8 (1.000 bpw) reaches 17.10x (26.9 KB) with 2.04x lower peak error than fpack’s tightest achievable file!',
+                'Confirming the Empirical HDR Law on an independent 4th space telescope, ScarCodec cuts peak error by 422.8x vs ZFP and 1,138.5x vs rFFT! And Gosset E8 (1.000 bpw) reaches 17.10x (26.9 KB) with 2.04x lower peak error than fpack’s tightest achievable file!',
               kpis: [
                 {
                   titlePt: 'Ganho Fotometria Raios-X',
@@ -2167,7 +2283,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'Gosset E8 1,000 bpw vs fpack',
                   titleEn: 'Gosset E8 1.000 bpw vs fpack',
-                  val: `${ros.scar_gosset_e8_1bpw.compression_x}x (26,9 KB)`,
+                  val:
+                    lang === 'pt'
+                      ? `${ros.scar_gosset_e8_1bpw.compression_x}x (26,9 KB)`
+                      : `${ros.scar_gosset_e8_1bpw.compression_x}x (26.9 KB)`,
                   descPt: `${ros.fits_fpack_rice_1.e8_peak_gain_over_fpack_floor_x}x menor erro de pico que o piso de 36,1 KB do fpack.`,
                   descEn: `${ros.fits_fpack_rice_1.e8_peak_gain_over_fpack_floor_x}x lower peak error than fpack’s 36.1 KB floor.`,
                   color: 'text-emerald-400',
@@ -2218,7 +2337,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'Erro nas 32 Estrelas Mais Fortes',
                   titleEn: 'Top-32 Brightest Stars Error',
-                  val: `${sp.peak_error_reduction_vs_fp16_rfft_x.toLocaleString()}x menor`,
+                  val:
+                    lang === 'pt'
+                      ? `${sp.peak_error_reduction_vs_fp16_rfft_x.toLocaleString(locale)}x menor`
+                      : `${sp.peak_error_reduction_vs_fp16_rfft_x.toLocaleString(locale)}x lower`,
                   descPt: `Erro máximo de ${sp.scar_codec_top32_peak_max_err} vs ${sp.fp16_rfft_top32_peak_max_err.toFixed(0)} MJy/sr na rFFT.`,
                   descEn: `Max error ${sp.scar_codec_top32_peak_max_err} vs ${sp.fp16_rfft_top32_peak_max_err.toFixed(0)} MJy/sr in byte-matched rFFT.`,
                   color: 'text-[#adff2f]',
@@ -2226,7 +2348,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'Ganho Global na Imagem (RMSE)',
                   titleEn: 'Global Image RMSE Gain',
-                  val: `${sp.rmse_gain_vs_fp16_rfft_x.toFixed(2)}x menor`,
+                  val:
+                    lang === 'pt'
+                      ? `${sp.rmse_gain_vs_fp16_rfft_x.toFixed(2)}x menor`
+                      : `${sp.rmse_gain_vs_fp16_rfft_x.toFixed(2)}x lower`,
                   descPt: `${sp.scar_codec_rmse.toFixed(2)} vs ${sp.fp16_rfft_rmse.toFixed(2)} MJy/sr usando os mesmos ~178 KB.`,
                   descEn: `${sp.scar_codec_rmse.toFixed(2)} vs ${sp.fp16_rfft_rmse.toFixed(2)} MJy/sr at matched ~178 KB.`,
                   color: 'text-[#38bdf8]',
@@ -2235,7 +2360,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                   titlePt: 'Leitura Instantânea O(1)',
                   titleEn: 'Instant O(1) Block Read',
                   val: `${sp.o1_single_block_decode_us.toFixed(1)} µs (${sp.o1_random_read_speedup_vs_zlib_x}x↑)`,
-                  descPt: 'Paridade exata Δbloco = 0.0 sem precisar descomprimir a imagem toda.',
+                  descPt: 'Paridade exata Δbloco = 0,0 sem precisar descomprimir a imagem toda.',
                   descEn: 'Exact Δblock = 0.0 parity without unpacking the 2.1 MB FITS file.',
                   color: 'text-[#c4b5fd]',
                 },
@@ -2254,9 +2379,9 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               story2En:
                 'An equal-byte circular flight recorder (3,120 bytes = last 130 frames) wraps around dozens of times during routine flight and loses 100% of all 6 critical bypass-valve faults (0/6)!',
               story3Pt:
-                'Com os parâmetros padrão sem ajustes, o SCache O(1) retém 6/6 (100,0%) das panes da Válvula de Bypass! E com transparência forense total: documentamos também como 99 surtos secundários saturam a pequena matriz 8×8 (|cos|=0,3237), enquanto os slots FP16 seguem intactos.',
+                'Com os parâmetros padrão sem ajustes, o SCache O(1) retém 6/6 (100,0%) das panes da Válvula de Bypass! E com transparência forense total: documento também como 99 surtos secundários saturam a pequena matriz 8×8 (|cos|=0,3237), enquanto os slots FP16 seguem intactos.',
               story3En:
-                'With untouched default settings, SCache O(1) retains 6/6 (100.0%) of Bypass Valve faults! With full scientific candor, we also report predictable rank-8 saturation in the tiny 8×8 matrix (|cos|=0.3237 after 99 writes) while explicit FP16 slots stay intact.',
+                'With untouched default settings, SCache O(1) retains 6/6 (100.0%) of Bypass Valve faults! With full scientific candor, I also report predictable rank-8 saturation in the tiny 8×8 matrix (|cos|=0.3237 after 99 writes) while explicit FP16 slots stay intact.',
               kpis: [
                 {
                   titlePt: 'Panes Críticas Válvula Bypass',
@@ -2269,7 +2394,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'Memória Constante O(1)',
                   titleEn: 'Constant O(1) Footprint',
-                  val: `${sh.scache_bytes_final.toLocaleString()} B (Δ +${sh.scache_delta_bytes} B)`,
+                  val: `${sh.scache_bytes_final.toLocaleString(locale)} B (Δ +${sh.scache_delta_bytes} B)`,
                   descPt: '148,7x menor que os 464 KB da telemetria bruta de 14.500 quadros.',
                   descEn: '148.7x smaller than the raw 464 KB 14,500-frame stream.',
                   color: 'text-[#38bdf8]',
@@ -2277,7 +2402,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'Velocidade de Ingestão',
                   titleEn: 'Streaming Throughput',
-                  val: `${sh.ingest_fps.toLocaleString()} FPS`,
+                  val: `${sh.ingest_fps.toLocaleString(locale)} FPS`,
                   descPt: 'Normalização causal estrita usando apenas os 256 quadros iniciais.',
                   descEn: 'Strictly causal warmup scaling on the first 256 nominal frames.',
                   color: 'text-emerald-400',
@@ -2337,7 +2462,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                   titlePt: 'Compressão Real vs zlib -9',
                   titleEn: 'Compression vs zlib -9',
                   val: `${e1.scar_codec_compression_x}x vs ${e1.zlib_compression_x}x`,
-                  descPt: 'Reduz 5,11 MB brutos para 488 KB com leitura por bloco Δ = 0.0.',
+                  descPt: 'Reduz 5,11 MB brutos para 488 KB com leitura por bloco Δ = 0,0.',
                   descEn: 'Shrinks 5.11 MB raw FP32 to 488 KB with exact Δ = 0.0 block read.',
                   color: 'text-[#c4b5fd]',
                 },
@@ -2371,7 +2496,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'Precisão nos Núcleos Sgr A*/B2',
                   titleEn: 'Sgr A*/B2 Peak Core Error',
-                  val: `${bo.peak_error_reduction_vs_fp16_rfft_x}x menor`,
+                  val:
+                    lang === 'pt'
+                      ? `${bo.peak_error_reduction_vs_fp16_rfft_x}x menor`
+                      : `${bo.peak_error_reduction_vs_fp16_rfft_x}x lower`,
                   descPt: `Erro ${bo.scar_codec_top32_peak_max_err} vs ${bo.fp16_rfft_top32_peak_max_err} Jy/Beam na rFFT FP16.`,
                   descEn: `${bo.scar_codec_top32_peak_max_err} vs ${bo.fp16_rfft_top32_peak_max_err} Jy/Beam in byte-matched FP16 rFFT.`,
                   color: 'text-[#adff2f]',
@@ -2379,7 +2507,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'Linhas Vazias do Céu (NaN)',
                   titleEn: 'Pure Unmapped Sky Rows',
-                  val: `0.0000 vs ${bo.pure_zero_row_max_err_fp16_rfft}`,
+                  val:
+                    lang === 'pt'
+                      ? `0,0000 vs ${bo.pure_zero_row_max_err_fp16_rfft}`
+                      : `0.0000 vs ${bo.pure_zero_row_max_err_fp16_rfft}`,
                   descPt: 'Zero exato nas linhas vazias; 6,06x menor vazamento em bordas parciais.',
                   descEn: 'Exact zero on pure sky rows; 6.06x lower partial-row boundary leak.',
                   color: 'text-[#38bdf8]',
@@ -2388,7 +2519,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                   titlePt: 'Leitura Aleatória de Bloco',
                   titleEn: 'O(1) Random Block Read',
                   val: `${bo.o1_single_block_decode_us.toFixed(1)} µs (${bo.o1_random_read_speedup_vs_zlib_x}x↑)`,
-                  descPt: 'Acesso direto a 64 pixels em microssegundos (Δbloco = 0.0).',
+                  descPt: 'Acesso direto a 64 pixels em microssegundos (Δbloco = 0,0).',
                   descEn: 'Direct 64-pixel access in microseconds (Δblock = 0.0).',
                   color: 'text-[#c4b5fd]',
                 },
@@ -2407,9 +2538,9 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               story2En:
                 'Thermal floating-point noise stalls lossless zlib -9 at 1.10x (2.13 MB). Even at moderate contrast, byte-matched FP16 2D rFFT degrades brightness-temperature RMSE to 0.250 K.',
               story3Pt:
-                'Mesmo em regime de baixo contraste (11,7x — base da nossa lei de escala HDR!), o ScarCodec comprime 12,14x, reduz o erro global em 3,83x (0,065 K), reduz o erro nos jatos moleculares em 4,6x e lê canais de velocidade 34,65x mais rápido!',
+                'Mesmo em regime de baixo contraste (11,7x — base da lei de escala HDR!), o ScarCodec comprime 12,14x, reduz o erro global em 3,83x (0,065 K), reduz o erro nos jatos moleculares em 4,6x e lê canais de velocidade 34,65x mais rápido!',
               story3En:
-                'Even in the moderate-contrast regime (11.7x — anchoring the low end of our HDR scaling law!), ScarCodec compresses 12.14x, cuts RMSE by 3.83x (0.065 K), cuts outflow peak error by 4.6x, and reads blocks 34.65x faster!',
+                'Even in the moderate-contrast regime (11.7x — anchoring the low end of the HDR scaling law!), ScarCodec compresses 12.14x, cuts RMSE by 3.83x (0.065 K), cuts outflow peak error by 4.6x, and reads blocks 34.65x faster!',
               kpis: [
                 {
                   titlePt: 'Compressão Cubo de Rádio',
@@ -2422,7 +2553,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'Erro Global Temperatura (RMSE)',
                   titleEn: 'Brightness-Temp RMSE Gain',
-                  val: `${fc.rmse_gain_vs_fp16_rfft_x}x menor`,
+                  val:
+                    lang === 'pt'
+                      ? `${fc.rmse_gain_vs_fp16_rfft_x}x menor`
+                      : `${fc.rmse_gain_vs_fp16_rfft_x}x lower`,
                   descPt: `${fc.scar_codec_rmse.toFixed(4)} K vs ${fc.fp16_rfft_rmse.toFixed(4)} K na rFFT FP16 pareada.`,
                   descEn: `${fc.scar_codec_rmse.toFixed(4)} K vs ${fc.fp16_rfft_rmse.toFixed(4)} K in byte-matched FP16 rFFT.`,
                   color: 'text-[#adff2f]',
@@ -2430,7 +2564,10 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 {
                   titlePt: 'Erro nos Jatos Moleculares',
                   titleEn: 'Outflow Peak Error Gain',
-                  val: `${fc.peak_error_reduction_vs_fp16_rfft_x}x menor`,
+                  val:
+                    lang === 'pt'
+                      ? `${fc.peak_error_reduction_vs_fp16_rfft_x}x menor`
+                      : `${fc.peak_error_reduction_vs_fp16_rfft_x}x lower`,
                   descPt: `${fc.scar_codec_top32_peak_max_err} K vs ${fc.fp16_rfft_top32_peak_max_err} K nos 32 vóxeis mais intensos.`,
                   descEn: `${fc.scar_codec_top32_peak_max_err} K vs ${fc.fp16_rfft_top32_peak_max_err} K across top-32 voxels.`,
                   color: 'text-[#38bdf8]',
@@ -2439,7 +2576,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                   titlePt: 'Leitura O(1) de Canal',
                   titleEn: 'O(1) Channel Slice Read',
                   val: `${fc.o1_single_block_decode_us.toFixed(1)} µs (${fc.o1_random_read_speedup_vs_zlib_x}x↑)`,
-                  descPt: '34,65x mais rápido que descomprimir o cubo inteiro (Δbloco = 0.0).',
+                  descPt: '34,65x mais rápido que descomprimir o cubo inteiro (Δbloco = 0,0).',
                   descEn: '34.65x faster than inflating the full radio cube (Δblock = 0.0).',
                   color: 'text-[#c4b5fd]',
                 },
@@ -2458,7 +2595,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-xs font-mono font-bold text-emerald-300 uppercase tracking-wide">
                     {lang === 'pt'
-                      ? '10 Arquivos Científicos Públicos Reais em 8 Ciências (16 Ficheiros SHA-256 · Zero Sinais Sintéticos):'
+                      ? '10 Arquivos Científicos Públicos Reais em 8 Ciências (16 Arquivos SHA-256 · Zero Sinais Sintéticos):'
                       : '10 Real Public Scientific Archives Across 8 Sciences (16 SHA-256 Files · Zero Synthetic Signals):'}
                   </div>
                   {cur.liveSlice && (
@@ -2528,7 +2665,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 ref={publicCanvasRef}
                 width={920}
                 height={265}
-                className="w-full h-[255px] rounded-xl border border-zinc-800 bg-[#090b0f]"
+                className="w-full h-auto rounded-xl border border-zinc-800 bg-[#090b0f]"
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
@@ -2578,8 +2715,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 <div className="p-3.5 rounded-xl bg-zinc-900/75 border border-[#38bdf8]/30 space-y-2 text-xs font-mono">
                   <div className="font-bold text-[#38bdf8] uppercase tracking-wide">
                     {lang === 'pt'
-                      ? 'Consolidação Industrial v6.0 (Zero-PyTorch C99/SIMD · .scar/Zarr · E8 21x · 3D)'
-                      : 'v6.0 Industrial Consolidation (Zero-PyTorch C99/SIMD · .scar/Zarr · 21x E8 · 3D)'}
+                      ? 'Marco Histórico v6.0 (C99/SIMD · .scar/Zarr · E8 21x · 3D — evoluído para v7.1.0 C11/Metal/CUDA na Seção 01)'
+                      : 'v6.0 Historical Milestone (C99/SIMD · .scar/Zarr · 21x E8 · 3D — evolved to v7.1.0 C11/Metal/CUDA in Section 01)'}
                   </div>
                   <div className="space-y-1.5 text-[11px] text-zinc-300 font-sans leading-relaxed">
                     <div>
@@ -2587,12 +2724,14 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                         {v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.c_simd_pure_random_block_o1_us} µs C99/SIMD O(1) + .scar mmap & Zarr:
                       </span>{' '}
                       {lang === 'pt'
-                        ? `Zero PyTorch (apenas NumPy) · ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_pytorch_133_8us_x}x mais rápido que PyTorch e ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_zlib_4299us_x.toLocaleString()}x mais rápido que zlib -9, com container CRC32 e plugin ScarZarrCodec (codec_id="scar").`
-                        : `Zero PyTorch (NumPy only) · ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_pytorch_133_8us_x}x faster than PyTorch & ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_zlib_4299us_x.toLocaleString()}x faster than zlib -9, with CRC32 .scar mmap & ScarZarrCodec (codec_id="scar").`}
+                        ? `Sem PyTorch (referência histórica v6.0; hoje 100% C11/Metal/CUDA zero-dep na v7.1.0) · ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_pytorch_133_8us_x}x mais rápido que PyTorch e ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_zlib_4299us_x.toLocaleString(locale)}x mais rápido que zlib -9, com container CRC32 e plugin ScarZarrCodec (codec_id="scar").`
+                        : `Zero PyTorch (historical v6.0 milestone; now 100% zero-dep C11/Metal/CUDA in v7.1.0) · ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_pytorch_133_8us_x}x faster than PyTorch & ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_zlib_4299us_x.toLocaleString(locale)}x faster than zlib -9, with CRC32 .scar mmap & ScarZarrCodec (codec_id="scar").`}
                     </div>
                     <div>
                       <span className="font-mono font-bold text-emerald-300">
-                        Gosset E8 1.000 bpw ({v6Audit.pillar_4_gosset_e8_and_3d_spectral_tucker.spitzer_gosset_e8_1bpw.compression_vs_fp32_x.toFixed(1)}x) & Cubos 3D ScarCodecND:
+                        {lang === 'pt'
+                          ? `Gosset E8 1,000 bpw (${v6Audit.pillar_4_gosset_e8_and_3d_spectral_tucker.spitzer_gosset_e8_1bpw.compression_vs_fp32_x.toFixed(1)}x) & Cubos 3D ScarCodecND:`
+                          : `Gosset E8 1.000 bpw (${v6Audit.pillar_4_gosset_e8_and_3d_spectral_tucker.spitzer_gosset_e8_1bpw.compression_vs_fp32_x.toFixed(1)}x) & ScarCodecND 3D Cubes:`}
                       </span>{' '}
                       {lang === 'pt'
                         ? `Comprime Spitzer em 21,0x (100,2 KB) com erro estelar de ${v6Audit.pillar_4_gosset_e8_and_3d_spectral_tucker.spitzer_gosset_e8_1bpw.top32_peak_max_err} MJy/sr (1.710x < ZFP); no cubo 3D FCRAO [53×105×105] reduz o erro de pico para ${v6Audit.pillar_4_gosset_e8_and_3d_spectral_tucker.fcrao_l1448_3d_spectral_tucker.top32_peak_max_err} K (2,03x < FITS fpack).`
@@ -2600,7 +2739,9 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                     </div>
                     <div>
                       <span className="font-mono font-bold text-amber-300">
-                        Cota Exata L_∞ (abs_tolerance) de 10⁻²¹ (LIGO) a 1,5×10⁸ (Raios-X):
+                        {lang === 'pt'
+                          ? 'Cota Exata L_∞ (abs_tolerance) de 10⁻²¹ (LIGO) a 1,5×10⁸ (Raios-X):'
+                          : 'Exact L_∞ Bound (abs_tolerance) from 10⁻²¹ (LIGO) to 1.5×10⁸ (X-Ray):'}
                       </span>{' '}
                       {lang === 'pt'
                         ? `Escala IEEE-754 2^E sem perdas + splitting de Dekker (FP16+FP16) garante max |X - X̂| <= ε (${v6Audit.pillar_3_deterministic_linf_error_bound.measured_max_abs_error_mjy_sr} <= 12,0 MJy/sr no Spitzer; erro 0,0 no vácuo validado em ${forensicAudit.forensic_scar_codec_checks.ligo_1e_minus_21_strain.passed && forensicAudit.forensic_scar_codec_checks.chandra_xray_1p5e8_counts.passed ? '29 ordens de grandeza' : 'escala real'}).`
@@ -2622,7 +2763,9 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                       : 'Modern 2026 SOTA Benchmark (SZ3 Exascale · SPERR CDF 9/7+SPECK · Blosc2 4.15 Zstd-9 · CCSDS-121 · Frequent Directions)'}
                   </span>
                   <span className="text-[10px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">
-                    37/37 Pytest Forense · C/C++ Nativos
+                    {lang === 'pt'
+                      ? '37/37 Forense v6.2 · C11/SIMD (47.214 asserções na v7.1)'
+                      : '37/37 Forensic v6.2 · Native C11/SIMD (47,214 assertions in v7.1)'}
                   </span>
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-2.5 text-[11px] text-zinc-300 font-sans leading-relaxed">
@@ -2639,12 +2782,12 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                       {lang === 'pt' ? '2. Acesso Aleatório O(1) & Candura Científica:' : '2. O(1) Random Seek & Scientific Candor:'}
                     </span>
                     {lang === 'pt'
-                      ? `Em leitura aleatória de 64 floats no Spitzer/Holter, .scar mmap (${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.scar_c99_simd_ssd_mmap_us} µs Python / 0,388 µs C99 a ${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.scar_vq4_compression_x}x–${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.scar_e8_compression_x}x) é ${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.scar_mmap_speedup_over_blosc2_slice_x}x mais rápido que micro-chunks Blosc2 4.15 Zstd-9+BitShuffle (${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.blosc2_chunk16x64_get_slice_us} µs a apenas ${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.blosc2_lossless_compression_x}x), ${Math.round(modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.ccsds121_libaec_decode_us / modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.scar_c99_simd_ssd_mmap_us)}x > CCSDS-121 NASA/ESA, ${Math.round(modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.sz3_lorenzo.random_64sample_strip_us / modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.scar_codec.random_64sample_strip_us)}x > SZ3 e ${Math.round(modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.sperr_pwe.random_64sample_strip_us / modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.scar_codec.random_64sample_strip_us).toLocaleString()}x > SPERR! Trade-off franco: em sinais 1D/2D suaves sob cota L_∞ uniforme, codificadores de comprimento variável (SZ3/SPERR) comprimem mais (~17,8x vs 1,53x no ECG ±50 µV), porém sacrificam offsets fixos O(1) em GPU/SIMT e vazam ruído em máscaras 0,0.`
-                      : `On random 64-float reads across Spitzer/Holter, .scar mmap (${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.scar_c99_simd_ssd_mmap_us} µs Python / 0.388 µs C99 at ${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.scar_vq4_compression_x}x–${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.scar_e8_compression_x}x) beats Blosc2 4.15 Zstd-9+BitShuffle micro-chunks by ${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.scar_mmap_speedup_over_blosc2_slice_x}x (${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.blosc2_chunk16x64_get_slice_us} µs at just ${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.blosc2_lossless_compression_x}x), ${Math.round(modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.ccsds121_libaec_decode_us / modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.scar_c99_simd_ssd_mmap_us)}x > NASA/ESA CCSDS-121, ${Math.round(modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.sz3_lorenzo.random_64sample_strip_us / modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.scar_codec.random_64sample_strip_us)}x > SZ3, and ${Math.round(modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.sperr_pwe.random_64sample_strip_us / modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.scar_codec.random_64sample_strip_us).toLocaleString()}x > SPERR! Candid trade-off: on smooth fields under uniform L_∞ bounds, variable-length entropy coders (SZ3/SPERR) achieve higher ratios (~17.8x vs 1.53x on ±50 µV ECG) at the direct cost of losing fixed-offset SIMT/GPU O(1) seeks and leaking across 0.0 vacuum masks.`}
+                      ? `Em leitura aleatória de 64 floats no Spitzer/Holter, .scar mmap (${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.scar_c99_simd_ssd_mmap_us} µs wrapper / 0,388 µs C99 a ${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.scar_vq4_compression_x}x–${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.scar_e8_compression_x}x) é ${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.scar_mmap_speedup_over_blosc2_slice_x}x mais rápido que micro-chunks Blosc2 4.15 Zstd-9+BitShuffle (${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.blosc2_chunk16x64_get_slice_us} µs a apenas ${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.blosc2_lossless_compression_x}x), ${Math.round(modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.ccsds121_libaec_decode_us / modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.scar_c99_simd_ssd_mmap_us)}x > CCSDS-121 NASA/ESA, ${Math.round(modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.sz3_lorenzo.random_64sample_strip_us / modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.scar_codec.random_64sample_strip_us)}x > SZ3 e ${Math.round(modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.sperr_pwe.random_64sample_strip_us / modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.scar_codec.random_64sample_strip_us).toLocaleString(locale)}x > SPERR! Trade-off franco: em sinais 1D/2D suaves sob cota L_∞ uniforme, codificadores de comprimento variável (SZ3/SPERR) comprimem mais (~17,8x vs 1,53x no ECG ±50 µV), porém sacrificam offsets fixos O(1) em GPU/SIMT e vazam ruído em máscaras 0,0.`
+                      : `On random 64-float reads across Spitzer/Holter, .scar mmap (${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.scar_c99_simd_ssd_mmap_us} µs wrapper / 0.388 µs C99 at ${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.scar_vq4_compression_x}x–${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.scar_e8_compression_x}x) beats Blosc2 4.15 Zstd-9+BitShuffle micro-chunks by ${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.scar_mmap_speedup_over_blosc2_slice_x}x (${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.blosc2_chunk16x64_get_slice_us} µs at just ${modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.blosc2_lossless_compression_x}x), ${Math.round(modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.ccsds121_libaec_decode_us / modernSotaAudit.pillar_1_modern_chunked_storage_blosc2_bitshuffle_ccsds.random_64float_block_latency_us.scar_c99_simd_ssd_mmap_us)}x > NASA/ESA CCSDS-121, ${Math.round(modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.sz3_lorenzo.random_64sample_strip_us / modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.scar_codec.random_64sample_strip_us)}x > SZ3, and ${Math.round(modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.sperr_pwe.random_64sample_strip_us / modernSotaAudit.pillar_3_error_bounded_tradeoffs_vs_sz3_sperr_zfp.mitbih_holter_iec_50uv_bound.scar_codec.random_64sample_strip_us).toLocaleString(locale)}x > SPERR! Candid trade-off: on smooth fields under uniform L_∞ bounds, variable-length entropy coders (SZ3/SPERR) achieve higher ratios (~17.8x vs 1.53x on ±50 µV ECG) at the direct cost of losing fixed-offset SIMT/GPU O(1) seeks and leaking across 0.0 vacuum masks.`}
                   </div>
                   <div className="p-2.5 rounded-lg bg-zinc-950/75 border border-zinc-800/90">
                     <span className="font-mono font-bold text-[#c084fc] block mb-0.5">
-                      {lang === 'pt' ? '3. Streaming Sketching & RFI SOTA:' : '3. Modern Streaming Sketching & RFI SOTA:'}
+                      {lang === 'pt' ? '3. Esboço em Fluxo & RFI SOTA:' : '3. Modern Streaming Sketching & RFI SOTA:'}
                     </span>
                     {lang === 'pt'
                       ? `Em 34.816 B exatos no Holter MIT-BIH 119, SCache O(1) reconstrói o eletrodo V1 desconectado em PVCs com cos=${modernSotaAudit.pillar_4_modern_streaming_sketching_and_spectral_kurtosis.streaming_34p8kb_scache_vs_frequent_directions.scache_lead_v1_pvc_recall_cosine} em ${modernSotaAudit.pillar_4_modern_streaming_sketching_and_spectral_kurtosis.streaming_34p8kb_scache_vs_frequent_directions.scache_single_gemv_query_us} µs (${modernSotaAudit.pillar_4_modern_streaming_sketching_and_spectral_kurtosis.streaming_34p8kb_scache_vs_frequent_directions.scache_query_speedup_over_fd_x}x mais rápido que Frequent Directions SVD cos=${modernSotaAudit.pillar_4_modern_streaming_sketching_and_spectral_kurtosis.streaming_34p8kb_scache_vs_frequent_directions.frequent_directions_lead_v1_pvc_recall_cosine} em ${modernSotaAudit.pillar_4_modern_streaming_sketching_and_spectral_kurtosis.streaming_34p8kb_scache_vs_frequent_directions.frequent_directions_linear_solve_query_us} µs, que retém 0 timestamps!). No Ônibus Espacial NASA captura ${modernSotaAudit.pillar_4_modern_streaming_sketching_and_spectral_kurtosis.shuttle_rare_fault_scache_vs_vitter_reservoir.scache_rare_bypass_valve_recall_pct}% das falhas vs ${modernSotaAudit.pillar_4_modern_streaming_sketching_and_spectral_kurtosis.shuttle_rare_fault_scache_vs_vitter_reservoir.vitter_reservoir_mean_recall_pct_200trials}% do Reservoir Sampling de Vitter (${modernSotaAudit.pillar_4_modern_streaming_sketching_and_spectral_kurtosis.shuttle_rare_fault_scache_vs_vitter_reservoir.scache_gain_over_reservoir_x}x), e sob jammer de banda larga 1.000x atinge cos=${modernSotaAudit.pillar_4_modern_streaming_sketching_and_spectral_kurtosis.rfi_1000x_broadband_jammer_p_perp_vs_spectral_kurtosis.scar_p_perp_vq4_cosine} vs ${modernSotaAudit.pillar_4_modern_streaming_sketching_and_spectral_kurtosis.rfi_1000x_broadband_jammer_p_perp_vs_spectral_kurtosis.nita_gary_spectral_kurtosis_cosine} da Curtose Espectral de Nita-Gary!`
@@ -2674,8 +2817,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                       {lang === 'pt' ? '1. EEG Real PhysioNet S001R04 (Superposição Oblíqua):' : '1. Real PhysioNet S001R04 EEG (Oblique Superposition):'}
                     </span>
                     {lang === 'pt'
-                      ? `Quando 3 estados corticais humanos naturalmente correlacionados (cos pares = ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.pairwise_mode_cosines[0].toFixed(3)}, ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.pairwise_mode_cosines[1].toFixed(3)}, ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.pairwise_mode_cosines[2].toFixed(3)}) coativam e 32 eletrodos ímpares falham, a leitura Dual Biortogonal em ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.physical_bytes.toLocaleString()} B exatos eleva o cosseno cego de ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.orthogonal_wscar_32odd_blind_cosine.toFixed(4)} para ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.biorthogonal_dual_32odd_blind_cosine.toFixed(4)} e reduz o erro L2 em ${(biorthCodecAudit.experiment_2_real_physionet_oblique_scache.orthogonal_wscar_32odd_rel_l2_err / biorthCodecAudit.experiment_2_real_physionet_oblique_scache.biorthogonal_dual_32odd_rel_l2_err).toFixed(2)}x (${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.orthogonal_wscar_32odd_rel_l2_err.toFixed(4)} -> ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.biorthogonal_dual_32odd_rel_l2_err.toFixed(4)})!`
-                      : `When 3 naturally correlated human cortical states (pairwise cos = ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.pairwise_mode_cosines[0].toFixed(3)}, ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.pairwise_mode_cosines[1].toFixed(3)}, ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.pairwise_mode_cosines[2].toFixed(3)}) co-activate and 32 odd electrodes fail, Biorthogonal Dual Readout in exact ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.physical_bytes.toLocaleString()} B boosts blind cosine from ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.orthogonal_wscar_32odd_blind_cosine.toFixed(4)} to ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.biorthogonal_dual_32odd_blind_cosine.toFixed(4)} and cuts L2 error by ${(biorthCodecAudit.experiment_2_real_physionet_oblique_scache.orthogonal_wscar_32odd_rel_l2_err / biorthCodecAudit.experiment_2_real_physionet_oblique_scache.biorthogonal_dual_32odd_rel_l2_err).toFixed(2)}x (${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.orthogonal_wscar_32odd_rel_l2_err.toFixed(4)} -> ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.biorthogonal_dual_32odd_rel_l2_err.toFixed(4)})!`}
+                      ? `Quando 3 estados corticais humanos naturalmente correlacionados (cos pares = ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.pairwise_mode_cosines[0].toFixed(3)}, ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.pairwise_mode_cosines[1].toFixed(3)}, ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.pairwise_mode_cosines[2].toFixed(3)}) coativam e 32 eletrodos ímpares falham, a leitura Dual Biortogonal em ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.physical_bytes.toLocaleString(locale)} B exatos eleva o cosseno cego de ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.orthogonal_wscar_32odd_blind_cosine.toFixed(4)} para ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.biorthogonal_dual_32odd_blind_cosine.toFixed(4)} e reduz o erro L2 em ${(biorthCodecAudit.experiment_2_real_physionet_oblique_scache.orthogonal_wscar_32odd_rel_l2_err / biorthCodecAudit.experiment_2_real_physionet_oblique_scache.biorthogonal_dual_32odd_rel_l2_err).toFixed(2)}x (${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.orthogonal_wscar_32odd_rel_l2_err.toFixed(4)} -> ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.biorthogonal_dual_32odd_rel_l2_err.toFixed(4)})!`
+                      : `When 3 naturally correlated human cortical states (pairwise cos = ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.pairwise_mode_cosines[0].toFixed(3)}, ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.pairwise_mode_cosines[1].toFixed(3)}, ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.pairwise_mode_cosines[2].toFixed(3)}) co-activate and 32 odd electrodes fail, Biorthogonal Dual Readout in exact ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.physical_bytes.toLocaleString(locale)} B boosts blind cosine from ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.orthogonal_wscar_32odd_blind_cosine.toFixed(4)} to ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.biorthogonal_dual_32odd_blind_cosine.toFixed(4)} and cuts L2 error by ${(biorthCodecAudit.experiment_2_real_physionet_oblique_scache.orthogonal_wscar_32odd_rel_l2_err / biorthCodecAudit.experiment_2_real_physionet_oblique_scache.biorthogonal_dual_32odd_rel_l2_err).toFixed(2)}x (${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.orthogonal_wscar_32odd_rel_l2_err.toFixed(4)} -> ${biorthCodecAudit.experiment_2_real_physionet_oblique_scache.biorthogonal_dual_32odd_rel_l2_err.toFixed(4)})!`}
                   </div>
                   <div className="p-2.5 rounded-lg bg-zinc-950/75 border border-zinc-800/90">
                     <span className="font-mono font-bold text-[#38bdf8] block mb-0.5">
@@ -2697,7 +2840,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 <div className="p-2.5 rounded-lg bg-zinc-950/90 border border-amber-500/25 text-[11px] font-sans text-zinc-300 leading-relaxed">
                   <span className="font-mono font-bold text-emerald-300">
                     {lang === 'pt'
-                      ? '4. Benchmark Completo v6.2 nos 10 Arquivos (16 Ficheiros SHA-256 · 0 Bytes Extras no .scar):'
+                      ? '4. Benchmark Completo v6.2 nos 10 Arquivos (16 Arquivos SHA-256 · 0 Bytes Extras no .scar):'
                       : '4. Complete 10-Archive v6.2 Benchmark (16 SHA-256 Files · 0 Extra Bytes in .scar):'}
                   </span>{' '}
                   {lang === 'pt'
@@ -2757,7 +2900,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               key: 'iris_tohoku_mw91',
               labelPt: 'Sismo Mw 9.1 Tohoku',
               labelEn: 'Mw 9.1 Tohoku Quake',
-              subPt: '3,13M counts (47,7x acima do teto FP16!)',
+              subPt: '3,13M contagens (47,7x acima do teto FP16!)',
               subEn: '3.13M counts (47.7x above FP16 max!)',
             },
             {
@@ -2771,7 +2914,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
               key: 'rosat_xray_scox1',
               labelPt: 'ROSAT Raios-X Sco X-1',
               labelEn: 'ROSAT X-Ray Sco X-1',
-              subPt: '[32×128] binária de raios-X 48.200 counts',
+              subPt: '[32×128] binária de raios-X 48.200 contagens',
               subEn: '[32×128] 48,200-count X-ray binary spike',
             },
           ];
@@ -2820,8 +2963,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                   <div className="flex flex-wrap gap-1.5">
                     {(
                       [
-                        { m: 'e8' as RealSliceCodecMode, pt: 'Gosset E8 (1.0 bpw)', en: 'Gosset E8 (1.0 bpw)' },
-                        { m: 'vq4' as RealSliceCodecMode, pt: 'VQ4-Scar (2.0 bpw)', en: 'VQ4-Scar (2.0 bpw)' },
+                        { m: 'e8' as RealSliceCodecMode, pt: 'Gosset E8 (1,0 bpw)', en: 'Gosset E8 (1.0 bpw)' },
+                        { m: 'vq4' as RealSliceCodecMode, pt: 'VQ4-Scar (2,0 bpw)', en: 'VQ4-Scar (2.0 bpw)' },
                         { m: 'error_bounded' as RealSliceCodecMode, pt: 'Cota Exata L_∞ (≤ ε)', en: 'Exact L_∞ Bound (≤ ε)' },
                       ] as const
                     ).map((item) => (
@@ -2847,11 +2990,12 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                       {lang === 'pt' ? '2. Tolerância Física ε:' : '2. Physical Bound ε:'}
                     </span>
                     <span className="text-[#adff2f] font-bold">
-                      {curEps < 1e-4 ? curEps.toExponential(2) : curEps} {preset.unit}
+                      {curEps < 1e-4 ? curEps.toExponential(2) : curEps} {lang === 'pt' ? preset.unitPt : preset.unitEn}
                     </span>
                   </div>
                   <input
                     type="range"
+                    aria-label={lang === 'pt' ? 'Tolerância física máxima ε' : 'Maximum physical error bound ε'}
                     min={preset.min}
                     max={preset.max}
                     step={preset.step}
@@ -2881,6 +3025,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                   <div className="flex items-center gap-2">
                     <input
                       type="range"
+                      aria-label={lang === 'pt' ? 'Linha do inspetor de bloco O(1)' : 'O(1) block inspector row'}
                       min={0}
                       max={liveRealAudit.rows - 1}
                       step={1}
@@ -2917,7 +3062,7 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 ref={realLiveCanvasRef}
                 width={920}
                 height={315}
-                className="w-full h-[305px] rounded-xl border border-zinc-800 bg-[#090b0f]"
+                className="w-full h-auto rounded-xl border border-zinc-800 bg-[#090b0f]"
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
@@ -2944,12 +3089,12 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                     {lang === 'pt' ? 'Compressão Ao Vivo no Navegador' : 'Live Browser Compression'}
                   </span>
                   <span className="text-sm font-bold text-[#38bdf8] block">
-                    {liveRealAudit.compressionRatio.toFixed(2)}x ({liveRealAudit.scarBytes.toLocaleString()} B)
+                    {liveRealAudit.compressionRatio.toFixed(2)}x ({liveRealAudit.scarBytes.toLocaleString(locale)} B)
                   </span>
                   <span className="text-[10px] text-zinc-500 font-sans block leading-snug">
                     {lang === 'pt'
-                      ? `De ${liveRealAudit.rawFp32Bytes.toLocaleString()} B FP32 · SNR = ${liveRealAudit.scarSnrDb.toFixed(2)} dB.`
-                      : `From ${liveRealAudit.rawFp32Bytes.toLocaleString()} B raw FP32 · SNR = ${liveRealAudit.scarSnrDb.toFixed(2)} dB.`}
+                      ? `De ${liveRealAudit.rawFp32Bytes.toLocaleString(locale)} B FP32 · SNR = ${liveRealAudit.scarSnrDb.toFixed(2)} dB.`
+                      : `From ${liveRealAudit.rawFp32Bytes.toLocaleString(locale)} B raw FP32 · SNR = ${liveRealAudit.scarSnrDb.toFixed(2)} dB.`}
                   </span>
                 </div>
 
@@ -2999,7 +3144,9 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
           </span>
           <span className="inline-flex items-center gap-1 text-zinc-500">
             <Activity className="w-3.5 h-3.5 text-[#38bdf8]" />
-            Deterministic Bit-Exact · IEEE-754 FP16/INT4 TypedArrays
+            {lang === 'pt'
+              ? 'Determinístico Bit-Exato · TypedArrays IEEE-754 FP16/INT4'
+              : 'Deterministic Bit-Exact · IEEE-754 FP16/INT4 TypedArrays'}
           </span>
         </div>
       </div>

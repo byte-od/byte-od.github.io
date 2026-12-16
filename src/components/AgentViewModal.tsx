@@ -40,8 +40,8 @@ Scar-Cache is a self-contained, zero-third-party-dependency native C11/SIMD, App
    - 72.7B Single-GPU Streaming: Executes all 80 layers of Qwen2.5-72B within <= 2.40 GB peak VRAM; constant SCache O(1) keeps delta_bytes = 0 across arbitrary sequence lengths.
    - External Benchmark: 0.625 public score on Kaggle Name That LLM under <= 2.2 GB VRAM (Golden-Slice MoS + Tri-Compass).
 
-3. **Live WebGPU Labs (ScarNativeLM v6.0, ScarField v7.0, PointScarFlow v1.0 & AURA / System One)**:
-   - Interactive browser labs preserved on https://byte-od.github.io/ alongside the full unified dashboard at https://byte-od.github.io/painel/.
+3. **Interactive Browser Labs & Historical Archive**:
+   - Unified Research Dashboard at https://byte-od.github.io/painel/ plus interactive Scar-Native (WebGPU) and Physical Scar Codec browser workbenches on https://byte-od.github.io/.
 
 ## Contact
 - Direct Email: reisfilho1116@gmail.com
@@ -157,10 +157,11 @@ export const AgentViewModal: React.FC<AgentViewModalProps> = ({ isOpen, onClose,
       }
     };
 
+    let focusTimer: ReturnType<typeof setTimeout> | null = null;
     if (isOpen) {
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
-      setTimeout(() => closeButtonRef.current?.focus(), 50);
+      focusTimer = setTimeout(() => closeButtonRef.current?.focus(), 50);
       visitorTelemetry.recordAgentAction('open_modal');
       setTelemetry(visitorTelemetry.getData());
     } else {
@@ -168,6 +169,7 @@ export const AgentViewModal: React.FC<AgentViewModalProps> = ({ isOpen, onClose,
     }
 
     return () => {
+      if (focusTimer) clearTimeout(focusTimer);
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
@@ -187,13 +189,13 @@ export const AgentViewModal: React.FC<AgentViewModalProps> = ({ isOpen, onClose,
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(currentContent);
+      setCopied(true);
+      visitorTelemetry.recordAgentAction('copy_llmstxt');
+      setTelemetry(visitorTelemetry.getData());
+      setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard fallback
+      // Clipboard denied or unavailable
     }
-    setCopied(true);
-    visitorTelemetry.recordAgentAction('copy_llmstxt');
-    setTelemetry(visitorTelemetry.getData());
-    setTimeout(() => setCopied(false), 2000);
   };
 
   const handleDownload = () => {
@@ -233,7 +235,7 @@ export const AgentViewModal: React.FC<AgentViewModalProps> = ({ isOpen, onClose,
         ref={modalRef}
         className="w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#07080a] border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden font-mono text-zinc-200 focus:outline-hidden"
       >
-        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-zinc-850 bg-zinc-950/80">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-zinc-800 bg-zinc-950/80">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-[#adff2f]/10 border border-[#adff2f]/30 flex items-center justify-center text-[#adff2f]">
               <Bot className="w-4 h-4" />
@@ -248,14 +250,16 @@ export const AgentViewModal: React.FC<AgentViewModalProps> = ({ isOpen, onClose,
                 </span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 font-mono hidden sm:inline-flex items-center gap-1.5">
                   <Bot className="w-3 h-3 text-[#adff2f]" />
-                  <span className="text-[#adff2f] font-bold">{telemetry.agentViews.toLocaleString()}</span>
+                  <span className="text-[#adff2f] font-bold">
+                    {telemetry.agentViews.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US')}
+                  </span>
                   <span>{lang === 'pt' ? 'ingestões' : 'ingestions'}</span>
                 </span>
               </div>
               <p id="agent-modal-desc" className="text-[11px] text-zinc-400 mt-0.5">
                 {lang === 'pt'
-                  ? 'Especificação técnica pura de MoS, SCache O(1), VQ4-Scar, ScarCodec, ScarNativeLM, PointScarFlow e AURA.'
-                  : 'Pure technical specification of MoS, O(1) SCache, VQ4-Scar, ScarCodec, ScarNativeLM, PointScarFlow, and AURA.'}
+                  ? 'Especificação técnica de ScarCodec v7.1.0 (Paper 1 · C11/Metal/CUDA), SCache O(1), MoS, PointScarFlow e AURA.'
+                  : 'Technical specification of ScarCodec v7.1.0 (Paper 1 · C11/Metal/CUDA), O(1) SCache, MoS, PointScarFlow, and AURA.'}
               </p>
             </div>
           </div>
@@ -265,13 +269,13 @@ export const AgentViewModal: React.FC<AgentViewModalProps> = ({ isOpen, onClose,
             type="button"
             onClick={onClose}
             aria-label={lang === 'pt' ? 'Fechar janela' : 'Close modal'}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-850 transition-colors focus:ring-2 focus:ring-[#adff2f] cursor-pointer"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors focus:ring-2 focus:ring-[#adff2f] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-2.5 border-b border-zinc-850 bg-zinc-950/40 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-2.5 border-b border-zinc-800 bg-zinc-950/40 text-xs">
           <div className="flex flex-wrap items-center gap-1 p-1 bg-zinc-900 border border-zinc-800 rounded-lg">
             <button
               type="button"
@@ -326,7 +330,7 @@ export const AgentViewModal: React.FC<AgentViewModalProps> = ({ isOpen, onClose,
           <div className="flex items-center gap-2">
             <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-zinc-500 mr-2">
               <Cpu className="w-3 h-3 text-[#adff2f]" />
-              <span>100% Scar Spec</span>
+              <span>{lang === 'pt' ? 'Espec. Scar v7.1' : 'Scar Spec v7.1'}</span>
             </span>
 
             <button

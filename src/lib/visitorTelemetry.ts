@@ -6,9 +6,20 @@
  * Powered by persistent live global telemetry with local session deduplication.
  */
 
+export type TelemetryEventCode =
+  | 'human_visit'
+  | 'human_interaction'
+  | 'agent_auto'
+  | 'agent_manual'
+  | 'agent_open_modal'
+  | 'agent_copy'
+  | 'agent_download';
+
 export interface TelemetryEvent {
   id: string;
   type: 'human' | 'agent';
+  code?: TelemetryEventCode;
+  agentName?: string;
   label: string;
   timestamp: string;
   detail: string;
@@ -71,7 +82,7 @@ function detectVisitorType(): { type: 'human' | 'agent'; name: string } {
   }
 
   // 4. Default to human visitor
-  return { type: 'human', name: 'Navegador Interativo' };
+  return { type: 'human', name: 'Interactive Browser' };
 }
 
 function loadInitialData(): TelemetryData {
@@ -79,25 +90,83 @@ function loadInitialData(): TelemetryData {
     return {
       humanViews: 1,
       agentViews: 1,
-      lastAgent: 'Aguardando telemetria',
-      lastSeen: 'Em tempo real',
+      lastAgent: 'Awaiting telemetry',
+      lastSeen: 'Live',
       recentEvents: [],
       isLoading: true,
     };
   }
 
+const LEGACY_FABRICATED_AGENTS = [
+  'Claude-3.5-Sonnet',
+  'GPT-4o Deep Research',
+  'Perplexity Pro Engine',
+  'Cursor AI Composer',
+  'Gemini 2.0 Flash Agent',
+  'Recruiting LLM Agent',
+];
+
+function isLegacyFabricatedAgent(val: string): boolean {
+  return LEGACY_FABRICATED_AGENTS.some((n) => val === n || val.startsWith(`${n} (`));
+}
+
+function sanitizeAgentLabel(val: unknown): string {
+  if (typeof val !== 'string' || !val.trim()) return 'Awaiting telemetry';
+  const trimmed = val.trim();
+  if (isLegacyFabricatedAgent(trimmed)) return 'llms.txt Dossier';
+  return trimmed;
+}
+
+function sanitizeEvents(rawEvents: unknown): TelemetryEvent[] {
+  if (!Array.isArray(rawEvents)) return [];
+  const clean: TelemetryEvent[] = [];
+  for (const item of rawEvents) {
+    if (!item || typeof item !== 'object') continue;
+    const obj = item as Record<string, unknown>;
+    if (obj.type !== 'human' && obj.type !== 'agent') continue;
+    if (typeof obj.label !== 'string' || typeof obj.timestamp !== 'string') continue;
+    const label = isLegacyFabricatedAgent(obj.label.trim()) ? 'llms.txt Dossier' : obj.label;
+    const detail = typeof obj.detail === 'string' ? obj.detail : '';
+    const code = typeof obj.code === 'string' ? (obj.code as TelemetryEventCode) : undefined;
+    const agentName =
+      typeof obj.agentName === 'string' && !isLegacyFabricatedAgent(obj.agentName.trim())
+        ? obj.agentName
+        : undefined;
+    clean.push({
+      id: typeof obj.id === 'string' ? obj.id : `evt-${clean.length}`,
+      type: obj.type,
+      code,
+      agentName,
+      label,
+      timestamp: obj.timestamp,
+      detail,
+    });
+  }
+  return clean.slice(0, 12);
+}
+
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      return {
-        humanViews: typeof parsed.humanViews === 'number' ? parsed.humanViews : 1,
-        agentViews: typeof parsed.agentViews === 'number' ? parsed.agentViews : 1,
-        lastAgent: parsed.lastAgent || 'Aguardando telemetria',
-        lastSeen: parsed.lastSeen || 'Em tempo real',
-        recentEvents: Array.isArray(parsed.recentEvents) ? parsed.recentEvents : [],
-        isLoading: false,
-      };
+      if (parsed && typeof parsed === 'object') {
+        const hv =
+          typeof parsed.humanViews === 'number' && Number.isFinite(parsed.humanViews) && parsed.humanViews >= 0
+            ? Math.floor(parsed.humanViews)
+            : 1;
+        const av =
+          typeof parsed.agentViews === 'number' && Number.isFinite(parsed.agentViews) && parsed.agentViews >= 0
+            ? Math.floor(parsed.agentViews)
+            : 1;
+        return {
+          humanViews: hv,
+          agentViews: av,
+          lastAgent: sanitizeAgentLabel(parsed.lastAgent),
+          lastSeen: typeof parsed.lastSeen === 'string' && parsed.lastSeen ? parsed.lastSeen : 'Live',
+          recentEvents: sanitizeEvents(parsed.recentEvents),
+          isLoading: false,
+        };
+      }
     }
   } catch {
     // Fallback
@@ -106,8 +175,8 @@ function loadInitialData(): TelemetryData {
   return {
     humanViews: 1,
     agentViews: 1,
-    lastAgent: 'Aguardando telemetria',
-    lastSeen: 'Em tempo real',
+    lastAgent: 'Awaiting telemetry',
+    lastSeen: 'Live',
     recentEvents: [],
     isLoading: true,
   };
@@ -190,7 +259,7 @@ class TelemetryStore {
         this.notify();
       }
     } catch (e) {
-      console.warn('Falha na sincronização remota de telemetria:', e);
+      console.warn('Remote telemetry sync failed:', e);
     }
   }
 
@@ -213,41 +282,42 @@ class TelemetryStore {
         const newEvent: TelemetryEvent = {
           id: `a-${Date.now()}`,
           type: 'agent',
+          code: 'agent_auto',
+          agentName: detection.name,
           label: `${detection.name} Ingest`,
           timestamp: nowTimeStr,
-          detail: 'Ingestão automatizada de contexto',
+          detail: 'Automated context ingestion',
         };
 
         this.data = {
           ...this.data,
           agentViews: newRemoteVal ?? this.data.agentViews + 1,
           lastAgent: detection.name,
-          lastSeen: 'Agora há pouco',
+          lastSeen: 'Just now',
           recentEvents: [newEvent, ...this.data.recentEvents.slice(0, 9)],
           isLoading: false,
         };
         this.notify();
-        // Sincroniza o contador humano também
         this.syncWithRemote();
       } else {
         const newRemoteVal = await this.fetchRemoteCount(KEY_HUMANS, true);
         const newEvent: TelemetryEvent = {
           id: `h-${Date.now()}`,
           type: 'human',
-          label: 'Sessão Humana Interativa',
+          code: 'human_visit',
+          label: 'Interactive Human Session',
           timestamp: nowTimeStr,
-          detail: 'Navegação interativa no portfólio',
+          detail: 'Interactive portfolio browsing',
         };
 
         this.data = {
           ...this.data,
           humanViews: newRemoteVal ?? this.data.humanViews + 1,
-          lastSeen: 'Agora há pouco',
+          lastSeen: 'Just now',
           recentEvents: [newEvent, ...this.data.recentEvents.slice(0, 9)],
           isLoading: false,
         };
         this.notify();
-        // Sincroniza o contador de agentes também
         this.syncWithRemote();
       }
     } else {
@@ -263,15 +333,16 @@ class TelemetryStore {
     const newEvent: TelemetryEvent = {
       id: `h-${Date.now()}`,
       type: 'human',
-      label: 'Sessão Humana Interativa',
+      code: 'human_interaction',
+      label: 'Interactive Human Session',
       timestamp: nowTimeStr,
-      detail: 'Interação direta no portfólio',
+      detail: 'Direct portfolio interaction',
     };
 
     this.data = {
       ...this.data,
       humanViews: newRemoteVal ?? this.data.humanViews + 1,
-      lastSeen: 'Agora',
+      lastSeen: 'Now',
       recentEvents: [newEvent, ...this.data.recentEvents.slice(0, 9)],
     };
     this.notify();
@@ -281,22 +352,19 @@ class TelemetryStore {
     action: 'view_page' | 'open_modal' | 'copy_llmstxt' | 'download_llmstxt',
     customAgentName?: string
   ) {
-    const agentNames = [
-      'Claude-3.5-Sonnet',
-      'GPT-4o Deep Research',
-      'Perplexity Pro Engine',
-      'Cursor AI Composer',
-      'Gemini 2.0 Flash Agent',
-      'Recruiting LLM Agent',
-    ];
-    const pickedAgent =
-      customAgentName ||
-      agentNames[Math.floor(Math.random() * agentNames.length)];
-
-    let detail = 'Acesso ao dossiê llms.txt';
-    if (action === 'open_modal') detail = 'Abertura do dossiê de agentes';
-    if (action === 'copy_llmstxt') detail = 'Cópia de llms.txt para prompt de sistema';
-    if (action === 'download_llmstxt') detail = 'Download de llms.txt para ingestão';
+    const pickedAgent = customAgentName || 'llms.txt Dossier';
+    let code: TelemetryEventCode = 'agent_manual';
+    let detail = 'Accessed llms.txt dossier';
+    if (action === 'open_modal') {
+      code = 'agent_open_modal';
+      detail = 'Opened AI agent dossier modal';
+    } else if (action === 'copy_llmstxt') {
+      code = 'agent_copy';
+      detail = 'Copied llms.txt specification';
+    } else if (action === 'download_llmstxt') {
+      code = 'agent_download';
+      detail = 'Downloaded llms.txt specification';
+    }
 
     const nowTimeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const newRemoteVal = await this.fetchRemoteCount(KEY_AGENTS, true);
@@ -304,7 +372,9 @@ class TelemetryStore {
     const newEvent: TelemetryEvent = {
       id: `a-${Date.now()}`,
       type: 'agent',
-      label: `${pickedAgent}`,
+      code,
+      agentName: customAgentName,
+      label: pickedAgent,
       timestamp: nowTimeStr,
       detail,
     };
@@ -313,7 +383,7 @@ class TelemetryStore {
       ...this.data,
       agentViews: newRemoteVal ?? this.data.agentViews + 1,
       lastAgent: `${pickedAgent} (${detail})`,
-      lastSeen: 'Agora',
+      lastSeen: 'Now',
       recentEvents: [newEvent, ...this.data.recentEvents.slice(0, 9)],
     };
     this.notify();

@@ -2,7 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { AlertTriangle, ExternalLink, ShieldAlert } from 'lucide-react';
 import { isHostAuthorized, logHostIntegrityCheck } from '../lib/hostIntegrityGuard';
 
-export const HostIntegrityBanner: React.FC = () => {
+interface HostIntegrityBannerProps {
+  lang?: 'en' | 'pt';
+}
+
+export const HostIntegrityBanner: React.FC<HostIntegrityBannerProps> = ({ lang = 'en' }) => {
   const [isUnauthorized, setIsUnauthorized] = useState(false);
   const [hostname, setHostname] = useState('');
 
@@ -12,9 +16,9 @@ export const HostIntegrityBanner: React.FC = () => {
 
     if (!authorized) {
       setIsUnauthorized(true);
-      setHostname(window.location.hostname || 'desconhecido');
+      setHostname(window.location.hostname || (lang === 'pt' ? 'desconhecido' : 'unknown'));
     }
-  }, []);
+  }, [lang]);
 
   if (!isUnauthorized) {
     return null;
@@ -33,12 +37,22 @@ export const HostIntegrityBanner: React.FC = () => {
             <ShieldAlert className="w-5 h-5 text-red-400 shrink-0 animate-pulse" />
             <div>
               <span className="font-bold text-red-300 uppercase tracking-wide">
-                Espelho Não Autorizado / Unauthorized Mirror:
+                {lang === 'pt' ? 'Espelho Não Autorizado:' : 'Unauthorized Mirror:'}
               </span>{' '}
               <span className="text-zinc-200">
-                Este domínio (<code className="text-red-200 underline">{hostname}</code>) é uma cópia não autorizada.
-                O portfólio, código e modelos de IA foram desenvolvidos por{' '}
-                <strong className="text-white">Julio Cesar Reis Filho (@byte-od)</strong>.
+                {lang === 'pt' ? (
+                  <>
+                    Este domínio (<code className="text-red-200 underline">{hostname}</code>) é uma cópia não autorizada.
+                    O portfólio, o código e os modelos foram desenvolvidos por{' '}
+                    <strong className="text-white">Julio Cesar da Costa Reis Filho (@byte-od)</strong>.
+                  </>
+                ) : (
+                  <>
+                    This domain (<code className="text-red-200 underline">{hostname}</code>) is an unauthorized mirror.
+                    This portfolio, source code, and research were authored by{' '}
+                    <strong className="text-white">Julio Cesar da Costa Reis Filho (@byte-od)</strong>.
+                  </>
+                )}
               </span>
             </div>
           </div>
@@ -48,7 +62,7 @@ export const HostIntegrityBanner: React.FC = () => {
             rel="noopener noreferrer"
             className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 bg-red-500 hover:bg-red-400 text-black font-bold text-xs rounded transition-all shadow-md hover:scale-105"
           >
-            Acessar Original Autorizado
+            {lang === 'pt' ? 'Acessar Original Autorizado' : 'Visit Authorized Original'}
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -58,7 +72,7 @@ export const HostIntegrityBanner: React.FC = () => {
       <div className="fixed bottom-4 left-4 z-[9999] pointer-events-auto bg-black/90 border border-red-500/80 px-3 py-2 rounded shadow-2xl text-[11px] font-mono text-zinc-300 flex items-center gap-2">
         <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
         <span>
-          Cópia não autorizada de{' '}
+          {lang === 'pt' ? 'Cópia não autorizada de ' : 'Unauthorized copy of '}
           <a
             href="https://byte-od.github.io"
             className="text-[#adff2f] hover:underline font-semibold"

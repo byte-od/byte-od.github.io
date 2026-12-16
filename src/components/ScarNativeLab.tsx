@@ -147,17 +147,29 @@ function wrapEpistemicPrompt(lang: V6PolyglotLang, rawQuestion: string): string 
 }
 
 export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
+  const defaultEpistemic = lang === 'pt' ? EPISTEMIC_PRESETS[0] : EPISTEMIC_PRESETS[1];
   const [tab, setTab] = useState<LabTab>('live_o1');
   const [polyLang, setPolyLang] = useState<V6PolyglotLang>(lang === 'pt' ? 'pt' : 'en');
   const [passkeyCode, setPasskeyCode] = useState<string>('742');
+  const [executedPasskey, setExecutedPasskey] = useState<string>('742');
   const [clauses, setClauses] = useState<number>(8);
   const [streamStages, setStreamStages] = useState<boolean>(false);
 
   const [selectedDocId, setSelectedDocId] = useState<string>('doc_00_orbital');
   const [selectedCartridgeId, setSelectedCartridgeId] = useState<string>('ent_orion');
 
-  const [abstainLang, setAbstainLang] = useState<V6PolyglotLang>('pt');
-  const [abstainQuery, setAbstainQuery] = useState<string>(EPISTEMIC_PRESETS[0].query);
+  const [abstainLang, setAbstainLang] = useState<V6PolyglotLang>(defaultEpistemic.lang);
+  const [abstainQuery, setAbstainQuery] = useState<string>(defaultEpistemic.query);
+  const locale = lang === 'pt' ? 'pt-BR' : 'en-US';
+  const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+
+  useEffect(() => {
+    const nextPoly: V6PolyglotLang = lang === 'pt' ? 'pt' : 'en';
+    const nextEp = lang === 'pt' ? EPISTEMIC_PRESETS[0] : EPISTEMIC_PRESETS[1];
+    setPolyLang(nextPoly);
+    setAbstainLang(nextEp.lang);
+    setAbstainQuery(nextEp.query);
+  }, [lang]);
 
   const [engine, setEngine] = useState<ScarNativeV6WebGpuBrowserEngine | null>(null);
   const [audit, setAudit] = useState<ScarNativeV6AuditReportJSON | null>(null);
@@ -283,15 +295,19 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
     async function runInitialChecks() {
       await yieldFrame();
       if (cancelled || !engine) return;
-      await runPasskeyComparison(polyLang, passkeyCode, clauses, streamStages);
+      await runPasskeyComparison(polyLang, passkeyCode, clauses, streamStages, () => cancelled);
       await yieldFrame();
       if (cancelled || !engine) return;
       if (engine.cpuRef.manifest.cartridges.length > 0) {
-        await runCartridgeQuery(polyLang, engine.cpuRef.manifest.cartridges[0], streamStages);
+        const initCart =
+          engine.cpuRef.manifest.cartridges.find((c) => c.cartridge_id === selectedCartridgeId) ??
+          engine.cpuRef.manifest.cartridges[0];
+        await runCartridgeQuery(polyLang, initCart, streamStages, () => cancelled);
       }
       await yieldFrame();
       if (cancelled) return;
-      await runAbstainCheck(EPISTEMIC_PRESETS[0].lang, EPISTEMIC_PRESETS[0].query, streamStages);
+      const initEp = lang === 'pt' ? EPISTEMIC_PRESETS[0] : EPISTEMIC_PRESETS[1];
+      await runAbstainCheck(initEp.lang, initEp.query, streamStages, () => cancelled);
     }
     void runInitialChecks();
     return () => {
@@ -304,7 +320,8 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
     lg: V6PolyglotLang,
     code: string,
     nClauses: number,
-    useStreaming: boolean
+    useStreaming: boolean,
+    isCancelled?: () => boolean
   ) {
     if (!engine) return;
     setIsBusy(true);
@@ -318,6 +335,7 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
         enableWidrowHoff: true,
         enableMicroPages: true,
       });
+      if (isCancelled?.()) return;
       const noDtOut = engine.cpuRef.generate(prompt, {
         maxNewTokens: 16,
         useScarStore: false,
@@ -325,17 +343,20 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
         enableWidrowHoff: false,
         enableMicroPages: false,
       });
+      if (isCancelled?.()) return;
+      setExecutedPasskey(cleanCode);
       setFullResult(fullOut);
       setNoDualTierResult(noDtOut);
     } finally {
-      setIsBusy(false);
+      if (!isCancelled?.()) setIsBusy(false);
     }
   }
 
   async function runCartridgeQuery(
     lg: V6PolyglotLang,
     cartMeta: ScarV6CartridgeMetaJSON | null,
-    useStreaming: boolean
+    useStreaming: boolean,
+    isCancelled?: () => boolean
   ) {
     if (!engine || !cartMeta) return;
     setIsBusy(true);
@@ -348,13 +369,19 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
         queryLang: null,
         streamStages: useStreaming,
       });
+      if (isCancelled?.()) return;
       setFactResult(res);
     } finally {
-      setIsBusy(false);
+      if (!isCancelled?.()) setIsBusy(false);
     }
   }
 
-  async function runAbstainCheck(lg: V6PolyglotLang, rawQ: string, useStreaming: boolean) {
+  async function runAbstainCheck(
+    lg: V6PolyglotLang,
+    rawQ: string,
+    useStreaming: boolean,
+    isCancelled?: () => boolean
+  ) {
     if (!engine) return;
     setIsBusy(true);
     try {
@@ -365,9 +392,10 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
         queryLang: lg,
         streamStages: useStreaming,
       });
+      if (isCancelled?.()) return;
       setAbstainResult(res);
     } finally {
-      setIsBusy(false);
+      if (!isCancelled?.()) setIsBusy(false);
     }
   }
 
@@ -488,9 +516,9 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
 
     ctx.fillStyle = '#a1a1aa';
     ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillText('step 1 (Tabula Rasa)', padL, h - 12);
-    ctx.fillText(`step ${maxStep}`, w - padR - 68, h - 12);
-  }, [tab, audit]);
+    ctx.fillText(lang === 'pt' ? 'passo 1 (Tabula Rasa)' : 'step 1 (Tabula Rasa)', padL, h - 12);
+    ctx.fillText(lang === 'pt' ? `passo ${maxStep}` : `step ${maxStep}`, w - padR - 74, h - 12);
+  }, [tab, audit, lang]);
 
   const frontierBudget = useMemo(() => {
     if (audit?.vram_architectural_budgets?.v6_frontier_96l_d8192) {
@@ -543,24 +571,35 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
       ref={sectionRef}
       id="scar-native-lab"
       data-testid="scar-native-v6-lab"
-      className="relative rounded-3xl bg-zinc-950/90 border border-[#adff2f]/40 p-6 sm:p-8 shadow-[0_0_50px_rgba(173,255,47,0.08)] space-y-6"
+      className="relative rounded-3xl bg-zinc-950/90 border border-[#adff2f]/40 p-6 sm:p-8 shadow-[0_0_50px_rgba(173,255,47,0.08)] space-y-6 scroll-mt-24"
     >
       {/* Header (Full-Width Stacked + Balanced 3-Column Tab Grid) */}
       <div className="space-y-4 border-b border-zinc-800 pb-5">
         <div className="space-y-2.5">
+          <div className="text-xs font-mono text-[#adff2f] uppercase tracking-wider">
+            {lang === 'pt'
+              ? '02. Laboratório WebGPU Interativo · Motor Pure Scar-Native v6.0'
+              : '02. Interactive WebGPU Lab · Pure Scar-Native Engine v6.0'}
+          </div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[#adff2f]/15 text-[#adff2f] border border-[#adff2f]/40">
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              <span>PURE SCAR-NATIVE ENGINE v6.0 · TABULA RASA (NVIDIA A100)</span>
+              <span>
+                {lang === 'pt'
+                  ? 'MOTOR SCAR-NATIVE v6.0 · TABULA RASA (NVIDIA A100)'
+                  : 'PURE SCAR-NATIVE ENGINE v6.0 · TABULA RASA (NVIDIA A100)'}
+              </span>
             </span>
             <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-[#38bdf8]">
-              26 WGSL 1.0 Shaders · {shardMiB} MiB Resident ({streamMiB} MiB Stream) · SCache {scacheKb} KB (Δ +0 B)
+              {lang === 'pt'
+                ? `26 Shaders WGSL 1.0 · ${shardMiB} MiB Residente (${streamMiB} MiB Streaming) · SCache ${scacheKb} KB (Δ +0 B)`
+                : `26 WGSL 1.0 Shaders · ${shardMiB} MiB Resident (${streamMiB} MiB Stream) · SCache ${scacheKb} KB (Δ +0 B)`}
             </span>
             {engine?.liveParityCosine != null && (
               <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
-                WebGPU 26-Shader cos = {engine.liveParityCosine.toFixed(7)}
+                {lang === 'pt' ? 'WebGPU 26-Shaders' : 'WebGPU 26-Shader'} cos = {engine.liveParityCosine.toFixed(7)}
                 {engine.stageStreamingMaxDiff != null
-                  ? ` · Stream Δ = ${engine.stageStreamingMaxDiff.toExponential(1)}`
+                  ? ` · ${lang === 'pt' ? 'Δ Streaming' : 'Stream Δ'} = ${engine.stageStreamingMaxDiff.toExponential(1)}`
                   : ''}
               </span>
             )}
@@ -572,7 +611,7 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
             {lang === 'pt'
-              ? `Pré-treinado 100% do zero (t = 0, zero camadas nn.Linear) em NVIDIA A100 via scan paralelo Chunkwise WY (${wySpeedup}x speedup): BPE nativo de 4.096 tokens (0 <unk>, token epistêmico <abstain>), 3 Estágios Universais VQ4 compartilhados em 12 camadas com Stage-Streaming sequencial, bancos por camada de Especialistas MoS Direcionais ReLU INT4 (Shaders #23–#24), SCache Dual-Tier O(1) (Micro-Pages por surpresa + Widrow-Hoff W_scar, Shaders #25–#26) e compilador mos-digest (24 cartuchos .scarstore alinhados a 4 KB com alinhamento Procrustes R_lang ∈ SO(D) e wipe LGPD 0x00 por documento).`
+              ? `Pré-treinado 100% do zero (t = 0, zero camadas nn.Linear) em NVIDIA A100 via scan paralelo Chunkwise WY (${wySpeedup}x speedup): BPE nativo de 4.096 tokens (0 <unk>, token epistêmico <abstain>), 3 Estágios Universais VQ4 compartilhados em 12 camadas com Stage-Streaming sequencial, bancos por camada de Especialistas MoS Direcionais ReLU INT4 (Shaders #23–#24), SCache Dual-Tier O(1) (Micro-Pages por surpresa + Widrow-Hoff W_scar, Shaders #25–#26) e compilador mos-digest (24 cartuchos .scarstore alinhados a 4 KB com alinhamento Procrustes R_lang ∈ SO(D) e limpeza LGPD 0x00 por documento).`
               : `Pretrained 100% from scratch (t = 0, zero nn.Linear modules) on NVIDIA A100 via parallel Chunkwise WY scan (${wySpeedup}x speedup): native 4,096-vocab byte-level BPE (0 <unk>, native <abstain> token), 3 Shared-Stage Universal VQ4 substrates across 12 layers with sequential Stage-Streaming, per-layer Directional ReLU INT4 MoS Scar Experts (Shaders #23–#24), Dual-Tier O(1) SCache (Surprise Micro-Pages + Widrow-Hoff W_scar, Shaders #25–#26), and mos-digest compiler (24 4 KB-aligned .scarstore cartridges with R_lang ∈ SO(D) Procrustes routing and document-level 0x00 GDPR wipe).`}
           </p>
         </div>
@@ -589,7 +628,7 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
             }`}
           >
             <Cpu className="w-3.5 h-3.5 shrink-0" />
-            <span>{lang === 'pt' ? '1. Dual-Tier O(1) & MoS Stream' : '1. Dual-Tier O(1) & MoS Stream'}</span>
+            <span>{lang === 'pt' ? '1. SCache Dual-Tier O(1) & MoS' : '1. Dual-Tier O(1) & MoS Stream'}</span>
           </button>
           <button
             type="button"
@@ -601,7 +640,11 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
             }`}
           >
             <Database className="w-3.5 h-3.5 shrink-0" />
-            <span>{lang === 'pt' ? '2. mos-digest · 0x00 & <abstain>' : '2. mos-digest · 0x00 & <abstain>'}</span>
+            <span>
+              {lang === 'pt'
+                ? '2. Cartuchos mos-digest · 0x00 & <abstain>'
+                : '2. mos-digest Cartridges · 0x00 & <abstain>'}
+            </span>
           </button>
           <button
             type="button"
@@ -655,10 +698,11 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
             </div>
 
             <div className="lg:col-span-2">
-              <label className="block text-[11px] font-mono text-zinc-400 mb-1.5">
-                {lang === 'pt' ? 'Passkey (3 dígitos)' : 'Passkey (3 digits)'}
+              <label htmlFor="scarnative-passkey-input" className="block text-[11px] font-mono text-zinc-400 mb-1.5">
+                {lang === 'pt' ? 'Senha (3 dígitos)' : 'Passkey (3 digits)'}
               </label>
               <input
+                id="scarnative-passkey-input"
                 type="text"
                 maxLength={3}
                 value={passkeyCode}
@@ -668,12 +712,13 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
             </div>
 
             <div className="lg:col-span-3">
-              <label className="block text-[11px] font-mono text-zinc-400 mb-1.5">
+              <label htmlFor="scarnative-horizon-range" className="block text-[11px] font-mono text-zinc-400 mb-1.5">
                 {lang === 'pt'
                   ? `Horizonte (${clauses} cláusulas · >> S+W=24)`
                   : `Horizon (${clauses} clauses · >> S+W=24)`}
               </label>
               <input
+                id="scarnative-horizon-range"
                 type="range"
                 min={4}
                 max={36}
@@ -685,9 +730,9 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
             </div>
 
             <div className="lg:col-span-2">
-              <label className="block text-[11px] font-mono text-zinc-400 mb-1.5">
+              <span className="block text-[11px] font-mono text-zinc-400 mb-1.5">
                 {lang === 'pt' ? 'Modo de Pesos' : 'Weight Mode'}
-              </label>
+              </span>
               <button
                 type="button"
                 onClick={() => {
@@ -704,7 +749,11 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
                 <Layers className="w-3.5 h-3.5 shrink-0" />
                 <span>
                   {streamStages
-                    ? `Stream (${streamMiB}M)`
+                    ? lang === 'pt'
+                      ? `Streaming (${streamMiB}M)`
+                      : `Stream (${streamMiB}M)`
+                    : lang === 'pt'
+                    ? `Residente (${shardMiB}M)`
                     : `Resident (${shardMiB}M)`}
                 </span>
               </button>
@@ -729,13 +778,21 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-mono font-bold text-[#adff2f] flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" />
-                  ScarNativeLM v6.0 Full (Shaders #23–#26 · Micro-Pages + W_scar)
+                  {lang === 'pt'
+                    ? 'ScarNativeLM v6.0 Completo (Shaders #23–#26 · Micro-Pages + W_scar)'
+                    : 'ScarNativeLM v6.0 Full (Shaders #23–#26 · Micro-Pages + W_scar)'}
                 </span>
                 <span className="text-[11px] font-mono text-zinc-400">
                   {fullResult?.backend?.startsWith('webgpu')
                     ? fullResult.streamStages
-                      ? 'WebGPU 26-Shader (1-Stage Stream)'
+                      ? lang === 'pt'
+                        ? 'WebGPU 26-Shaders (Streaming 1-Estágio)'
+                        : 'WebGPU 26-Shader (1-Stage Stream)'
+                      : lang === 'pt'
+                      ? 'WebGPU 26-Shaders (Residente)'
                       : 'WebGPU 26-Shader (Resident)'
+                    : lang === 'pt'
+                    ? 'CPU Bit-Exata'
                     : 'CPU Bit-Exact'}
                 </span>
               </div>
@@ -746,45 +803,59 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
                 <>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
                     <div className="p-2 rounded bg-zinc-950 border border-zinc-800">
-                      <span className="text-zinc-500 block">BPE Tokens</span>
+                      <span className="text-zinc-500 block">{lang === 'pt' ? 'Tokens BPE' : 'BPE Tokens'}</span>
                       <span className="text-white font-bold">{fullResult.prefillTokens} tok (S+W=24)</span>
                     </div>
                     <div className="p-2 rounded bg-zinc-950 border border-zinc-800">
-                      <span className="text-zinc-500 block">Dual-Tier SCache</span>
+                      <span className="text-zinc-500 block">
+                        {lang === 'pt' ? 'SCache Dual-Tier' : 'Dual-Tier SCache'}
+                      </span>
                       <span className="text-[#adff2f] font-bold">
                         {(fullResult.scacheBytesFinal / 1024).toFixed(1)} KB (Δ +{fullResult.scacheDeltaBytes} B)
                       </span>
                     </div>
                     <div className="p-2 rounded bg-zinc-950 border border-zinc-800">
-                      <span className="text-zinc-500 block">Surprise Micro-Pages</span>
+                      <span className="text-zinc-500 block">
+                        {lang === 'pt' ? 'Micro-Pages Surpresa' : 'Surprise Micro-Pages'}
+                      </span>
                       <span className="text-[#38bdf8] font-bold">
-                        {fullResult.promotedMicroPagesTotal} slots promoted
+                        {fullResult.promotedMicroPagesTotal} {lang === 'pt' ? 'slots promovidos' : 'slots promoted'}
                       </span>
                     </div>
                     <div className="p-2 rounded bg-zinc-950 border border-zinc-800">
-                      <span className="text-zinc-500 block">Recall & VRAM</span>
+                      <span className="text-zinc-500 block">
+                        {lang === 'pt' ? 'Recall & VRAM' : 'Recall & VRAM'}
+                      </span>
                       <span
                         className={
-                          matchesPasskeyAnswer(fullResult.outputText, passkeyCode)
+                          matchesPasskeyAnswer(fullResult.outputText, executedPasskey)
                             ? 'text-emerald-400 font-bold'
                             : 'text-amber-300 font-bold'
                         }
                       >
-                        {matchesPasskeyAnswer(fullResult.outputText, passkeyCode) ? '3/3 MATCH' : 'PARTIAL'} ·{' '}
-                        {(fullResult.activeWeightGpuBytes / (1024 * 1024)).toFixed(2)} MiB
+                        {matchesPasskeyAnswer(fullResult.outputText, executedPasskey)
+                          ? lang === 'pt'
+                            ? '3/3 EXATO'
+                            : '3/3 MATCH'
+                          : lang === 'pt'
+                          ? 'PARCIAL'
+                          : 'PARTIAL'}{' '}
+                        · {(fullResult.activeWeightGpuBytes / (1024 * 1024)).toFixed(2)} MiB
                       </span>
                     </div>
                   </div>
 
                   {fullResult.selectedExpertsByLayer.length > 0 && (
                     <div className="p-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 space-y-1.5">
-                      <div className="text-[10px] font-mono text-zinc-400 flex items-center justify-between">
+                      <div className="text-[10px] font-mono text-zinc-400 flex items-center justify-between gap-2">
                         <span>
                           {lang === 'pt'
                             ? 'Roteamento Nativo MoS Top-2 Cicatrizes ReLU INT4 (Shaders #23–#24):'
                             : 'Native MoS Top-2 Directional ReLU INT4 Scar Routing (Shaders #23–#24):'}
                         </span>
-                        <span className="text-[#adff2f]">3 Shared Stages × 4 Layers</span>
+                        <span className="text-[#adff2f]">
+                          {lang === 'pt' ? '3 Estágios × 4 Camadas' : '3 Shared Stages × 4 Layers'}
+                        </span>
                       </div>
                       <div className="grid grid-cols-4 sm:grid-cols-6 gap-1 text-[10px] font-mono">
                         {fullResult.selectedExpertsByLayer.map((exps, lIdx) => (
@@ -813,7 +884,9 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
                     ? 'Ablação Sem Dual-Tier SCache (Apenas Sinks=4 + Anel=20)'
                     : 'Ablation Without Dual-Tier SCache (Sinks=4 + Ring=20 Only)'}
                 </span>
-                <span className="text-[11px] font-mono text-zinc-500">Pages=0 · W_scar=0</span>
+                <span className="text-[11px] font-mono text-zinc-500">
+                  {lang === 'pt' ? 'Páginas=0 · W_scar=0' : 'Pages=0 · W_scar=0'}
+                </span>
               </div>
               <div className="p-3 rounded-xl bg-black/60 border border-zinc-800 font-mono text-sm text-zinc-300 min-h-[48px]">
                 {noDualTierResult ? noDualTierResult.outputText : '...'}
@@ -821,19 +894,34 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
               {noDualTierResult && (
                 <div className="grid grid-cols-3 gap-2 text-[11px] font-mono">
                   <div className="p-2 rounded bg-zinc-950 border border-zinc-800">
-                    <span className="text-zinc-500 block">Evicted Distance</span>
+                    <span className="text-zinc-500 block">
+                      {lang === 'pt' ? 'Distância Descartada' : 'Evicted Distance'}
+                    </span>
                     <span className="text-zinc-300 font-bold">
-                      &gt;{Math.max(0, noDualTierResult.prefillTokens - 24)} tok ago
+                      &gt;{Math.max(0, noDualTierResult.prefillTokens - 24)}{' '}
+                      {lang === 'pt' ? 'tok atrás' : 'tok ago'}
                     </span>
                   </div>
                   <div className="p-2 rounded bg-zinc-950 border border-zinc-800">
-                    <span className="text-zinc-500 block">Dual-Tier Memory</span>
-                    <span className="text-rose-400 font-bold">DISABLED (0.0)</span>
+                    <span className="text-zinc-500 block">
+                      {lang === 'pt' ? 'Memória Dual-Tier' : 'Dual-Tier Memory'}
+                    </span>
+                    <span className="text-rose-400 font-bold">
+                      {lang === 'pt' ? 'DESATIVADA (0,0)' : 'DISABLED (0.0)'}
+                    </span>
                   </div>
                   <div className="p-2 rounded bg-zinc-950 border border-zinc-800">
-                    <span className="text-zinc-500 block">Recall Status</span>
+                    <span className="text-zinc-500 block">
+                      {lang === 'pt' ? 'Status do Recall' : 'Recall Status'}
+                    </span>
                     <span className="text-rose-400 font-bold">
-                      {matchesPasskeyAnswer(noDualTierResult.outputText, passkeyCode) ? 'MATCH' : 'EVICTED / LOST'}
+                      {matchesPasskeyAnswer(noDualTierResult.outputText, executedPasskey)
+                        ? lang === 'pt'
+                          ? 'EXATO'
+                          : 'MATCH'
+                        : lang === 'pt'
+                        ? 'DESCARTADO / PERDIDO'
+                        : 'EVICTED / LOST'}
                     </span>
                   </div>
                 </div>
@@ -904,7 +992,7 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>
                     {lang === 'pt'
-                      ? `Wipe LGPD 0x00 no Documento (${docCartridges.length} Cartuchos)`
+                      ? `Limpeza LGPD 0x00 no Documento (${docCartridges.length} Cartuchos)`
                       : `0x00 GDPR Wipe Entire Document (${docCartridges.length} Cartridges)`}
                   </span>
                 </>
@@ -935,7 +1023,11 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
                     {isWiped && <span className="text-[9px] text-rose-400">0x00</span>}
                   </div>
                   <div className="text-[10px] text-zinc-400 mt-0.5">
-                    {isWiped ? 'WIPED (<abstain>)' : `${cm.attribute_en}: ${cm.value_str}`}
+                    {isWiped
+                      ? lang === 'pt'
+                        ? 'APAGADO (<abstain>)'
+                        : 'WIPED (<abstain>)'
+                      : `${cm.attributes_polyglot?.[lang] ?? cm.attribute_en}: ${cm.value_str}`}
                   </div>
                 </button>
               );
@@ -953,7 +1045,7 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
                       : 'Compiled via mos-digest ONLY in English (EN, 0 SGD) · Procrustes R_lang ∈ SO(D) alignment:'}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {(['pt', 'en', 'es', 'fr'] as const).map((lg) => (
                     <button
                       key={lg}
@@ -988,7 +1080,7 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
                     ) : (
                       <>
                         <Trash2 className="w-3.5 h-3.5" />
-                        <span>{lang === 'pt' ? 'Wipe 0x00 Individual' : 'Single 0x00 Wipe'}</span>
+                        <span>{lang === 'pt' ? 'Limpeza 0x00 Individual' : 'Single 0x00 Wipe'}</span>
                       </>
                     )}
                   </button>
@@ -996,41 +1088,55 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
               </div>
 
               <div className="p-3.5 rounded-xl bg-black/70 border border-zinc-800 font-mono text-xs text-zinc-400 space-y-1.5">
-                <div>Prompt: {buildV6FactPrompt(polyLang, selectedCartridge)}</div>
+                <div>{lang === 'pt' ? 'Entrada:' : 'Prompt:'} {buildV6FactPrompt(polyLang, selectedCartridge)}</div>
                 <div className="text-sm text-white font-bold">
-                  Output: {factResult ? factResult.outputTextWithTags : '...'}
+                  {lang === 'pt' ? 'Saída:' : 'Output:'} {factResult ? factResult.outputTextWithTags : '...'}
                 </div>
               </div>
 
               {factResult && (
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs font-mono">
-                  <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-                    <span className="text-[10px] text-zinc-500 block">Golden-Slice L9 Route</span>
-                    <span className="text-[#38bdf8] font-bold">
-                      {factResult.routedCartridgeId ?? 'NONE (<abstain>)'}
+                <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 text-xs font-mono">
+                  <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 min-w-0">
+                    <span className="text-[10px] text-zinc-500 block">
+                      {lang === 'pt' ? 'Rota Golden-Slice L9' : 'Golden-Slice L9 Route'}
+                    </span>
+                    <span className="text-[#38bdf8] font-bold break-all">
+                      {factResult.routedCartridgeId ?? (lang === 'pt' ? 'NENHUM (<abstain>)' : 'NONE (<abstain>)')}
                     </span>
                   </div>
-                  <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-                    <span className="text-[10px] text-zinc-500 block">Auto-Detected R_lang</span>
+                  <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 min-w-0">
+                    <span className="text-[10px] text-zinc-500 block">
+                      {lang === 'pt' ? 'R_lang Autodetectado' : 'Auto-Detected R_lang'}
+                    </span>
                     <span className="text-white font-bold uppercase">
                       {factResult.resolvedLang} · cos {factResult.routedCosine.toFixed(4)}
                     </span>
                   </div>
-                  <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-                    <span className="text-[10px] text-zinc-500 block">HTTP 206 Byte Range</span>
-                    <span className="text-[#adff2f] font-bold">{selectedCartridge.http_206_range}</span>
+                  <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 min-w-0">
+                    <span className="text-[10px] text-zinc-500 block">
+                      {lang === 'pt' ? 'Faixa de Bytes HTTP 206' : 'HTTP 206 Byte Range'}
+                    </span>
+                    <span className="text-[#adff2f] font-bold break-all">{selectedCartridge.http_206_range}</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-                    <span className="text-[10px] text-zinc-500 block">4 KB OS Page Size</span>
+                  <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 min-w-0">
+                    <span className="text-[10px] text-zinc-500 block">
+                      {lang === 'pt' ? 'Página SO 4 KB' : '4 KB OS Page Size'}
+                    </span>
                     <span className="text-white font-bold">
-                      {selectedCartridge.record_bytes.toLocaleString()} B (
+                      {selectedCartridge.record_bytes.toLocaleString(locale)} B (
                       {Math.round(selectedCartridge.record_bytes / 4096)} × 4 KB)
                     </span>
                   </div>
-                  <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-                    <span className="text-[10px] text-zinc-500 block">0x00 GDPR max |Δlogits|</span>
+                  <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 min-w-0">
+                    <span className="text-[10px] text-zinc-500 block">
+                      {lang === 'pt' ? '0x00 LGPD max |Δlogits|' : '0x00 GDPR max |Δlogits|'}
+                    </span>
                     <span className="text-emerald-400 font-bold">
-                      {gdprMaxLogitDiff != null ? gdprMaxLogitDiff.toExponential(2) : '0.00e+00 (Exact)'}
+                      {gdprMaxLogitDiff != null
+                        ? gdprMaxLogitDiff.toExponential(2)
+                        : lang === 'pt'
+                        ? '0.00e+00 (Exato)'
+                        : '0.00e+00 (Exact)'}
                     </span>
                   </div>
                 </div>
@@ -1070,6 +1176,7 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
             <div className="flex flex-col sm:flex-row gap-2">
               <input
                 type="text"
+                aria-label={lang === 'pt' ? 'Pergunta fora do domínio para testar <abstain>' : 'Out-of-domain query to test <abstain>'}
                 value={abstainQuery}
                 onChange={(e) => setAbstainQuery(e.target.value)}
                 className="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-white"
@@ -1095,7 +1202,11 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
                   }`}
                 >
                   {abstainResult.abstained
-                    ? 'NATIVE <abstain> EMITTED · 0 CARTRIDGES'
+                    ? lang === 'pt'
+                      ? '<abstain> NATIVO EMITIDO · 0 CARTUCHOS'
+                      : 'NATIVE <abstain> EMITTED · 0 CARTRIDGES'
+                    : lang === 'pt'
+                    ? `Cartucho: ${abstainResult.routedCartridgeId ?? 'NENHUM'}`
                     : `Cartridge: ${abstainResult.routedCartridgeId ?? 'NONE'}`}
                 </span>
               </div>
@@ -1116,9 +1227,9 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
                     : `A100 Pretraining (Chunkwise WY ${wySpeedup}x)`}
                 </span>
                 <div className="flex items-center gap-2.5 text-[10px]">
-                  <span className="text-[#adff2f]">■ v6.0 Full</span>
-                  <span className="text-amber-400">■ w/o Dual-Tier</span>
-                  <span className="text-slate-400">■ Dense O(T)</span>
+                  <span className="text-[#adff2f]">{lang === 'pt' ? '■ v6.0 Completo' : '■ v6.0 Full'}</span>
+                  <span className="text-amber-400">{lang === 'pt' ? '■ s/ Dual-Tier' : '■ w/o Dual-Tier'}</span>
+                  <span className="text-slate-400">{lang === 'pt' ? '■ Denso O(T)' : '■ Dense O(T)'}</span>
                 </div>
               </div>
               <canvas
@@ -1150,11 +1261,11 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
               <table className="w-full text-[11px] font-mono text-left border-collapse">
                 <thead>
                   <tr className="border-b border-zinc-800 text-zinc-400">
-                    <th className="py-1.5 pr-2">Model</th>
-                    <th className="py-1.5 px-2">Weights</th>
+                    <th className="py-1.5 pr-2">{lang === 'pt' ? 'Modelo' : 'Model'}</th>
+                    <th className="py-1.5 px-2">{lang === 'pt' ? 'Pesos' : 'Weights'}</th>
                     <th className="py-1.5 px-2">PTQ KL</th>
-                    <th className="py-1.5 px-2">Passkey T=560</th>
-                    <th className="py-1.5 px-2">Facts (96)</th>
+                    <th className="py-1.5 px-2">{lang === 'pt' ? 'Senha T=560' : 'Passkey T=560'}</th>
+                    <th className="py-1.5 px-2">{lang === 'pt' ? 'Fatos (96)' : 'Facts (96)'}</th>
                     <th className="py-1.5 pl-2">&lt;abstain&gt; (16)</th>
                   </tr>
                 </thead>
@@ -1177,30 +1288,42 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
           {/* v6-Frontier 96L (d=8192) Scaling Law Card */}
           <div className="p-4 rounded-2xl bg-zinc-900/70 border border-[#c4b5fd]/30 grid grid-cols-1 sm:grid-cols-4 gap-3 font-mono text-xs">
             <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-              <span className="text-[10px] text-zinc-500 block">Dense 70B-Class + 128K KV</span>
+              <span className="text-[10px] text-zinc-500 block">
+                {lang === 'pt' ? 'Denso Classe 70B + 128K KV' : 'Dense 70B-Class + 128K KV'}
+              </span>
               <span className="text-rose-300 font-bold text-sm">
                 {frontierBudget.matched_dense_bf16_total_gib.toFixed(1)} GiB VRAM
               </span>
-              <span className="text-[10px] text-zinc-500 block mt-0.5">O(T) Linear KV Growth</span>
+              <span className="text-[10px] text-zinc-500 block mt-0.5">
+                {lang === 'pt' ? 'Crescimento Linear O(T) de KV' : 'O(T) Linear KV Growth'}
+              </span>
             </div>
             <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
               <span className="text-[10px] text-zinc-500 block">ScarNative v6-Frontier (MoS-LRU)</span>
               <span className="text-[#adff2f] font-bold text-sm">
                 {frontierBudget.total_lru_resident_gib.toFixed(2)} GiB VRAM
               </span>
-              <span className="text-[10px] text-zinc-500 block mt-0.5">96L · d=8192 · 16 Stages · Top-2 MoS</span>
-            </div>
-            <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-              <span className="text-[10px] text-zinc-500 block">v6-Frontier Stage-Streaming</span>
-              <span className="text-[#38bdf8] font-bold text-sm">
-                {frontierBudget.stage_streaming_peak_gib.toFixed(2)} GiB Peak
+              <span className="text-[10px] text-zinc-500 block mt-0.5">
+                {lang === 'pt' ? '96L · d=8192 · 16 Estágios · Top-2 MoS' : '96L · d=8192 · 16 Stages · Top-2 MoS'}
               </span>
-              <span className="text-[10px] text-zinc-500 block mt-0.5">1 Stage Substrate Active in VRAM</span>
             </div>
             <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-              <span className="text-[10px] text-zinc-500 block">Total VRAM Compression @ 128K</span>
+              <span className="text-[10px] text-zinc-500 block">
+                {lang === 'pt' ? 'v6-Frontier Streaming por Estágio' : 'v6-Frontier Stage-Streaming'}
+              </span>
+              <span className="text-[#38bdf8] font-bold text-sm">
+                {frontierBudget.stage_streaming_peak_gib.toFixed(2)} GiB {lang === 'pt' ? 'Pico' : 'Peak'}
+              </span>
+              <span className="text-[10px] text-zinc-500 block mt-0.5">
+                {lang === 'pt' ? '1 Substrato de Estágio Ativo na VRAM' : '1 Stage Substrate Active in VRAM'}
+              </span>
+            </div>
+            <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+              <span className="text-[10px] text-zinc-500 block">
+                {lang === 'pt' ? 'Compressão Total de VRAM @ 128K' : 'Total VRAM Compression @ 128K'}
+              </span>
               <span className="text-emerald-400 font-bold text-sm">
-                {frontierBudget.total_vram_reduction_vs_dense_128k.toFixed(1)}x Smaller
+                {frontierBudget.total_vram_reduction_vs_dense_128k.toFixed(1)}× {lang === 'pt' ? 'Menor' : 'Smaller'}
               </span>
               <span className="text-[10px] text-zinc-500 block mt-0.5">
                 SCache {(frontierBudget.scache_o1_constant_bytes / (1024 * 1024)).toFixed(1)} MiB (Δ +0 B)
@@ -1220,7 +1343,7 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
                 </span>
               </div>
               <a
-                href="/webgpu/scar_field_v7_0_audit.json"
+                href={`${basePrefix}/webgpu/scar_field_v7_0_audit.json`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[11px] font-mono text-amber-300 hover:text-white px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30"
@@ -1294,11 +1417,11 @@ export const ScarNativeLab: React.FC<{ lang: 'en' | 'pt' }> = ({ lang }) => {
                   {lang === 'pt' ? 'Escala v7.3 Biortogonal-Chat (59,98M -> 9,53 MiB E8):' : 'Scaled v7.3 Biorthogonal-Chat (59.98M -> 9.53 MiB E8):'}
                 </span>{' '}
                 {lang === 'pt'
-                  ? `5/5 domínios (Code ${scarFieldV73Audit.step_1_heldout_open_domain_metrics.code.scarfield_v7_3_biorth.calibrated_bpb} BPB / ${scarFieldV73Audit.step_1_heldout_open_domain_metrics.code.scarfield_v7_3_biorth.top1_byte_acc_pct}% Top-1 · EN ${scarFieldV73Audit.step_1_heldout_open_domain_metrics.en.scarfield_v7_3_biorth.calibrated_bpb} BPB) · Passkey T=512 ${(scarFieldV73Audit.step_1_biorthogonal_passkey_recall_up_to_t2048.scarfield_v7_3_biorthogonal['T=512'].exact_3digit_acc * 100).toFixed(0)}% / T=1024 ${(scarFieldV73Audit.step_1_biorthogonal_passkey_recall_up_to_t2048.scarfield_v7_3_biorthogonal['T=1024'].exact_3digit_acc * 100).toFixed(0)}% · Chat 3-Turnos Δ=${scarFieldV73Audit.step_2_multilingual_chat_and_code_sft.multi_turn_state_bytes_delta} B · Vácuo 0x00 ${scarFieldV73Audit.step_1_biorthogonal_uscar_and_epistemic.out_of_cone_0x00_vacuum_abstention}`
+                  ? `5/5 domínios (Código ${scarFieldV73Audit.step_1_heldout_open_domain_metrics.code.scarfield_v7_3_biorth.calibrated_bpb} BPB / ${scarFieldV73Audit.step_1_heldout_open_domain_metrics.code.scarfield_v7_3_biorth.top1_byte_acc_pct}% Top-1 · EN ${scarFieldV73Audit.step_1_heldout_open_domain_metrics.en.scarfield_v7_3_biorth.calibrated_bpb} BPB) · Senha T=512 ${(scarFieldV73Audit.step_1_biorthogonal_passkey_recall_up_to_t2048.scarfield_v7_3_biorthogonal['T=512'].exact_3digit_acc * 100).toFixed(0)}% / T=1024 ${(scarFieldV73Audit.step_1_biorthogonal_passkey_recall_up_to_t2048.scarfield_v7_3_biorthogonal['T=1024'].exact_3digit_acc * 100).toFixed(0)}% · Chat 3-Turnos Δ=${scarFieldV73Audit.step_2_multilingual_chat_and_code_sft.multi_turn_state_bytes_delta} B · Vácuo 0x00 ${scarFieldV73Audit.step_1_biorthogonal_uscar_and_epistemic.out_of_cone_0x00_vacuum_abstention}`
                   : `5/5 domains (Code ${scarFieldV73Audit.step_1_heldout_open_domain_metrics.code.scarfield_v7_3_biorth.calibrated_bpb} BPB / ${scarFieldV73Audit.step_1_heldout_open_domain_metrics.code.scarfield_v7_3_biorth.top1_byte_acc_pct}% Top-1 · EN ${scarFieldV73Audit.step_1_heldout_open_domain_metrics.en.scarfield_v7_3_biorth.calibrated_bpb} BPB) · Passkey T=512 ${(scarFieldV73Audit.step_1_biorthogonal_passkey_recall_up_to_t2048.scarfield_v7_3_biorthogonal['T=512'].exact_3digit_acc * 100).toFixed(0)}% / T=1024 ${(scarFieldV73Audit.step_1_biorthogonal_passkey_recall_up_to_t2048.scarfield_v7_3_biorthogonal['T=1024'].exact_3digit_acc * 100).toFixed(0)}% · 3-Turn Chat Δ=${scarFieldV73Audit.step_2_multilingual_chat_and_code_sft.multi_turn_state_bytes_delta} B · 0x00 Vacuum ${scarFieldV73Audit.step_1_biorthogonal_uscar_and_epistemic.out_of_cone_0x00_vacuum_abstention}`}
               </div>
               <a
-                href="/webgpu/scar_field_v7_3_biorth_chat_audit.json"
+                href={`${basePrefix}/webgpu/scar_field_v7_3_biorth_chat_audit.json`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="shrink-0 text-amber-300 hover:text-white underline"

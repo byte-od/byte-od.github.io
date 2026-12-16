@@ -23,78 +23,78 @@ const FAQ_ITEMS: FaqItem[] = [
     directAnswerEn:
       'Mixture of Scars (MoS) decouples model parameter count from GPU VRAM by decomposing weights into directional VQ4/INT4 bases plus low-rank residual scars streamed sequentially per layer group, while SCache O(1) replaces linear O(T) KV Cache growth with a constant-byte associative memory (34.8 KB in L1 / Δ = +0 B across infinite context).',
     directAnswerPt:
-      'O Mixture of Scars (MoS) desacopla o tamanho do modelo da VRAM ao decompor pesos em bases vetoriais VQ4/INT4 mais cicatrizes residuais de posto baixo transmitidas sequencialmente por grupos de camadas, enquanto o SCache O(1) substitui o KV Cache linear O(T) por uma memória associativa de bytes constantes (34.8 KB em L1 / Δ = +0 B em qualquer horizonte T).',
+      'O Mixture of Scars (MoS) desacopla o tamanho do modelo da VRAM ao decompor pesos em bases vetoriais VQ4/INT4 mais cicatrizes residuais de posto baixo transmitidas sequencialmente por grupos de camadas, enquanto o SCache O(1) substitui o KV Cache linear O(T) por uma memória associativa de bytes constantes (34,8 KB em L1 / Δ = +0 B em qualquer horizonte T).',
     detailsEn: [
       '72.7B Single-GPU Execution: Streams all 80 layers of Qwen2.5-72B within <= 2.40 GB peak VRAM by freeing each quantized scar group immediately after forward execution.',
       'Exact Zero-Byte Context Growth: At 100,000 tokens, standard FP16 KV Cache consumes 32.77 GB; SCache O(1) maintains fixed Attention Sinks + Pre-RoPE Widrow-Hoff Associative Matrix W_scar + Circular Window with Δ = +0 B.',
       'External Competitive Validation: Verified on the Kaggle Name That LLM benchmark (0.625 public score) under strict <= 2.2 GB VRAM via Golden-Slice truncation and Tri-Compass.',
     ],
     detailsPt: [
-      'Execução de 72.7B em GPU Única: Processa as 80 camadas do Qwen2.5-72B com pico estrito <= 2.40 GB de VRAM desalocando cada grupo de cicatrizes imediatamente após o passo forward.',
-      'Crescimento Zero de Memória de Contexto: Em 100.000 tokens, o KV Cache FP16 padrão consome 32.77 GB; o SCache O(1) mantém Sinks + Matriz Associativa Widrow-Hoff pré-RoPE W_scar + Janela Circular com Δ = +0 B.',
-      'Validação Competitiva Externa: Comprovado no benchmark Kaggle Name That LLM (score público 0.625) operando em <= 2.2 GB de VRAM via Golden-Slice e Tri-Compass.',
+      'Execução de 72,7B em GPU Única: Processa as 80 camadas do Qwen2.5-72B com pico estrito <= 2,40 GB de VRAM desalocando cada grupo de cicatrizes imediatamente após o passo forward.',
+      'Crescimento Zero de Memória de Contexto: Em 100.000 tokens, o KV Cache FP16 padrão consome 32,77 GB; o SCache O(1) mantém Sinks + Matriz Associativa Widrow-Hoff pré-RoPE W_scar + Janela Circular com Δ = +0 B.',
+      'Validação Competitiva Externa: Comprovado no benchmark Kaggle Name That LLM (score público 0,625) operando em <= 2,2 GB de VRAM via Golden-Slice e Tri-Compass.',
     ],
   },
   {
-    id: 'scarnative-v5',
-    categoryEn: 'ScarNativeLM v5.0 (Tabula Rasa)',
-    categoryPt: 'ScarNativeLM v5.0 (Tabula Rasa)',
-    questionEn: 'How does ScarNativeLM v5.0 eliminate post-training quantization shock (0.0000 KL)?',
-    questionPt: 'Como o ScarNativeLM v5.0 elimina o choque de quantização pós-treino (0.0000 KL)?',
+    id: 'scarnative-v6',
+    categoryEn: 'ScarNativeLM v6.0 (Tabula Rasa)',
+    categoryPt: 'ScarNativeLM v6.0 (Tabula Rasa)',
+    questionEn: 'How does ScarNativeLM v6.0 eliminate post-training quantization shock (0.0000 KL)?',
+    questionPt: 'Como o ScarNativeLM v6.0 elimina o choque de quantização pós-treino (0,0000 KL)?',
     directAnswerEn:
-      'Instead of compressing a dense Gaussian pretrained model after training, ScarNativeLM v5.0 is pretrained 100% from scratch (step t = 0, zero nn.Linear layers) directly inside the discrete scar manifold using ScarNativeLinear (channel equilibration d_eq + FWHT-64 + D4-LUT256 VQ4-STE + INT4-STE) and DifferentiableSCacheAttention O(1).',
+      'Instead of compressing a dense Gaussian pretrained model after training, ScarNativeLM v6.0 is pretrained 100% from scratch (step t = 0, zero nn.Linear layers) directly inside the discrete scar manifold using Shared-Stage D4-LUT256 VQ4-STE substrates, Directional ReLU INT4 MoS Scar Experts, and Chunkwise WY Dual-Tier O(1) SCache.',
     directAnswerPt:
-      'Em vez de comprimir um modelo denso Gaussiano após o treino, o ScarNativeLM v5.0 é pré-treinado 100% do zero (passo t = 0, zero camadas nn.Linear) diretamente na variedade discreta de cicatrizes usando ScarNativeLinear (equilibração d_eq + FWHT-64 + D4-LUT256 VQ4-STE + INT4-STE) e DifferentiableSCacheAttention O(1).',
+      'Em vez de comprimir um modelo denso Gaussiano após o treino, o ScarNativeLM v6.0 é pré-treinado 100% do zero (passo t = 0, zero camadas nn.Linear) diretamente na variedade discreta de cicatrizes usando substratos Shared-Stage D4-LUT256 VQ4-STE, Especialistas MoS Direcionais ReLU INT4 e SCache Dual-Tier O(1) via Chunkwise WY.',
     detailsEn: [
-      'Zero PTQ Shock: Because forward passes during pretraining already execute on exact D4-LUT256 codewords and INT4 low-rank factors via Straight-Through Estimators, exporting to binary shards incurs 0.000000 KL divergence.',
-      'End-to-End O(1) Attention Training: Gradients flow directly through the Widrow-Hoff eviction-update rule so the model learns native associative key-value addressing beyond its local window.',
-      '22 Custom WebGPU WGSL 1.0 Shaders: Achieves cos > 0.99999 bit-level numerical parity between PyTorch and client-side WebGPU.',
+      'Zero PTQ Shock: Because forward passes during pretraining already execute on exact D4-LUT256 codewords and INT4 low-rank factors, exporting to binary shards incurs 0.000000 KL divergence.',
+      'End-to-End O(1) Attention Training: Parallel Chunkwise WY scan (12.63× speedup on A100) trains Surprise-Routed Micro-Pages + Widrow-Hoff W_scar directly in O(1) VRAM.',
+      '26 Custom WebGPU WGSL 1.0 Shaders: Achieves cos > 0.99999 numerical parity in the interactive browser WebGPU lab (Section 02).',
     ],
     detailsPt: [
-      'Zero Choque PTQ: Como o forward durante o pré-treino já opera sobre codewords exatos D4-LUT256 e fatores INT4 via Straight-Through Estimator, o empacotamento binário produz divergência 0.000000 KL.',
-      'Treinamento O(1) Ponta a Ponta: Os gradientes fluem diretamente pela regra associativa de evicção Widrow-Hoff, ensinando endereçamento associativo nativo além da janela local.',
-      '22 Compute Shaders WebGPU WGSL 1.0: Paridade numérica cos > 0.99999 comprovada entre PyTorch e WebGPU no navegador.',
+      'Zero Choque PTQ: Como o forward durante o pré-treino já opera sobre codewords exatos D4-LUT256 e fatores INT4, o empacotamento binário produz divergência 0,000000 KL.',
+      'Treinamento O(1) Ponta a Ponta: O scan paralelo Chunkwise WY (12,63× mais rápido na A100) treina Micro-Pages por Surpresa + Widrow-Hoff W_scar diretamente em VRAM O(1).',
+      '26 Compute Shaders WebGPU WGSL 1.0: Paridade numérica cos > 0,99999 comprovada no laboratório WebGPU interativo nesta página (Seção 02).',
     ],
   },
   {
     id: 'pointscarflow-3d',
     categoryEn: 'PointScarFlow v1.0 (3D OT Flow)',
     categoryPt: 'PointScarFlow v1.0 (Fluxo 3D OT)',
-    questionEn: 'How does JARVIS generate continuous 3D point-cloud forms across the screen without a preset catalog?',
-    questionPt: 'Como o JARVIS gera formas 3D contínuas de pontos flutuantes na tela sem usar um catálogo pré-definido?',
+    questionEn: 'How does PointScarFlow v1.0 generate continuous 3D point-cloud forms without a preset catalog?',
+    questionPt: 'Como o PointScarFlow v1.0 gera formas 3D contínuas de pontos sem usar um catálogo pré-definido?',
     directAnswerEn:
-      'PointScarFlow v1.0 is a 11.85M-parameter (3.87 MiB shard) Continuous 3D Optimal-Transport Rectified Flow model built 100% with ScarNativeLinear and executed by 12 custom WebGPU WGSL shaders in ~86 ms, integrating 1,024 3D coordinates directly from Qwen2.5-3B’s language-invariant Layer-23 latent z_⊥lang.',
+      'PointScarFlow v1.0 is an 11.85M-parameter (3.87 MiB shard) Continuous 3D Optimal-Transport Rectified Flow model built 100% with ScarNativeLinear and executed by 12 custom WebGPU WGSL shaders in 86.45 ms on Apple M2, integrating 1,024 3D coordinates directly from language-invariant Layer-23 latents z_⊥lang.',
     directAnswerPt:
-      'O PointScarFlow v1.0 é um gerador contínuo de Optimal-Transport Rectified Flow 3D com 11.85M parâmetros (shard de 3.87 MiB) construído 100% com ScarNativeLinear e executado por 12 shaders WGSL na WebGPU em ~86 ms, integrando 1.024 coordenadas 3D diretamente a partir do latente invariante a idioma z_⊥lang da Camada 23 do Qwen2.5-3B.',
+      'O PointScarFlow v1.0 é um gerador contínuo de Optimal-Transport Rectified Flow 3D com 11,85M parâmetros (shard de 3,87 MiB) construído 100% com ScarNativeLinear e executado por 12 shaders WGSL na WebGPU em 86,45 ms no Apple M2, integrando 1.024 coordenadas 3D diretamente a partir de latentes invariantes a idioma z_⊥lang da Camada 23.',
     detailsEn: [
       'Zero Hardcoded 3D Catalog: Every turn integrates dx/dt = v_θ(x_t, t, z_⊥lang) from a continuous Fibonacci sphere (t = 0) to t = 1 in 4 self-distilled Euler steps.',
       'O(N·M) Dual Cross-Attention: Couples N = 1,024 3D points with M = 32 learned geometric part tokens, avoiding O(N^2) quadratic attention blowup.',
       'Multilingual Geometric Invariance: Because conditioning comes from P_⊥lang, prompts in PT, EN, ES, and FR synthesize the same 3D geometry (cross-lingual shape cosine > 0.997, 7.51x Chamfer-L2 improvement over sphere baseline).',
     ],
     detailsPt: [
-      'Zero Catálogo 3D Pré-Definido: Cada resposta integra dx/dt = v_θ(x_t, t, z_⊥lang) da esfera contínua de Fibonacci (t = 0) até t = 1 em 4 passos autodestilados de Euler.',
+      'Zero Catálogo 3D Pré-Definido: Cada passo integra dx/dt = v_θ(x_t, t, z_⊥lang) da esfera contínua de Fibonacci (t = 0) até t = 1 em 4 passos autodestilados de Euler.',
       'Atenção Cruzada Dupla O(N·M): Acopla N = 1.024 pontos 3D a M = 32 partes geométricas induzidas sem explosão quadrática O(N^2).',
-      'Invariância Geométrica Multilíngue: Como o condicionamento vem de P_⊥lang, perguntas em PT, EN, ES e FR sintetizam a mesma variedade 3D (cosseno 3D multilíngue > 0.997 e melhora de 7.51x em Chamfer-L2).',
+      'Invariância Geométrica Multilíngue: Como o condicionamento vem de P_⊥lang, entradas em PT, EN, ES e FR sintetizam a mesma variedade 3D (cosseno 3D multilíngue > 0,997 e melhora de 7,51× em Chamfer-L2).',
     ],
   },
   {
     id: 'p-perp-lang-and-gdpr',
     categoryEn: 'P_⊥lang & 0x00 GDPR ScarStore',
-    categoryPt: 'P_⊥lang & ScarStore 0x00 GDPR',
-    questionEn: 'How do Language-Nullspace Cartridges (P_⊥lang) and < 0.2 ms 0x00 GDPR Unlearning work?',
-    questionPt: 'Como funcionam os Cartuchos no Subespaço Nulo de Idioma (P_⊥lang) e o Desaprendizado 0x00 GDPR em < 0.2 ms?',
+    categoryPt: 'P_⊥lang & ScarStore 0x00 LGPD/GDPR',
+    questionEn: 'How do Language-Nullspace Cartridges (P_⊥lang) and < 0.2 ms 0x00 Unlearning work?',
+    questionPt: 'Como funcionam os Cartuchos no Subespaço Nulo de Idioma (P_⊥lang) e o Desaprendizado 0x00 em < 0,2 ms?',
     directAnswerEn:
-      'At the Golden Slice (2L/3, Layer 23 in Qwen 3B), the orthogonal projector P_⊥lang = I − U_lang U_lang^T strips surface language syntax so a single compact INT4 cartridge streamed via HTTP 206 answers across PT, EN, ES, and FR — and overwriting its bytes with 0x00 physically erases that knowledge in < 0.2 ms with zero trunk damage.',
+      'At the Golden Slice (2L/3), the orthogonal projector P_⊥lang = I − U_lang U_lang^T strips surface language syntax so a single compact INT4 cartridge streamed via HTTP 206 answers across PT, EN, ES, and FR — and overwriting its bytes with 0x00 physically erases that knowledge in < 0.2 ms (49.0 µs median for native .uscar v2 RAM mmap) with zero trunk damage.',
     directAnswerPt:
-      'Na Golden Slice (2L/3, Camada 23 no Qwen 3B), o projetor ortogonal P_⊥lang = I − U_lang U_lang^T remove a sintaxe superficial do idioma para que um único cartucho INT4 transmitido via HTTP 206 responda em PT, EN, ES e FR — e sobrescrever seus bytes com 0x00 apaga fisicamente o fato em < 0.2 ms sem tocar no tronco.',
+      'Na Golden Slice (2L/3), o projetor ortogonal P_⊥lang = I − U_lang U_lang^T remove a sintaxe superficial do idioma para que um único cartucho INT4 transmitido via HTTP 206 responda em PT, EN, ES e FR — e sobrescrever seus bytes com 0x00 apaga o fato em < 0,2 ms (mediana de 49,0 µs no .uscar v2 nativo em RAM mmap) sem tocar no tronco.',
     detailsEn: [
       'RFC 7233 HTTP 206 Partial Content: Zero cartridge payload bytes are downloaded upfront; only the exact 4 KB-aligned byte range of activated conceptual cartridges is fetched on demand.',
-      'Closed-Form Zero-SGD Minting: In ScarNativeLM v5.0, factual cartridges are solved analytically via Reduced-Rank Regression without running gradient descent on the frozen trunk.',
+      'Closed-Form Zero-SGD Minting: In ScarNativeLM v6.0 (mos-digest), factual cartridges are solved analytically via Reduced-Rank Regression without running gradient descent on the frozen trunk.',
       'Out-of-Cone Epistemic Guard: When 0 ScarStore cartridges fire on an out-of-domain query, causal split telemetry prevents ungrounded confabulation.',
     ],
     detailsPt: [
       'RFC 7233 HTTP 206 Partial Content: Zero bytes de cartuchos são baixados no boot; apenas o intervalo exato alinhado a 4 KB do cartucho ativado é buscado sob demanda.',
-      'Cunhagem Analítica Zero-SGD: No ScarNativeLM v5.0, novos cartuchos factuais são resolvidos em forma fechada por Regressão de Posto Reduzido sem rodar SGD no tronco.',
+      'Cunhagem Analítica Zero-SGD: No ScarNativeLM v6.0 (mos-digest), novos cartuchos factuais são resolvidos em forma fechada por Regressão de Posto Reduzido sem rodar SGD no tronco.',
       'Guarda Epistêmica Fora do Cone: Quando 0 cartuchos ScarStore disparam em consultas fora do escopo, o split causal impede confabulações.',
     ],
   },
@@ -109,14 +109,14 @@ const FAQ_ITEMS: FaqItem[] = [
     directAnswerPt:
       'Publicado no Zenodo como v4.0.0 (DOI 10.5281/zenodo.25297999, commit eb455b7), o ScarCodec v7.1.0 é uma biblioteca nativa em C11/SIMD, Apple Metal e NVIDIA CUDA sem dependências externas, validada em 25 arquivos públicos de física SHA-256 (82,85 MB, 1992–2026) com 47.214 asserções nativas e 0 falhas.',
     detailsEn: [
-      '25 Public Archives (16 Classic v2 + 9 Modern v3): ScarCodec VQ4 achieves lower RMSE than ZFP 1.0.1 fixed-rate on 7/8 Classic v2 (1.10x–2.76x) and 8/8 Modern v3 datasets (1.40x–4.33x), reaching 4.67x lower RMSE and 157.2x lower X-ray peak error on SRG/eROSITA DR1 E8, 6.23x lower float64 LIGO O4a error, and 0.000000 °C NOAA OISST v2.1 land bleed (vs. 25.0–41.0 °C).',
+      '25 Public Archives (16 Classic v2 + 9 Modern v3): ScarCodec VQ4 achieves lower RMSE than ZFP 1.0.1 fixed-rate on 7/8 Classic v2 (1.10x–2.76x) and 8/8 Modern v3 datasets (1.40x–4.33x), reaching 4.67x lower RMSE and 157.2x lower X-ray peak error on SRG/eROSITA DR1 E8, 6.23x lower float64 LIGO O4a error, and 0.000000 °C land bleed (vs. 40.0 °C on NOAA v2.1 and 25.0–41.0 °C on NOAA v2).',
       'Built-In NaN Bitmask & 0.334 µs O(1) mmap Seek: Preserves 100% of raw 2D FITS NaNs in a single O(1)-seekable ScarBlockViewV6 container on 4/4 raw 2D archives where SPERR 0.8.5 aborts with SIGABRT on 5/5 raw-NaN files.',
       'GPU Throughput & Candid Scope: 141.9 GB/s device-resident kernel-only 2D decode on H100 (L2-hot, excluding PCIe) and 44.3 GB/s 3D spectral projection on L4, while candidly documenting where SZ3, SPERR, ZFP variable-rate, and C-Blosc2 remain superior.',
     ],
     detailsPt: [
-      '25 Arquivos Públicos (16 Classic v2 + 9 Modern v3): ScarCodec VQ4 supera o ZFP 1.0.1 fixed-rate em RMSE em 7/8 Classic v2 (1,10x–2,76x) e 8/8 Modern v3 (1,40x–4,33x), atingindo 4,67x menor RMSE e 157,2x menor erro de pico em raios-X no SRG/eROSITA DR1 E8, 6,23x menor erro float64 no LIGO O4a e 0,000000 °C de sangramento no NOAA OISST v2.1 (vs. 25,0–41,0 °C).',
+      '25 Arquivos Públicos (16 Classic v2 + 9 Modern v3): ScarCodec VQ4 supera o ZFP 1.0.1 fixed-rate em RMSE em 7/8 Classic v2 (1,10x–2,76x) e 8/8 Modern v3 (1,40x–4,33x), atingindo 4,67x menor RMSE e 157,2x menor erro de pico em raios-X no SRG/eROSITA DR1 E8, 6,23x menor erro float64 no LIGO O4a e 0,000000 °C de sangramento (vs. 40,0 °C no NOAA v2.1 e 25,0–41,0 °C no NOAA v2).',
       'Máscara NaN Nativa & Busca O(1) mmap em 0,334 µs: Preserva 100% dos NaNs em 4/4 arquivos FITS 2D brutos em um único container ScarBlockViewV6 onde o SPERR 0.8.5 aborta com SIGABRT em 5/5 arquivos com NaN bruto.',
-      'Throughput em GPU & Transparência de Escopo: 141,9 GB/s no decode 2D residente em H100 (kernel L2-hot, sem PCIe) e 44,3 GB/s em projeção espectral 3D na L4, documentando com rigor onde SZ3, SPERR, ZFP variable-rate e C-Blosc2 permanecem superiores.',
+      'Throughput em GPU & Transparência de Escopo: 141,9 GB/s na decodificação 2D residente em H100 (kernel L2-hot, sem PCIe) e 44,3 GB/s em projeção espectral 3D na L4, documentando com rigor onde SZ3, SPERR, ZFP variable-rate e C-Blosc2 permanecem superiores.',
     ],
   },
   {
@@ -154,8 +154,8 @@ interface FaqSectionProps {
 
 export const FaqSection: React.FC<FaqSectionProps> = ({ lang }) => {
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
+    'scarcodec-and-aura': true,
     'mos-and-scache': true,
-    'scarnative-v5': true,
   });
 
   const toggleItem = (id: string) => {
@@ -165,13 +165,38 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ lang }) => {
     }));
   };
 
+  const renderDetailLine = (detail: string) => {
+    const urlMatch = detail.match(/(https?:\/\/\S+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/);
+    if (!urlMatch || urlMatch.index === undefined) {
+      return detail;
+    }
+    const target = urlMatch[0];
+    const prefix = detail.slice(0, urlMatch.index);
+    const suffix = detail.slice(urlMatch.index + target.length);
+    const href = target.includes('@') && !target.startsWith('http') ? `mailto:${target}` : target;
+    return (
+      <>
+        {prefix}
+        <a
+          href={href}
+          target={href.startsWith('mailto:') ? undefined : '_blank'}
+          rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+          className="text-[#38bdf8] hover:underline break-all"
+        >
+          {target}
+        </a>
+        {suffix}
+      </>
+    );
+  };
+
   return (
     <section id="faq" className="space-y-8 scroll-mt-24">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-800 pb-4 gap-2">
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-[#adff2f] uppercase tracking-wider">
             <HelpCircle className="w-3.5 h-3.5" />
-            <span>{lang === 'pt' ? '05. Dossiê Técnico Scar & FAQ' : '05. Scar Technical Dossier & FAQ'}</span>
+            <span>{lang === 'pt' ? '06. Dossiê Técnico Scar & FAQ' : '06. Scar Technical Dossier & FAQ'}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight mt-1">
             {lang === 'pt'
@@ -183,8 +208,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ lang }) => {
           <Sparkles className="w-3.5 h-3.5 text-[#38bdf8]" />
           <span>
             {lang === 'pt'
-              ? 'Verificado em PyTorch Nativo & 38 Shaders WebGPU WGSL'
-              : 'Verified on Native PyTorch & 38 WebGPU WGSL Shaders'}
+              ? 'C11/Metal/CUDA Nativo (47.214 asserções) & Labs WebGPU'
+              : 'Native C11/Metal/CUDA (47,214 Assertions) & WebGPU Labs'}
           </span>
         </div>
       </div>
@@ -203,7 +228,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ lang }) => {
               className={`rounded-2xl border transition-all ${
                 isOpen
                   ? 'bg-zinc-950/90 border-[#adff2f]/30 shadow-lg shadow-black/40'
-                  : 'bg-zinc-950/40 border-zinc-850 hover:border-zinc-700'
+                  : 'bg-zinc-950/40 border-zinc-800 hover:border-zinc-700'
               }`}
             >
               <button
@@ -244,10 +269,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ lang }) => {
                       {lang === 'pt' ? 'Provas & Métricas Auditadas:' : 'Audited Proofs & Metrics:'}
                     </span>
                     <ul className="space-y-2 text-xs sm:text-sm text-zinc-300">
-                      {details.map((detail, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5">
+                      {details.map((detail) => (
+                        <li key={detail} className="flex items-start gap-2.5">
                           <span className="text-[#adff2f] mt-1 shrink-0 font-mono">▸</span>
-                          <span className="leading-relaxed">{detail}</span>
+                          <span className="leading-relaxed">{renderDetailLine(detail)}</span>
                         </li>
                       ))}
                     </ul>
@@ -263,29 +288,31 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ lang }) => {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-mono text-[#adff2f]">
             <Terminal className="w-4 h-4" />
-            <span className="font-bold">SCAR ARCHITECTURE · LLMS.TXT SPECIFICATION</span>
+            <span className="font-bold">
+              {lang === 'pt'
+                ? 'ARQUITETURA SCAR · ESPECIFICAÇÃO LLMS.TXT'
+                : 'SCAR ARCHITECTURE · LLMS.TXT SPECIFICATION'}
+            </span>
           </div>
           <p className="text-xs text-zinc-400">
             {lang === 'pt'
-              ? 'Agentes de IA podem ingerir a especificação completa do ecossistema MoS + SCache O(1) via /llms.txt e /llms-full.txt.'
-              : 'AI agents can ingest the complete MoS + O(1) SCache architectural specification via /llms.txt and /llms-full.txt.'}
+              ? 'Agentes de IA podem ingerir a especificação completa do ScarCodec v7.1.0, MoS e SCache O(1) via /llms.txt e /llms-full.txt.'
+              : 'AI agents can ingest the complete ScarCodec v7.1.0, MoS, and O(1) SCache specification via /llms.txt and /llms-full.txt.'}
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <a
-            href="/llms.txt"
+            href={`${import.meta.env.BASE_URL}llms.txt`}
             target="_blank"
-            rel="noopener noreferrer nofollow"
-            download="llms.txt"
+            rel="noopener noreferrer"
             className="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-white border border-zinc-700 transition-colors"
           >
             /llms.txt
           </a>
           <a
-            href="/llms-full.txt"
+            href={`${import.meta.env.BASE_URL}llms-full.txt`}
             target="_blank"
-            rel="noopener noreferrer nofollow"
-            download="llms-full.txt"
+            rel="noopener noreferrer"
             className="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-zinc-300 border border-zinc-700 transition-colors"
           >
             /llms-full.txt

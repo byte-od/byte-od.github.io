@@ -40,6 +40,10 @@ export default function App() {
   const [agentModalInitialTab, setAgentModalInitialTab] = useState<'llmstxt' | 'jsonld' | 'prompt' | 'mcp'>('llmstxt');
 
   useEffect(() => {
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  }, [lang]);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.altKey && (e.key === 'a' || e.key === 'A')) || (e.ctrlKey && e.shiftKey && (e.key === 'a' || e.key === 'A'))) {
         e.preventDefault();
@@ -53,7 +57,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#07080a] text-zinc-100 selection:bg-[#adff2f] selection:text-black">
       {/* Host Integrity Banner (renders only on unauthorized mirrors) */}
-      <HostIntegrityBanner />
+      <HostIntegrityBanner lang={lang} />
 
       {/* Subtle Background Grid Texture */}
       <div className="fixed inset-0 pointer-events-none bg-grid-pattern opacity-40 z-0" />
@@ -103,7 +107,9 @@ export default function App() {
 
           <div className="space-y-4 mb-6">
             <p className="text-xs sm:text-sm font-mono uppercase tracking-widest text-[#38bdf8]">
-              Julio Cesar Reis Filho · Byte-OD Research
+              {lang === 'pt'
+                ? 'Julio Cesar da Costa Reis Filho · Pesquisador Independente (Byte-OD)'
+                : 'Julio Cesar da Costa Reis Filho · Independent Researcher (Byte-OD)'}
             </p>
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08] max-w-5xl">
               {lang === 'pt'
@@ -123,31 +129,39 @@ export default function App() {
           {/* 4 Verified Native Scar-Cache Proof Metrics (Paper 1 eb455b7) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-6 border-y border-zinc-800/80 my-8">
             <div>
-              <div className="text-3xl font-bold font-mono text-[#adff2f] tabular-nums">0.334 µs</div>
+              <div className="text-3xl font-bold font-mono text-[#adff2f] tabular-nums">
+                {lang === 'pt' ? '0,334 µs' : '0.334 µs'}
+              </div>
               <div className="text-xs text-zinc-400 mt-1">
                 {lang === 'pt'
-                  ? 'Seek O(1) 1×64 mmap (CPU 1T · eROSITA / Spitzer)'
-                  : 'O(1) 1×64 mmap Seek (1T CPU · eROSITA / Spitzer)'}
+                  ? 'Busca O(1) 1×64 mmap (CPU 1T · eROSITA E8)'
+                  : 'O(1) 1×64 mmap Seek (1T CPU · eROSITA E8)'}
               </div>
             </div>
             <div>
-              <div className="text-3xl font-bold font-mono text-[#38bdf8] tabular-nums">141.9 GB/s</div>
+              <div className="text-3xl font-bold font-mono text-[#38bdf8] tabular-nums">
+                {lang === 'pt' ? '141,9 GB/s' : '141.9 GB/s'}
+              </div>
               <div className="text-xs text-zinc-400 mt-1">
                 {lang === 'pt'
-                  ? '2D Decode CUDA H100 (kernel-only L2-hot)'
+                  ? 'Decodificação 2D CUDA H100 (kernel L2-hot)'
                   : 'H100 CUDA 2D Decode (L2-hot kernel-only)'}
               </div>
             </div>
             <div>
-              <div className="text-3xl font-bold font-mono text-emerald-400 tabular-nums">0.000 °C</div>
+              <div className="text-3xl font-bold font-mono text-emerald-400 tabular-nums">
+                {lang === 'pt' ? '0,000 °C' : '0.000 °C'}
+              </div>
               <div className="text-xs text-zinc-400 mt-1">
                 {lang === 'pt'
-                  ? 'Bleed em continentes NOAA v2.1 (vs 40 °C ZFP) · 100% 2D NaN'
-                  : 'NOAA v2.1 Land Bleed (vs 40 °C ZFP) · 100% 2D NaN'}
+                  ? 'Sangramento NOAA v2.1 (vs. 40,0 °C ZFP fixed-rate) · 100% NaN 2D'
+                  : 'NOAA v2.1 Land Bleed (vs. 40.0 °C ZFP fixed-rate) · 100% 2D NaN'}
               </div>
             </div>
             <div>
-              <div className="text-3xl font-bold font-mono text-[#c4b5fd] tabular-nums">25 / 47.2k</div>
+              <div className="text-3xl font-bold font-mono text-[#c4b5fd] tabular-nums">
+                {lang === 'pt' ? '25 / 47,2k' : '25 / 47.2k'}
+              </div>
               <div className="text-xs text-zinc-400 mt-1">
                 {lang === 'pt'
                   ? 'Arquivos SHA-256 (82,85 MB) · 47.214 asserções (0 falhas)'
@@ -167,10 +181,10 @@ export default function App() {
             </a>
 
             <a
-              href={`${import.meta.env.BASE_URL}painel/`}
+              href={`${import.meta.env.BASE_URL}painel/?lang=${lang}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 bg-zinc-900 hover:bg-zinc-850 text-[#adff2f] text-xs font-mono font-bold rounded-lg border border-[#adff2f]/50 hover:border-[#adff2f] transition-all flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-[#adff2f] text-xs font-mono font-bold rounded-lg border border-[#adff2f]/50 hover:border-[#adff2f] transition-all flex items-center gap-2 cursor-pointer"
             >
               <ExternalLink className="w-4 h-4" />
               <span>{lang === 'pt' ? 'Abrir /painel/ em Tela Cheia' : 'Open /painel/ Full Screen'}</span>
@@ -180,26 +194,26 @@ export default function App() {
               href="https://doi.org/10.5281/zenodo.25297999"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 bg-zinc-900 hover:bg-zinc-850 text-[#38bdf8] text-xs font-mono font-bold rounded-lg border border-[#38bdf8]/40 hover:border-[#38bdf8] transition-all flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-[#38bdf8] text-xs font-mono font-bold rounded-lg border border-[#38bdf8]/40 hover:border-[#38bdf8] transition-all flex items-center gap-2 cursor-pointer"
             >
               <FileText className="w-4 h-4" />
               <span>Paper 1 · Zenodo DOI</span>
             </a>
 
             <a
-              href="#physical-scar-lab"
-              className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-850 text-zinc-200 hover:text-white text-xs font-mono rounded-lg border border-zinc-800 hover:border-[#38bdf8]/60 transition-all flex items-center gap-2 cursor-pointer"
+              href="#scar-native-lab"
+              className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white text-xs font-mono rounded-lg border border-zinc-800 hover:border-purple-400/60 transition-all flex items-center gap-2 cursor-pointer"
             >
-              <Radio className="w-4 h-4 text-[#38bdf8]" />
-              <span>Physical Lab</span>
+              <Cpu className="w-4 h-4 text-purple-400" />
+              <span>{lang === 'pt' ? 'Laboratório WebGPU' : 'WebGPU Lab'}</span>
             </a>
 
             <a
-              href="#scar-native-lab"
-              className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-850 text-zinc-200 hover:text-white text-xs font-mono rounded-lg border border-zinc-800 hover:border-purple-400/60 transition-all flex items-center gap-2 cursor-pointer"
+              href="#physical-scar-lab"
+              className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white text-xs font-mono rounded-lg border border-zinc-800 hover:border-[#38bdf8]/60 transition-all flex items-center gap-2 cursor-pointer"
             >
-              <Cpu className="w-4 h-4 text-purple-400" />
-              <span>WebGPU Lab</span>
+              <Radio className="w-4 h-4 text-[#38bdf8]" />
+              <span>{lang === 'pt' ? 'Laboratório Físico' : 'Physical Lab'}</span>
             </a>
 
             <button
@@ -208,7 +222,7 @@ export default function App() {
                 setAgentModalInitialTab('llmstxt');
                 setIsAgentModalOpen(true);
               }}
-              className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-850 text-zinc-200 hover:text-white text-xs font-mono rounded-lg border border-zinc-800 hover:border-zinc-700 transition-all flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white text-xs font-mono rounded-lg border border-zinc-800 hover:border-zinc-700 transition-all flex items-center gap-2 cursor-pointer"
             >
               <Blocks className="w-4 h-4 text-[#adff2f]" />
               <span>llms.txt &amp; MCP</span>
@@ -243,8 +257,8 @@ export default function App() {
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[#adff2f]/15 text-[#adff2f] border border-[#adff2f]/40 shadow-xs">
                     <Sparkles className="w-3.5 h-3.5 animate-pulse" />
                     {lang === 'pt'
-                      ? 'PUBLICADO (DEZ/2026) · PAPER 1 SCARCODEC v7.1.0 · 3/3 CLEAN_ZERO_BUGS'
-                      : 'PUBLISHED (DEC 2026) · PAPER 1 SCARCODEC v7.1.0 · 3/3 CLEAN_ZERO_BUGS'}
+                      ? 'PUBLICADO (DEZ/2026) · PAPER 1 SCARCODEC v7.1.0 · ZENODO v4.0.0'
+                      : 'PUBLISHED (DEC 2026) · PAPER 1 SCARCODEC v7.1.0 · ZENODO v4.0.0'}
                   </span>
                   <a
                     href="https://doi.org/10.5281/zenodo.25297999"
@@ -271,20 +285,34 @@ export default function App() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                   <div className="p-2.5 rounded-lg bg-zinc-900/80 border border-zinc-800">
-                    <span className="text-[10px] font-mono text-zinc-500 block">JWST / eROSITA Peak</span>
-                    <span className="text-xs sm:text-sm font-mono font-bold text-[#adff2f]">54.6× / 82.1× &lt; ZFP</span>
+                    <span className="text-[10px] font-mono text-zinc-500 block">
+                      {lang === 'pt' ? 'Pico JWST / eROSITA (vs. ZFP fixed-rate)' : 'JWST / eROSITA Peak (vs. ZFP fixed-rate)'}
+                    </span>
+                    <span className="text-xs sm:text-sm font-mono font-bold text-[#adff2f]">
+                      {lang === 'pt' ? '54,6× / 82,1× menor' : '54.6× / 82.1× lower'}
+                    </span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-zinc-900/80 border border-zinc-800">
-                    <span className="text-[10px] font-mono text-zinc-500 block">Raw 2D FITS NaN</span>
+                    <span className="text-[10px] font-mono text-zinc-500 block">
+                      {lang === 'pt' ? 'NaN FITS 2D Bruto' : 'Raw 2D FITS NaN'}
+                    </span>
                     <span className="text-xs sm:text-sm font-mono font-bold text-[#38bdf8]">100% (SPERR SIGABRT)</span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-zinc-900/80 border border-zinc-800">
-                    <span className="text-[10px] font-mono text-zinc-500 block">.uscar v2 RAM Wipe</span>
-                    <span className="text-xs sm:text-sm font-mono font-bold text-emerald-400">49.0 µs · Δbytes=0</span>
+                    <span className="text-[10px] font-mono text-zinc-500 block">
+                      {lang === 'pt' ? 'Limpeza RAM .uscar v2' : '.uscar v2 RAM Wipe'}
+                    </span>
+                    <span className="text-xs sm:text-sm font-mono font-bold text-emerald-400">
+                      {lang === 'pt' ? '49,0 µs · Δbytes=0' : '49.0 µs · Δbytes=0'}
+                    </span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-zinc-900/80 border border-zinc-800">
-                    <span className="text-[10px] font-mono text-zinc-500 block">Apple M2 Metal ZC</span>
-                    <span className="text-xs sm:text-sm font-mono font-bold text-[#c4b5fd]">521 MB/s Enc · 7.64 GB/s</span>
+                    <span className="text-[10px] font-mono text-zinc-500 block">
+                      {lang === 'pt' ? 'Apple M2 Metal ZC (2D E8)' : 'Apple M2 Metal ZC (2D E8)'}
+                    </span>
+                    <span className="text-xs sm:text-sm font-mono font-bold text-[#c4b5fd]">
+                      {lang === 'pt' ? '521 MB/s Enc · 5,25 GB/s Dec' : '521 MB/s Enc · 5.25 GB/s Dec'}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -311,7 +339,7 @@ export default function App() {
                 </a>
 
                 <a
-                  href={`${import.meta.env.BASE_URL}painel/`}
+                  href={`${import.meta.env.BASE_URL}painel/?lang=${lang}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-mono text-xs border border-zinc-800 transition-all flex items-center justify-center gap-2 cursor-pointer"
@@ -324,7 +352,7 @@ export default function App() {
                   href="https://github.com/byte-od/mixture-of-scars/blob/main/paper_latex/PAPER_ROADMAP.md"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-900 text-zinc-400 hover:text-white font-mono text-[11px] border border-zinc-850 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-900 text-zinc-400 hover:text-white font-mono text-[11px] border border-zinc-800 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <span>{lang === 'pt' ? 'Roadmap dos 5 Papers' : '5-Paper Roadmap'}</span>
                   <ExternalLink className="w-3 h-3" />
@@ -340,17 +368,17 @@ export default function App() {
         {/* CHAPTER 02: PURE SCAR-NATIVE FOUNDATION ENGINE LAB (WebGPU) */}
         <ScarNativeLab lang={lang} />
 
-        {/* CHAPTER 02: DOMAIN-INDEPENDENT PHYSICAL SCAR LAB (v4.0) */}
+        {/* CHAPTER 03: DOMAIN-INDEPENDENT PHYSICAL SCAR LAB (Browser Workbench) */}
         <PhysicalScarLab lang={lang} />
 
-        {/* CHAPTER 03: ORIGIN STORY OF THE SCAR OPERATOR — AURA / SYSTEM ONE */}
+        {/* CHAPTER 04: ORIGIN STORY OF THE SCAR OPERATOR — AURA / SYSTEM ONE */}
         <section id="aura-origin" className="space-y-6 scroll-mt-24">
           <div className="space-y-2 border-b border-zinc-800 pb-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-mono text-[#c4b5fd] uppercase tracking-wider">
                 {lang === 'pt'
-                  ? '03. História & Origem · Onde Nasceu o Operador Cicatriz (34,8 KB O(1))'
-                  : '03. Origin Story · Where the Scar Operator Was Born (34.8 KB O(1))'}
+                  ? '04. História & Origem · Onde Nasceu o Operador Cicatriz (34,8 KB O(1))'
+                  : '04. Origin Story · Where the Scar Operator Was Born (34.8 KB O(1))'}
               </span>
               <a
                 href="https://github.com/byte-od/system_one"
@@ -386,8 +414,8 @@ export default function App() {
                 </div>
                 <p className="text-zinc-400 leading-relaxed">
                   {lang === 'pt'
-                    ? 'Substituímos históricos episódicos que cresciam sem fim por uma matriz associativa fixa de 34.816 bytes modulada pelo choque de surpresa temporal (Surpresa = R_0 − V(s_0)), ignorando estados triviais. É exatamente esse operador que hoje substitui o KV Cache linear O(T) em LLMs de 72.7B, no ScarNativeLM v6.0 e nas caixas-pretas espaciais do ScarCodec.'
-                    : 'We replaced unbounded episodic buffers with a fixed 34,816-byte associative matrix gated by temporal prediction surprise (Surprise = R_0 − V(s_0)), filtering out routine states. That exact operator evolved into O(1) SCache across 72.7B LLMs, ScarNativeLM v6.0, and ScarCodec spacecraft black-boxes.'}
+                    ? 'Substituí históricos episódicos que cresciam sem fim por uma matriz associativa fixa de 34.816 bytes modulada pelo choque de surpresa temporal (Surpresa = R_0 − V(s_0)), ignorando estados triviais. É exatamente esse operador que hoje substitui o KV Cache linear O(T) em LLMs de 72,7B, no ScarNativeLM v6.0 e nas caixas-pretas espaciais do ScarCodec.'
+                    : 'I replaced unbounded episodic buffers with a fixed 34,816-byte associative matrix gated by temporal prediction surprise (Surprise = R_0 − V(s_0)), filtering out routine states. That exact operator evolved into O(1) SCache across 72.7B LLMs, ScarNativeLM v6.0, and ScarCodec spacecraft black-boxes.'}
                 </p>
               </div>
 
@@ -399,8 +427,8 @@ export default function App() {
                 </div>
                 <p className="text-zinc-400 leading-relaxed">
                   {lang === 'pt'
-                    ? 'Para explorar bifurcações de alta incerteza sem poluir o núcleo reflexivo (~0,23 ms em CPU), criamos Batedores de Fronteira isolados que sondam passos à frente e gravam cicatrizes de choque — originando tanto a decodificação especulativa sem perdas (Ghost-Jump KL = 0,0000) quanto os cartuchos externos Zero-SGD.'
-                    : 'To probe high-uncertainty bifurcations ahead in time without polluting the fast reflexive core (~0.23 ms CPU), we built isolated Frontier Ghost-Jump Scouts — directly inspiring both lossless Ghost-Jump speculative decoding (KL = 0.0000) and detached Zero-SGD knowledge cartridges.'}
+                    ? 'Para explorar bifurcações de alta incerteza sem poluir o núcleo reflexivo (~0,23 ms em CPU), criei Batedores de Fronteira isolados que sondam passos à frente e gravam cicatrizes de choque — originando tanto a decodificação especulativa sem perdas (Ghost-Jump KL = 0,0000) quanto os cartuchos externos Zero-SGD.'
+                    : 'To probe high-uncertainty bifurcations ahead in time without polluting the fast reflexive core (~0.23 ms CPU), I built isolated Frontier Ghost-Jump Scouts — directly inspiring both lossless Ghost-Jump speculative decoding (KL = 0.0000) and detached Zero-SGD knowledge cartridges.'}
                 </p>
               </div>
 
@@ -420,14 +448,14 @@ export default function App() {
           </div>
         </section>
 
-        {/* CHAPTER 04: SCAR ARCHITECTURE MODULES & PUBLICATIONS */}
+        {/* CHAPTER 05: SCAR ARCHITECTURE MODULES & PUBLICATIONS */}
         <section id="scar-ecosystem" className="space-y-6 scroll-mt-24">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-800 pb-4 gap-3">
             <div>
               <span className="text-xs font-mono text-[#adff2f] uppercase tracking-wider">
                 {lang === 'pt'
-                  ? '04. Pilares da Arquitetura de Cicatrizes & Código Aberto'
-                  : '04. Scar Architecture Pillars & Open-Source Releases'}
+                  ? '05. Pilares da Arquitetura de Cicatrizes & Código Aberto'
+                  : '05. Scar Architecture Pillars & Open-Source Releases'}
               </span>
               <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">
                 {lang === 'pt'
@@ -449,14 +477,14 @@ export default function App() {
           <ProjectShowcase lang={lang} />
         </section>
 
-        {/* CHAPTER 05: TECHNICAL DOSSIER & FAQ */}
+        {/* CHAPTER 06: TECHNICAL DOSSIER & FAQ */}
         <FaqSection lang={lang} />
 
-        {/* CHAPTER 06: AUTHOR IDENTITY & DIRECT CONTACT */}
+        {/* CHAPTER 07: AUTHOR IDENTITY & DIRECT CONTACT */}
         <section id="contact" className="p-8 sm:p-12 bg-zinc-950/80 border border-zinc-800 rounded-3xl relative overflow-hidden scroll-mt-24">
           <div className="relative z-10 max-w-4xl space-y-6">
             <span className="text-xs font-mono text-[#adff2f] uppercase tracking-wider">
-              {lang === 'pt' ? '06. AUTORIA & CONTATO DIRETO' : '06. AUTHORSHIP & DIRECT CONTACT'}
+              {lang === 'pt' ? '07. AUTORIA & CONTATO DIRETO' : '07. AUTHORSHIP & DIRECT CONTACT'}
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
               Julio Cesar da Costa Reis Filho
@@ -484,7 +512,7 @@ export default function App() {
 
               <a
                 href="mailto:reisfilho1116@gmail.com"
-                className="px-6 py-3 bg-zinc-900 hover:bg-zinc-850 text-white font-mono text-xs rounded-xl border border-zinc-800 hover:border-zinc-700 transition-all flex items-center gap-2"
+                className="px-6 py-3 bg-zinc-900 hover:bg-zinc-800 text-white font-mono text-xs rounded-xl border border-zinc-800 hover:border-zinc-700 transition-all flex items-center gap-2"
               >
                 <Mail className="w-4 h-4 text-[#38bdf8]" />
                 <span>reisfilho1116@gmail.com</span>
@@ -494,7 +522,7 @@ export default function App() {
                 href="https://github.com/byte-od/mixture-of-scars"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 bg-zinc-900 hover:bg-zinc-850 text-zinc-200 hover:text-white font-mono text-xs rounded-xl border border-zinc-800 hover:border-zinc-700 transition-all flex items-center gap-2"
+                className="px-6 py-3 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white font-mono text-xs rounded-xl border border-zinc-800 hover:border-zinc-700 transition-all flex items-center gap-2"
               >
                 <Github className="w-4 h-4 text-[#adff2f]" />
                 <span>byte-od/mixture-of-scars</span>
@@ -504,7 +532,7 @@ export default function App() {
                 href="https://linkedin.com/in/juliocrfilho"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 bg-zinc-900 hover:bg-zinc-850 text-zinc-200 hover:text-white font-mono text-xs rounded-xl border border-zinc-800 hover:border-[#0a66c2]/50 transition-all flex items-center gap-2 group"
+                className="px-6 py-3 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white font-mono text-xs rounded-xl border border-zinc-800 hover:border-[#0a66c2]/50 transition-all flex items-center gap-2 group"
               >
                 <Linkedin className="w-4 h-4 text-[#0a66c2] group-hover:text-[#38bdf8] transition-colors" />
                 <span>LinkedIn /in/juliocrfilho</span>
@@ -533,7 +561,7 @@ export default function App() {
               <span>{lang === 'pt' ? 'Dossiê IA (llms.txt)' : 'AI Dossier (llms.txt)'}</span>
             </button>
             <a
-              href={`${import.meta.env.BASE_URL}painel/`}
+              href={`${import.meta.env.BASE_URL}painel/?lang=${lang}`}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#adff2f] transition-colors"

@@ -20,6 +20,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
 
   const portfolioInfo = getPortfolioInfo(lang);
   const projects = getProjects(lang);
+  const locale = lang === 'pt' ? 'pt-BR' : 'en-US';
 
   const initialLogs: CommandLog[] = useMemo(
     () => [
@@ -27,15 +28,15 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
         type: 'system',
         text:
           lang === 'pt'
-            ? 'Mixture of Scars (MoS) & SCache O(1) — Scar Architecture Kernel v5.0 inicializado.'
-            : 'Mixture of Scars (MoS) & SCache O(1) — Scar Architecture Kernel v5.0 initialized.',
+            ? 'Scar-Cache & ScarCodec v7.1.0 — Terminal Interativo (C11 / Metal / CUDA) inicializado.'
+            : 'Scar-Cache & ScarCodec v7.1.0 — Interactive Kernel CLI (C11 / Metal / CUDA) initialized.',
       },
       {
         type: 'system',
         text:
           lang === 'pt'
-            ? "Digite 'help' para inspecionar os operadores de cicatriz (mos, scache, scarnative, pointscar, scarcodec, aura, zenodo, contact)."
-            : "Type 'help' to inspect scar operators (mos, scache, scarnative, pointscar, scarcodec, aura, zenodo, contact).",
+            ? "Digite 'help' para inspecionar os módulos (scarcodec, scache, mos, scarnative, pointscar, aura, zenodo, projects, contact)."
+            : "Type 'help' to inspect modules (scarcodec, scache, mos, scarnative, pointscar, aura, zenodo, projects, contact).",
       },
     ],
     [lang]
@@ -50,10 +51,17 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
   }, [initialLogs]);
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 100);
-    }
-  }, [isOpen]);
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    const focusTimer = setTimeout(() => inputRef.current?.focus(), 100);
+    return () => {
+      clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -70,137 +78,210 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
 
     const newLogs: CommandLog[] = [...logs, { type: 'input', text: `$ ${cmd}` }];
     const lower = cmd.toLowerCase();
+    const isPt = lang === 'pt';
 
     if (lower === 'help' || lower === 'ajuda') {
       newLogs.push({
         type: 'output',
-        text:
-          lang === 'pt'
-            ? `Comandos do Scar Kernel v5.0:
-  mos                - Mixture of Scars (72.7B em 2.40 GB VRAM & Qwen 3B ProtectedInt4Scar)
-  scache             - SCache Associativo O(1) (34.8 KB constante, Δ = +0 B vs 32.8 GB KV)
-  scarnative         - ScarNativeLM v5.0 (Tabula Rasa D4-LUT256 VQ4-STE, 0.0000 KL & RRR P_⊥lang)
-  pointscar          - PointScarFlow v1.0 (Fluxo 3D OT Contínuo em 12 Shaders WGSL, 86.45 ms)
-  scarcodec          - ScarCodec v4.0 (Rádio RFI P_⊥, Caixa-Preta 34.8 KB & CFD HDR 12.05x)
-  aura / s1          - AURA / System One (Berço do GradientScarMemory 34.8 KB & Batedores)
-  zenodo             - DOI e publicações científicas Zenodo (v1.0 – v5.0)
-  projects           - Listar os 5 pilares do Ecossistema de Cicatrizes
+        text: isPt
+          ? `Comandos do Scar-Cache CLI v7.1.0:
+  scarcodec          - Paper 1 ScarCodec v7.1.0 (C11/Metal/CUDA, 25 arquivos, 0,334 µs O(1), 141,9 GB/s H100)
+  scache             - SCache Associativo O(1) (Δbytes = 0, .uscar v2 mmap & limpeza 0x00 em 49,0 µs)
+  mos                - Mixture of Scars (streaming de 72,7B em <= 2,40 GB VRAM & cartuchos P_⊥lang)
+  scarnative         - ScarNativeLM v6.0 (Tabula Rasa D4-LUT256 VQ4-STE, 26 Shaders WGSL & Dual-Tier O(1))
+  pointscar          - PointScarFlow v1.0 (Fluxo 3D OT Contínuo em 12 Shaders WGSL, 86,45 ms)
+  aura / s1          - AURA / System One (Origem do GradientScarMemory 34,8 KB & Batedores)
+  zenodo / papers    - Paper 1 DOI (10.5281/zenodo.25297999) + Série de 5 Papers + Preprints Históricos
+  projects           - Listar os ${projects.length} pilares do Ecossistema Scar
   agent / llms       - Dossiê estruturado para agentes de IA (/llms.txt)
-  contact            - Coordenadas diretas do autor (Julio Cesar Reis Filho)
+  contact            - Coordenadas diretas do autor (${portfolioInfo.name})
   clear              - Limpar buffer do terminal
   exit               - Fechar terminal`
-            : `Scar Kernel v5.0 Commands:
-  mos                - Mixture of Scars (72.7B in 2.40 GB VRAM & Qwen 3B ProtectedInt4Scar)
-  scache             - Associative O(1) SCache (constant 34.8 KB, Δ = +0 B vs 32.8 GB KV)
-  scarnative         - ScarNativeLM v5.0 (Tabula Rasa D4-LUT256 VQ4-STE, 0.0000 KL & RRR P_⊥lang)
+          : `Scar-Cache CLI v7.1.0 Commands:
+  scarcodec          - Paper 1 ScarCodec v7.1.0 (C11/Metal/CUDA, 25 archives, 0.334 µs O(1), 141.9 GB/s H100)
+  scache             - Associative O(1) SCache (Δbytes = 0, .uscar v2 mmap & 49.0 µs 0x00 RAM wipe)
+  mos                - Mixture of Scars (72.7B streaming in <= 2.40 GB VRAM & P_⊥lang cartridges)
+  scarnative         - ScarNativeLM v6.0 (Tabula Rasa D4-LUT256 VQ4-STE, 26 WGSL Shaders & Dual-Tier O(1))
   pointscar          - PointScarFlow v1.0 (Continuous 3D OT Flow in 12 WGSL Shaders, 86.45 ms)
-  scarcodec          - ScarCodec v4.0 (Radio RFI P_⊥, 34.8 KB Black-Box & 12.05x HDR CFD)
-  aura / s1          - AURA / System One (Origin of 34.8 KB GradientScarMemory & Scouts)
-  zenodo             - Zenodo DOI & scientific preprints (v1.0 – v5.0)
-  projects           - List all 5 Scar Ecosystem pillars
+  aura / s1          - AURA / System One (Origin of 34.8 KB GradientScarMemory & Frontier Scouts)
+  zenodo / papers    - Paper 1 DOI (10.5281/zenodo.25297999) + 5-Paper Series + Historical Preprints
+  projects           - List all ${projects.length} Scar Ecosystem pillars
   agent / llms       - Structured AI agent specification (/llms.txt)
-  contact            - Direct author coordinates (Julio Cesar Reis Filho)
+  contact            - Direct author coordinates (${portfolioInfo.name})
   clear              - Clear terminal buffer
   exit               - Close terminal`,
-      });
-    } else if (lower === 'mos') {
-      newLogs.push({
-        type: 'output',
-        text: `[MIXTURE OF SCARS (MoS) — STREAMING DECOMPOSITION]
-  72.7B Peak VRAM:   <= 2.40 GB across all 80 layers on a single 16 GB GPU
-  Operator:          Equilibration d_fp16 + FWHT-64 + D4-LUT256 VQ4 + 2-Pass INT4 ASVD Scars
-  Browser Engine:    Qwen2.5-3B Track 2.5 ProtectedInt4Scar (1,601.55 MiB, 22 WGSL Shaders)
-  ScarStore v4:      41 HTTP/1.1 206 Partial Content cartridges at Layer 23 (P_⊥lang, PT/EN/ES/FR)
-  GDPR Unlearning:   < 0.2 ms cryptographic 0x00 overwrite (Δlogits = 0.00000000)
-  Repository:        ${portfolioInfo.mosRepo}`,
-      });
-    } else if (lower === 'scache') {
-      newLogs.push({
-        type: 'output',
-        text: `[SCACHE O(1) — CONSTANT ASSOCIATIVE SCAR MEMORY]
-  Space Complexity:  Strict O(1) (Δ = +0 B as sequence length T -> ∞)
-  L1 Scar Footprint: 34.8 KB (34,816 B) vs 32.77 GB standard FP16 KV Cache @ 100k tokens
-  Update Rule:       Attention Sinks + Pre-RoPE Widrow-Hoff Delta Rule W_scar + Circular Window
-  WGSL Kernels:      Shaders #21 (scarnative_widrow_hoff_evict_update) & #22 (hybrid_gqa_attention)`,
-      });
-    } else if (lower === 'scarnative' || lower === 'vq4') {
-      newLogs.push({
-        type: 'output',
-        text: `[SCARNATIVE-LM v5.0 — TABULA RASA FOUNDATION ARCHITECTURE]
-  Pretraining:       100% from scratch (step t = 0, zero nn.Linear, zero Gaussian floor)
-  Linear Operator:   ScarNativeLinear (D4-LUT256 VQ4-STE + FWHT-64 + d_eq + INT4-STE)
-  PTQ Packing Shock: 0.000000 KL divergence on binary export
-  Factual Cartridges:Closed-form Reduced-Rank Regression (Zero-SGD) in P_⊥lang (4 KB aligned)
-  WebGPU Parity:     cos > 0.99999 vs PyTorch reference`,
-      });
-    } else if (lower === 'pointscar' || lower === 'pointscarflow' || lower === '3d') {
-      newLogs.push({
-        type: 'output',
-        text: `[POINTSCARFLOW v1.0 — CONTINUOUS 3D SCAR-NATIVE RECTIFIED FLOW]
-  Parameters:        11,852,614 (100% ScarNativeLinear, zero nn.Linear, zero preset catalog)
-  Binary Shard:      3.87 MiB (4,057,768 B) D4-LUT256 VQ4-STE + INT4-STE
-  WebGPU Pipeline:   12 custom WGSL 1.0 compute shaders · 86.45 ms median (4 Euler steps, 1,024 pts)
-  Conditioning:      Qwen2.5-3B Layer 23 P_⊥lang latent (2048-D)
-  Held-Out Chamfer:  0.0621 vs 0.4663 sphere baseline (7.51x reduction)
-  Cross-Lingual 3D:  PT<->EN = 0.9978 · ES<->EN = 0.9977 · FR<->EN = 0.9974`,
       });
     } else if (lower === 'scarcodec' || lower === 'codec') {
       newLogs.push({
         type: 'output',
-        text: `[SCARCODEC v4.0 — APPLIED MATHEMATICAL PHYSICS & HARDWARE SCAR CODEC]
-  1. Blind RFI P_⊥:   Pulsar recovery cos = 0.9753 under 1,000x RFI (8.67x on [64,4096]; 0.9837 live)
-  2. Black-Box O(1):  5/5 faults retained over 50,000 frames in 34,816 B (2/6 cue -> 4 masked cos = 0.9999)
-  3. Burgers PDE 2D:  12.05x Rusanov shock compression, 188.2x lower RMSE vs FP16 2D rFFT & 0.0 vacuum`,
+        text: isPt
+          ? `[SCARCODEC v7.1.0 — PAPER 1 PUBLICADO (ZENODO v4.0.0 · DOI 10.5281/zenodo.25297999)]
+  Stack Nativa:       C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA (0 dependências externas)
+  Corpus Auditado:    25 arquivos públicos SHA-256 (82,85 MB, 1992–2026: 16 Classic v2 + 9 Modern v3)
+  Busca O(1) mmap:    0,334 µs (eROSITA E8, CPU 1T) · 0,378 µs (Spitzer E8) · 100% NaN 2D preservado
+  vs ZFP fixed-rate:  Menor RMSE em 7/8 Classic v2 e 8/8 Modern v3 (54,6× menor pico JWST; 82,1×/157,2× eROSITA)
+  Máscara / Vazamento: 0,000000 °C em NOAA v2.1 (vs. 40,0 °C ZFP fixed-rate) · SPERR aborta (SIGABRT) em 5/5 NaN bruto
+  Vazão GPU:          141,9 GB/s H100 (2D E8 decode kernel L2-hot) · 44,3 GB/s L4 (3D) · 521 MB/s Enc / 5,25 GB/s Dec (M2)
+  Sismologia & LIGO:  Noto 2024 STA/LTA cos = 0,99809 (1º lugar) · LIGO O4a 6,23× menor erro float64 · Behrens–Scharf
+  Limites Honestos:   SZ3/SPERR vencem em RMSE global/strict-L_∞ de campos suaves; ZFP fixed-accuracy e C-Blosc2 têm escopos próprios
+  Reprodutibilidade:  Commit eb455b7 · 47.214 asserções nativas / 0 falhas`
+          : `[SCARCODEC v7.1.0 — PAPER 1 PUBLISHED (ZENODO v4.0.0 · DOI 10.5281/zenodo.25297999)]
+  Native Stack:       C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA (0 third-party dependencies)
+  Audited Corpus:     25 SHA-256 public physical archives (82.85 MB, 1992–2026: 16 Classic v2 + 9 Modern v3)
+  O(1) mmap Seek:     0.334 µs (eROSITA E8, 1T CPU) · 0.378 µs (Spitzer E8) · 100% raw 2D FITS NaN preserved
+  vs ZFP fixed-rate:  Lower RMSE on 7/8 Classic v2 & 8/8 Modern v3 (54.6× lower JWST peak; 82.1×/157.2× eROSITA)
+  Mask / Land Bleed:  0.000000 °C on NOAA v2.1 (vs. 40.0 °C ZFP fixed-rate) · SPERR aborts (SIGABRT) on 5/5 raw NaN
+  GPU Throughput:     141.9 GB/s H100 (2D E8 L2-hot kernel-only) · 44.3 GB/s L4 (3D) · 521 MB/s Enc / 5.25 GB/s Dec (M2)
+  Seismology & LIGO:  Noto 2024 STA/LTA cos = 0.99809 (#1 tested) · LIGO O4a 6.23× lower float64 error · Behrens–Scharf
+  Scope & Limits:     SZ3/SPERR lead smooth-field global RMSE & strict-L_∞; ZFP fixed-accuracy & C-Blosc2 lead their own regimes
+  Reproducibility:    Commit eb455b7 · 47,214 native assertions / 0 failures`,
+      });
+    } else if (lower === 'scache') {
+      newLogs.push({
+        type: 'output',
+        text: isPt
+          ? `[SCACHE O(1) — MEMÓRIA ASSOCIATIVA CONSTANTE & .USCAR v2]
+  Complexidade:       Estritamente O(1) em espaço (Δbytes = 0 conforme o horizonte T -> ∞)
+  Roda Biortogonal:   ScarPhysicalSCacheO1 + drenagem RRR para cartuchos .uscar v2 mmap zero-copy
+  Limpeza Cirúrgica:  Apagamento 0x00 em RAM mmap + CRC32 GF(2) em mediana de 49,0 µs (IQR 2,0 µs)
+  Horizonte 50k:      4/4 falhas raras retidas em arena fixa vs. 0/4 em anel FIFO de 512 quadros`
+          : `[SCACHE O(1) — CONSTANT ASSOCIATIVE MEMORY & .USCAR v2]
+  Space Complexity:   Strict O(1) (Δbytes = 0 as sequence horizon T -> ∞)
+  Biorthogonal Wheel: ScarPhysicalSCacheO1 + online RRR drainage into zero-copy mmap .uscar v2 cartridges
+  Surgical Erasure:   0x00 RAM mmap overwrite + GF(2) CRC32 in 49.0 µs median (IQR 2.0 µs)
+  50k Horizon Test:   4/4 rare faults retained in fixed arena vs. 0/4 for 512-frame FIFO ring`,
+      });
+    } else if (lower === 'mos') {
+      newLogs.push({
+        type: 'output',
+        text: isPt
+          ? `[MIXTURE OF SCARS (MoS) — DECOMPOSIÇÃO EM STREAMING]
+  Pico VRAM 72,7B:    <= 2,40 GB nas 80 camadas do Qwen2.5-72B em GPU única de 16 GB
+  Operador:           Equilibração 2^E + FWHT-64 + D4-LUT256 VQ4 / Gosset E8 + Cicatrizes residuais
+  Benchmark Externo:  0,625 no Kaggle Name That LLM sob <= 2,2 GB VRAM (Golden-Slice + Tri-Compass)
+  Repositório:        ${portfolioInfo.mosRepo}`
+          : `[MIXTURE OF SCARS (MoS) — STREAMING DECOMPOSITION]
+  72.7B Peak VRAM:    <= 2.40 GB across all 80 layers of Qwen2.5-72B on a single 16 GB GPU
+  Operator:           2^E Equilibration + FWHT-64 + D4-LUT256 VQ4 / Gosset E8 + Residual Scars
+  External Benchmark: 0.625 public score on Kaggle Name That LLM under <= 2.2 GB VRAM (Golden-Slice + Tri-Compass)
+  Repository:         ${portfolioInfo.mosRepo}`,
+      });
+    } else if (lower === 'scarnative' || lower === 'vq4') {
+      newLogs.push({
+        type: 'output',
+        text: isPt
+          ? `[SCARNATIVE-LM v6.0 — ARQUITETURA TABULA RASA (LAB WEBGPU)]
+  Pré-treino:         100% do zero (passo t = 0, zero nn.Linear) em NVIDIA A100 via Chunkwise WY (12,63×)
+  Operador Linear:    Shared-Stage D4-LUT256 VQ4-STE + Especialistas MoS Direcionais ReLU INT4
+  Choque PTQ:         0,000000 KL no empacotamento binário · PPL held-out 1,395 vs. 1,583 Dense FP16
+  Cartuchos:          mos-digest Zero-SGD em páginas 4 KB HTTP 206 + Procrustes R_lang (PT/EN/ES/FR) + <abstain>
+  Paridade WebGPU:    26 compute shaders WGSL 1.0 (cos > 0,99999)`
+          : `[SCARNATIVE-LM v6.0 — TABULA RASA FOUNDATION ARCHITECTURE (WEBGPU LAB)]
+  Pretraining:        100% from scratch (step t = 0, zero nn.Linear) on NVIDIA A100 via Chunkwise WY (12.63×)
+  Linear Operator:    Shared-Stage D4-LUT256 VQ4-STE + Directional ReLU INT4 MoS Scar Experts
+  PTQ Packing Shock:  0.000000 KL on binary export · held-out PPL 1.395 vs. 1.583 Dense FP16
+  Cartridges:         Zero-SGD mos-digest in 4 KB HTTP 206 pages + Procrustes R_lang (PT/EN/ES/FR) + <abstain>
+  WebGPU Parity:      26 WGSL 1.0 compute shaders (cos > 0.99999)`,
+      });
+    } else if (lower === 'pointscar' || lower === 'pointscarflow' || lower === '3d') {
+      newLogs.push({
+        type: 'output',
+        text: isPt
+          ? `[POINTSCARFLOW v1.0 — FLUXO RETIFICADO 3D CONTÍNUO]
+  Parâmetros:         11.852.614 (100% ScarNativeLinear, zero nn.Linear, zero catálogo 3D pré-definido)
+  Shard Binário:      3,87 MiB (4.057.768 B) em D4-LUT256 VQ4-STE + INT4-STE
+  Pipeline WebGPU:    12 shaders WGSL 1.0 · 86,45 ms mediana (4 passos de Euler, 1.024 pontos no Apple M2)
+  Chamfer-L2:         0,0621 vs. 0,4663 esfera base (redução de 7,51×) · Cosseno PT/EN/ES/FR > 0,997`
+          : `[POINTSCARFLOW v1.0 — CONTINUOUS 3D SCAR-NATIVE RECTIFIED FLOW]
+  Parameters:         11,852,614 (100% ScarNativeLinear, zero nn.Linear, zero preset 3D catalog)
+  Binary Shard:       3.87 MiB (4,057,768 B) D4-LUT256 VQ4-STE + INT4-STE
+  WebGPU Pipeline:    12 custom WGSL 1.0 shaders · 86.45 ms median (4 Euler steps, 1,024 pts on Apple M2)
+  Held-Out Chamfer:   0.0621 vs. 0.4663 sphere baseline (7.51× reduction) · PT/EN/ES/FR cosine > 0.997`,
       });
     } else if (lower === 'aura' || lower === 'system_one' || lower === 's1') {
       newLogs.push({
         type: 'output',
-        text: `[AURA / SYSTEM ONE — ORIGIN OF GRADIENTSCARMEMORY (34.8 KB)]
-  Birthplace:        Constant 34.8 KB GradientScarMemory modulated by Surprise = R_0 - V(s_0)
-  Frontier Scouts:   Batched Ghost-Jump lookahead (> 2,000 FPS) feeding shock scars into SCache
-  UniversalS1Agent:  0.23 ms P50 bare-CPU reflexive latency (~1.6M params, zero MCTS search)
-  Manifold Scale:    450M+ steps · Rubik's Cube up to Depth 10 (232.2B states) · ONNX Wasm SIMD
-  Repository:        ${portfolioInfo.auraRepo}`,
+        text: isPt
+          ? `[AURA / SYSTEM ONE — ORIGEM DO GRADIENTSCARMEMORY (34,8 KB)]
+  Origem do SCache:   GradientScarMemory constante de 34,8 KB modulado por Surpresa = R_0 - V(s_0)
+  Batedores:          Lookahead Ghost-Jump em lote (> 2.000 FPS) gravando cicatrizes de choque no SCache
+  UniversalS1Agent:   0,23 ms P50 em CPU pura (~1,6M parâmetros, zero busca MCTS)
+  Repositório:        ${portfolioInfo.auraRepo}`
+          : `[AURA / SYSTEM ONE — ORIGIN OF GRADIENTSCARMEMORY (34.8 KB)]
+  Birthplace:         Constant 34.8 KB GradientScarMemory modulated by Surprise = R_0 - V(s_0)
+  Frontier Scouts:    Batched Ghost-Jump lookahead (> 2,000 FPS) feeding shock scars into SCache
+  UniversalS1Agent:   0.23 ms P50 bare-CPU reflexive latency (~1.6M params, zero MCTS search)
+  Repository:         ${portfolioInfo.auraRepo}`,
       });
     } else if (lower === 'zenodo' || lower === 'doi' || lower === 'papers') {
       newLogs.push({
         type: 'output',
-        text: `[ZENODO SCIENTIFIC RELEASES — SCAR ARCHITECTURE SERIES]
-  Concept / Latest DOI: ${portfolioInfo.zenodoDoi}
-  URL:                  ${portfolioInfo.zenodoUrl}
-  Releases:
-    - v1.0 – v3.0: Mixture of Scars (72.7B in 2.40 GB), Associative SCache O(1) & Golden-Slice P_⊥lang
-    - v4.0:        ScarCodec Physical & Hardware Signal/Tensor Compression + Browser WGSL Engine
-    - v5.0:        ScarNativeLM Tabula-Rasa VQ4-STE + DifferentiableSCacheAttention O(1) (22 WGSL)
-    - v6.0:        ScarNativeLM Shared-Stage MoS + Chunkwise WY Dual-Tier O(1) + mos-digest (26 WGSL)`,
+        text: isPt
+          ? `[PUBLICAÇÕES CIENTÍFICAS ZENODO & SÉRIE DE 5 PAPERS]
+  Paper 1 (Publicado · 16/dez/2026 · v4.0.0):
+    DOI: 10.5281/zenodo.25297999 (https://doi.org/10.5281/zenodo.25297999)
+    Escopo: ScarCodec v7.1.0 nativo C11/Metal/CUDA em 25 arquivos públicos de física (commit eb455b7)
+  Preprints Históricos de IA / MoS (v1.0 – v5.0):
+    DOI: 10.5281/zenodo.24172784 (https://doi.org/10.5281/zenodo.24172784)
+  Próximos na Série (paper_latex/PAPER_ROADMAP.md):
+    Paper 0 (Matemática) · Paper 0.1 (Streaming RAM O(1)) · Paper 2 (IA Pós-Backprop) · Paper 3 (Cibersegurança)
+  ORCID do Autor:     0009-0002-0030-5296`
+          : `[ZENODO SCIENTIFIC RELEASES & 5-PAPER SERIES]
+  Paper 1 (Published · Dec 16, 2026 · v4.0.0):
+    DOI: 10.5281/zenodo.25297999 (https://doi.org/10.5281/zenodo.25297999)
+    Scope: Native C11/Metal/CUDA ScarCodec v7.1.0 across 25 public physical archives (commit eb455b7)
+  Historical AI / MoS Preprints (v1.0 – v5.0):
+    DOI: 10.5281/zenodo.24172784 (https://doi.org/10.5281/zenodo.24172784)
+  Upcoming Series (paper_latex/PAPER_ROADMAP.md):
+    Paper 0 (Mathematics) · Paper 0.1 (Constant-RAM O(1) Streaming) · Paper 2 (Post-Backprop AI) · Paper 3 (Cybersecurity)
+  Author ORCID:       0009-0002-0030-5296`,
       });
     } else if (lower === 'projects' || lower === 'projetos') {
       const projList = projects.map((p) => `  - ${p.title}\n    ${p.specs}`).join('\n');
       newLogs.push({
         type: 'output',
-        text: `[SCAR ARCHITECTURE ECOSYSTEM PILLARS]\n${projList}`,
+        text: isPt
+          ? `[PILARES DO ECOSSISTEMA SCAR (${projects.length})]\n${projList}`
+          : `[SCAR ARCHITECTURE ECOSYSTEM PILLARS (${projects.length})]\n${projList}`,
       });
     } else if (lower === 'agent' || lower === 'agents' || lower === 'llms' || lower === 'llms.txt') {
       const t = visitorTelemetry.getData();
       newLogs.push({
         type: 'output',
-        text: `[SCAR ARCHITECTURE — AI AGENT DOSSIER]
-  Author:            ${portfolioInfo.name}
-  Focus:             Mixture of Scars (MoS), SCache O(1), VQ4-Scar, ScarCodec, ScarNativeLM, PointScarFlow
-  Canonical Files:   /llms.txt & /llms-full.txt (or press Alt+A)
-  Zenodo DOI:        ${portfolioInfo.zenodoDoi}
-  Telemetry:         ${t.humanViews.toLocaleString()} Humans · ${t.agentViews.toLocaleString()} AI Agents`,
+        text: isPt
+          ? `[SCAR-CACHE — DOSSIÊ PARA AGENTES DE IA]
+  Autor:              ${portfolioInfo.name} (ORCID 0009-0002-0030-5296)
+  Foco Principal:     ScarCodec v7.1.0 (C11/Metal/CUDA), SCache O(1), Mixture of Scars (MoS)
+  Arquivos Canônicos: /llms.txt, /llms-full.txt & /painel/ (ou pressione Alt+A)
+  Paper 1 DOI:        ${portfolioInfo.zenodoDoi}
+  Telemetria:         ${t.humanViews.toLocaleString(locale)} Humanos · ${t.agentViews.toLocaleString(locale)} Agentes`
+          : `[SCAR-CACHE — AI AGENT DOSSIER]
+  Author:             ${portfolioInfo.name} (ORCID 0009-0002-0030-5296)
+  Primary Focus:      ScarCodec v7.1.0 (C11/Metal/CUDA), O(1) SCache, Mixture of Scars (MoS)
+  Canonical Files:    /llms.txt, /llms-full.txt & /painel/ (or press Alt+A)
+  Paper 1 DOI:        ${portfolioInfo.zenodoDoi}
+  Telemetry:          ${t.humanViews.toLocaleString(locale)} Humans · ${t.agentViews.toLocaleString(locale)} AI Agents`,
       });
     } else if (lower === 'contact' || lower === 'contato') {
       newLogs.push({
         type: 'output',
-        text: `[AUTHOR & DIRECT CONTACT]
-  Author:            ${portfolioInfo.name}
-  Role:              ${portfolioInfo.title}
-  Email:             ${portfolioInfo.email}
-  MoS Repository:    ${portfolioInfo.mosRepo}
-  AURA Repository:   ${portfolioInfo.auraRepo}
-  LinkedIn:          ${portfolioInfo.linkedin}`,
+        text: isPt
+          ? `[AUTORIA & CONTATO DIRETO]
+  Autor:              ${portfolioInfo.name} (Byte-OD)
+  ORCID:              https://orcid.org/0009-0002-0030-5296
+  E-mail:             ${portfolioInfo.email}
+  Painel Unificado:   https://byte-od.github.io/painel/
+  Repositório MoS:    ${portfolioInfo.mosRepo}
+  Repositório AURA:   ${portfolioInfo.auraRepo}
+  LinkedIn:           ${portfolioInfo.linkedin}`
+          : `[AUTHORSHIP & DIRECT CONTACT]
+  Author:             ${portfolioInfo.name} (Byte-OD)
+  ORCID:              https://orcid.org/0009-0002-0030-5296
+  Email:              ${portfolioInfo.email}
+  Unified Dashboard:  https://byte-od.github.io/painel/
+  MoS Repository:     ${portfolioInfo.mosRepo}
+  AURA Repository:    ${portfolioInfo.auraRepo}
+  LinkedIn:           ${portfolioInfo.linkedin}`,
       });
     } else if (lower === 'clear' || lower === 'limpar') {
       setLogs([]);
@@ -212,10 +293,9 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
     } else {
       newLogs.push({
         type: 'error',
-        text:
-          lang === 'pt'
-            ? `Comando não reconhecido: '${cmd}'. Digite 'help' para listar os comandos do Scar Kernel.`
-            : `Unrecognized command: '${cmd}'. Type 'help' to list Scar Kernel commands.`,
+        text: isPt
+          ? `Comando não reconhecido: '${cmd}'. Digite 'help' para listar os comandos do Scar-Cache CLI.`
+          : `Unrecognized command: '${cmd}'. Type 'help' to list Scar-Cache CLI commands.`,
       });
     }
 
@@ -223,21 +303,34 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
     setInputVal('');
   };
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(portfolioInfo.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(portfolioInfo.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard fallback
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-150">
-      <div className="relative w-full max-w-3xl bg-zinc-950 border border-zinc-750 rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[540px]">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={lang === 'pt' ? 'Terminal interativo Scar-Cache' : 'Interactive Scar-Cache terminal'}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-150"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="relative w-full max-w-3xl bg-zinc-950 border border-zinc-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[540px]">
         <div className="flex items-center justify-between px-4 py-3 bg-zinc-900/90 border-b border-zinc-800 select-none">
           <div className="flex items-center gap-2">
             <div className="flex gap-1.5">
               <button
                 type="button"
                 onClick={onClose}
+                aria-label={lang === 'pt' ? 'Fechar terminal' : 'Close terminal'}
                 className="w-3 h-3 rounded-full bg-red-500/80 hover:bg-red-400 transition-colors cursor-pointer"
                 title={lang === 'pt' ? 'Fechar' : 'Close'}
               />
@@ -245,7 +338,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
               <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
             </div>
             <span className="text-xs font-mono text-zinc-400 ml-2">
-              julio_reis@scar-kernel:~ (mos-v5)
+              julio_reis@scar-cache:~ (v7.1.0)
             </span>
           </div>
 
@@ -261,6 +354,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
             <button
               type="button"
               onClick={onClose}
+              aria-label={lang === 'pt' ? 'Fechar terminal' : 'Close terminal'}
               className="text-zinc-400 hover:text-white p-1 rounded hover:bg-zinc-800 transition-colors cursor-pointer"
               title={lang === 'pt' ? 'Fechar' : 'Close'}
             >
@@ -296,15 +390,17 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
             maxLength={600}
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
+            aria-label={lang === 'pt' ? 'Comando do terminal' : 'Terminal command'}
             placeholder={
               lang === 'pt'
-                ? "Digite 'mos', 'scache', 'scarnative', 'pointscar', 'scarcodec', 'aura' ou 'help'..."
-                : "Type 'mos', 'scache', 'scarnative', 'pointscar', 'scarcodec', 'aura', or 'help'..."
+                ? "Digite 'scarcodec', 'scache', 'mos', 'zenodo', 'projects' ou 'help'..."
+                : "Type 'scarcodec', 'scache', 'mos', 'zenodo', 'projects', or 'help'..."
             }
             className="flex-1 bg-transparent font-mono text-xs text-white placeholder-zinc-600 focus:outline-hidden"
           />
           <button
             type="submit"
+            aria-label={lang === 'pt' ? 'Executar comando' : 'Run command'}
             className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />

@@ -1,26 +1,84 @@
 import React, { useState, useEffect } from 'react';
-import { Users, Bot, Activity, Sparkles, ChevronRight, X, ShieldCheck, ArrowUpRight, Cpu } from 'lucide-react';
-import { visitorTelemetry, TelemetryData } from '../lib/visitorTelemetry';
+import { Users, Bot, Activity, Sparkles, ChevronRight, X, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { visitorTelemetry, TelemetryData, TelemetryEvent } from '../lib/visitorTelemetry';
 
 interface VisitorTelemetryBadgeProps {
   lang?: 'en' | 'pt';
   onOpenAgentModal?: () => void;
-  variant?: 'compact' | 'full';
   className?: string;
+}
+
+function formatTelemetryEvent(evt: TelemetryEvent, lang: 'en' | 'pt'): { label: string; detail: string } {
+  const isPt = lang === 'pt';
+  if (evt.code === 'human_visit') {
+    return {
+      label: isPt ? 'Sessão Humana Interativa' : 'Interactive Human Session',
+      detail: isPt ? 'Navegação interativa no portfólio' : 'Interactive portfolio browsing',
+    };
+  }
+  if (evt.code === 'human_interaction') {
+    return {
+      label: isPt ? 'Sessão Humana Interativa' : 'Interactive Human Session',
+      detail: isPt ? 'Interação direta no portfólio' : 'Direct portfolio interaction',
+    };
+  }
+  if (evt.code === 'agent_auto') {
+    return {
+      label: isPt ? `${evt.agentName || 'Agente'} (Ingestão)` : `${evt.agentName || 'Agent'} Ingest`,
+      detail: isPt ? 'Ingestão automatizada de contexto' : 'Automated context ingestion',
+    };
+  }
+  if (evt.code === 'agent_manual') {
+    return {
+      label: isPt ? 'Ingestão Manual de Agente' : 'Manual Agent Ingest',
+      detail: isPt ? 'Registro manual via painel de telemetria' : 'Manual telemetry record via badge',
+    };
+  }
+  if (evt.code === 'agent_open_modal') {
+    return {
+      label: isPt ? 'Dossiê llms.txt' : 'llms.txt Dossier',
+      detail: isPt ? 'Abertura do dossiê para agentes de IA' : 'Opened AI agent dossier modal',
+    };
+  }
+  if (evt.code === 'agent_copy') {
+    return {
+      label: isPt ? 'Dossiê llms.txt' : 'llms.txt Dossier',
+      detail: isPt ? 'Cópia da especificação llms.txt' : 'Copied llms.txt specification',
+    };
+  }
+  if (evt.code === 'agent_download') {
+    return {
+      label: isPt ? 'Dossiê llms.txt' : 'llms.txt Dossier',
+      detail: isPt ? 'Download da especificação llms.txt' : 'Downloaded llms.txt specification',
+    };
+  }
+  // Legacy cached localStorage entries fallback
+  if (!isPt && evt.label === 'Sessão Humana Interativa') {
+    return { label: 'Interactive Human Session', detail: 'Interactive portfolio browsing' };
+  }
+  if (isPt && evt.label === 'Interactive Human Session') {
+    return { label: 'Sessão Humana Interativa', detail: 'Navegação interativa no portfólio' };
+  }
+  if (isPt && evt.label === 'Manual Agent Ingest') {
+    return { label: 'Ingestão Manual de Agente', detail: 'Acesso ao dossiê llms.txt' };
+  }
+  if (isPt && evt.label === 'llms.txt Dossier') {
+    return { label: 'Dossiê llms.txt', detail: 'Acesso à especificação llms.txt' };
+  }
+  return { label: evt.label, detail: evt.detail };
 }
 
 export const VisitorTelemetryBadge: React.FC<VisitorTelemetryBadgeProps> = ({
   lang = 'en',
   onOpenAgentModal,
-  variant = 'compact',
   className = '',
 }) => {
   const [data, setData] = useState<TelemetryData>(visitorTelemetry.getData());
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [justSimulated, setJustSimulated] = useState(false);
+  const locale = lang === 'pt' ? 'pt-BR' : 'en-US';
 
   useEffect(() => {
-    // Record initial visit once on mount
     visitorTelemetry.recordInitialVisit();
 
     const unsubscribe = visitorTelemetry.subscribe((newData) => {
@@ -29,12 +87,21 @@ export const VisitorTelemetryBadge: React.FC<VisitorTelemetryBadgeProps> = ({
     return () => unsubscribe();
   }, []);
 
+  useEffect(() => {
+    if (!isModalOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsModalOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isModalOpen]);
+
   const totalViews = data.humanViews + data.agentViews;
   const humanPct = Math.round((data.humanViews / (totalViews || 1)) * 100);
   const agentPct = 100 - humanPct;
 
   const handleSimulateAgent = () => {
-    visitorTelemetry.recordAgentAction('view_page', 'Manual Agent Ingest');
+    visitorTelemetry.recordAgentAction('view_page');
     setJustSimulated(true);
     setTimeout(() => setJustSimulated(false), 2000);
   };
@@ -59,18 +126,20 @@ export const VisitorTelemetryBadge: React.FC<VisitorTelemetryBadgeProps> = ({
         }
       >
         {/* Pulsing Live Dot */}
-        <span className="flex items-center gap-1.5 text-[10px] text-zinc-400 font-semibold border-r border-zinc-850 pr-2">
+        <span className="flex items-center gap-1.5 text-[10px] text-zinc-400 font-semibold border-r border-zinc-800 pr-2">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#adff2f] opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#adff2f]" />
           </span>
-          <span className="hidden sm:inline text-zinc-500 uppercase tracking-wider text-[9px]">LIVE</span>
+          <span className="hidden sm:inline text-zinc-500 uppercase tracking-wider text-[9px]">
+            {lang === 'pt' ? 'AO VIVO' : 'LIVE'}
+          </span>
         </span>
 
         {/* Human Count */}
         <span className="flex items-center gap-1 text-zinc-300 group-hover:text-white transition-colors">
           <Users className="w-3.5 h-3.5 text-[#38bdf8]" />
-          <strong className="font-bold text-white tabular-nums">{data.humanViews.toLocaleString()}</strong>
+          <strong className="font-bold text-white tabular-nums">{data.humanViews.toLocaleString(locale)}</strong>
           <span className="text-zinc-500 text-[10px]">{lang === 'pt' ? 'Humanos' : 'Humans'}</span>
         </span>
 
@@ -79,7 +148,7 @@ export const VisitorTelemetryBadge: React.FC<VisitorTelemetryBadgeProps> = ({
         {/* Agent Count */}
         <span className="flex items-center gap-1 text-zinc-300 group-hover:text-white transition-colors">
           <Bot className="w-3.5 h-3.5 text-[#adff2f]" />
-          <strong className="font-bold text-[#adff2f] tabular-nums">{data.agentViews.toLocaleString()}</strong>
+          <strong className="font-bold text-[#adff2f] tabular-nums">{data.agentViews.toLocaleString(locale)}</strong>
           <span className="text-zinc-500 text-[10px]">{lang === 'pt' ? 'Agentes' : 'Agents'}</span>
         </span>
 
@@ -99,7 +168,7 @@ export const VisitorTelemetryBadge: React.FC<VisitorTelemetryBadgeProps> = ({
         >
           <div className="w-full max-w-xl bg-[#07080a] border border-zinc-800 rounded-2xl shadow-2xl p-5 sm:p-6 font-mono text-zinc-200 space-y-5 animate-in zoom-in-95 duration-150">
             {/* Header */}
-            <div className="flex items-start justify-between border-b border-zinc-850 pb-4">
+            <div className="flex items-start justify-between border-b border-zinc-800 pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-[#adff2f]">
                   <Activity className="w-5 h-5 text-[#adff2f]" />
@@ -140,7 +209,7 @@ export const VisitorTelemetryBadge: React.FC<VisitorTelemetryBadgeProps> = ({
                   </span>
                 </div>
                 <div className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                  {data.humanViews.toLocaleString()}
+                  {data.humanViews.toLocaleString(locale)}
                 </div>
                 <p className="text-[10px] text-zinc-400 leading-tight">
                   {lang === 'pt'
@@ -161,7 +230,7 @@ export const VisitorTelemetryBadge: React.FC<VisitorTelemetryBadgeProps> = ({
                   </span>
                 </div>
                 <div className="text-2xl sm:text-3xl font-black text-[#adff2f] tabular-nums">
-                  {data.agentViews.toLocaleString()}
+                  {data.agentViews.toLocaleString(locale)}
                 </div>
                 <p className="text-[10px] text-zinc-400 leading-tight">
                   {lang === 'pt'
@@ -179,7 +248,7 @@ export const VisitorTelemetryBadge: React.FC<VisitorTelemetryBadgeProps> = ({
                   <span>{lang === 'pt' ? `Humanos (${humanPct}%)` : `Humans (${humanPct}%)`}</span>
                 </span>
                 <span className="text-zinc-500 font-bold">
-                  {totalViews.toLocaleString()} {lang === 'pt' ? 'sessões registradas' : 'total sessions'}
+                  {totalViews.toLocaleString(locale)} {lang === 'pt' ? 'sessões registradas' : 'total sessions'}
                 </span>
                 <span className="flex items-center gap-1 text-[#adff2f]">
                   <span className="w-2 h-2 rounded-full bg-[#adff2f]" />
@@ -194,7 +263,7 @@ export const VisitorTelemetryBadge: React.FC<VisitorTelemetryBadgeProps> = ({
             </div>
 
             {/* How Detection Works */}
-            <div className="p-3 bg-zinc-950/60 border border-zinc-850 rounded-xl text-xs space-y-1.5">
+            <div className="p-3 bg-zinc-950/60 border border-zinc-800 rounded-xl text-xs space-y-1.5">
               <div className="flex items-center gap-1.5 text-zinc-300 font-bold text-[11px]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#adff2f]" />
                 <span>{lang === 'pt' ? 'Como a detecção é feita?' : 'How is detection performed?'}</span>
@@ -220,39 +289,42 @@ export const VisitorTelemetryBadge: React.FC<VisitorTelemetryBadgeProps> = ({
 
               <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
                 {data.recentEvents.length === 0 ? (
-                  <div className="p-3 rounded-lg bg-zinc-900/40 border border-zinc-850/60 text-center text-[11px] text-zinc-500">
+                  <div className="p-3 rounded-lg bg-zinc-900/40 border border-zinc-800/60 text-center text-[11px] text-zinc-500">
                     {lang === 'pt'
                       ? 'Nenhum evento registrado nesta sessão ainda. Interaja com o portfólio para registrar telemetria.'
                       : 'No events recorded in this session yet. Interact with the portfolio to log telemetry.'}
                   </div>
                 ) : (
-                  data.recentEvents.map((evt) => (
-                    <div
-                      key={evt.id}
-                      className="flex items-center justify-between p-2 rounded-lg bg-zinc-900/60 border border-zinc-850 text-[11px]"
-                    >
-                      <div className="flex items-center gap-2 truncate">
-                        {evt.type === 'agent' ? (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#adff2f]" />
-                        ) : (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
-                        )}
-                        <span className="font-bold text-zinc-200 truncate">{evt.label}</span>
-                        <span className="text-zinc-500 text-[10px] truncate hidden sm:inline">
-                          · {evt.detail}
+                  data.recentEvents.map((evt) => {
+                    const fmt = formatTelemetryEvent(evt, lang);
+                    return (
+                      <div
+                        key={evt.id}
+                        className="flex items-center justify-between p-2 rounded-lg bg-zinc-900/60 border border-zinc-800 text-[11px]"
+                      >
+                        <div className="flex items-center gap-2 truncate">
+                          {evt.type === 'agent' ? (
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#adff2f]" />
+                          ) : (
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
+                          )}
+                          <span className="font-bold text-zinc-200 truncate">{fmt.label}</span>
+                          <span className="text-zinc-500 text-[10px] truncate hidden sm:inline">
+                            · {fmt.detail}
+                          </span>
+                        </div>
+                        <span className="text-[10px] text-zinc-500 tabular-nums shrink-0 ml-2">
+                          {evt.timestamp}
                         </span>
                       </div>
-                      <span className="text-[10px] text-zinc-500 tabular-nums shrink-0 ml-2">
-                        {evt.timestamp}
-                      </span>
-                    </div>
-                  ))
+                    );
+                  })
                 )}
               </div>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-zinc-850">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-zinc-800">
               <button
                 type="button"
                 onClick={handleSimulateAgent}
@@ -274,7 +346,7 @@ export const VisitorTelemetryBadge: React.FC<VisitorTelemetryBadgeProps> = ({
                     setIsModalOpen(false);
                     onOpenAgentModal();
                   }}
-                  className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 text-xs text-white transition-colors cursor-pointer"
+                  className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs text-white transition-colors cursor-pointer"
                 >
                   <Bot className="w-3.5 h-3.5 text-[#adff2f]" />
                   <span>{lang === 'pt' ? 'Abrir Dossiê llms.txt' : 'Open llms.txt Dossier'}</span>

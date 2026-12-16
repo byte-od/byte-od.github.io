@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ProjectData, getProjects } from '../data/portfolio-data';
 import {
   ExternalLink,
@@ -19,6 +19,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ lang = 'en' })
   const [filter, setFilter] = useState<'all' | 'foundation_llm' | 'spatial_physical' | 'embodied_origin'>('all');
   const [activeProjectModal, setActiveProjectModal] = useState<ProjectData | null>(null);
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const projects = getProjects(lang);
   const filteredProjects = projects.filter((p) => filter === 'all' || p.category === filter);
@@ -28,10 +29,55 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ lang = 'en' })
 
   const cloneCmd = 'git clone https://github.com/byte-od/mixture-of-scars.git';
 
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedCmd(text);
-    setTimeout(() => setCopiedCmd(null), 2000);
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!activeProject) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveProjectModal(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeProject]);
+
+  const copyToClipboard = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedCmd(text);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedCmd(null), 2000);
+    } catch {
+      // Clipboard fallback
+    }
+  };
+
+  const getAnchorLabel = (anchor: string) => {
+    if (anchor === '#painel') {
+      return lang === 'pt' ? 'Abrir Painel nesta Página' : 'Open Dashboard on This Page';
+    }
+    if (anchor === '#aura-origin') {
+      return lang === 'pt' ? 'Ler Origem nesta Página' : 'Read Origin on This Page';
+    }
+    return lang === 'pt' ? 'Testar no Lab Ao Vivo Nesta Página' : 'Test in Live Lab on This Page';
+  };
+
+  const getDoiBadge = (url: string) => {
+    if (url.includes('25297999')) {
+      return {
+        short: 'Paper 1 DOI',
+        long: lang === 'pt' ? 'Paper 1 Zenodo DOI' : 'Paper 1 Zenodo DOI',
+        title: lang === 'pt' ? 'Abrir Paper 1 no Zenodo (DOI 10.5281/zenodo.25297999)' : 'Open Paper 1 on Zenodo (DOI 10.5281/zenodo.25297999)',
+      };
+    }
+    return {
+      short: 'MoS DOI',
+      long: lang === 'pt' ? 'Preprint Histórico MoS DOI' : 'Historical MoS Preprint DOI',
+      title: lang === 'pt' ? 'Abrir Preprint Histórico MoS no Zenodo (DOI 10.5281/zenodo.24172784)' : 'Open Historical MoS Preprint on Zenodo (DOI 10.5281/zenodo.24172784)',
+    };
   };
 
   return (
@@ -73,13 +119,13 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ lang = 'en' })
               filter === 'embodied_origin' ? 'bg-zinc-800 text-[#c4b5fd] shadow-xs' : 'text-zinc-400 hover:text-white'
             }`}
           >
-            {lang === 'pt' ? 'Berço RL (AURA 34.8 KB)' : 'RL Origin (AURA 34.8 KB)'}
+            {lang === 'pt' ? 'Origem RL (AURA 34,8 KB)' : 'RL Origin (AURA 34.8 KB)'}
           </button>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-mono bg-zinc-900/80 border border-zinc-800 px-3 py-1.5 rounded-lg text-zinc-300">
-          <span className="text-zinc-500">$</span>
-          <span className="truncate max-w-[260px] sm:max-w-none">{cloneCmd}</span>
+        <div className="flex items-center gap-2 text-xs font-mono bg-zinc-900/80 border border-zinc-800 px-3 py-1.5 rounded-lg text-zinc-300 max-w-full min-w-0">
+          <span className="text-zinc-500 shrink-0">$</span>
+          <span className="truncate min-w-0">{cloneCmd}</span>
           <button
             type="button"
             onClick={() => copyToClipboard(cloneCmd)}
@@ -117,25 +163,28 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ lang = 'en' })
                   {project.badge}
                 </span>
                 <div className="flex items-center gap-1.5">
-                  {project.paperUrl && (
-                    <a
-                      href={project.paperUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1 px-2 py-0.5 rounded bg-sky-500/15 text-[#38bdf8] border border-sky-400/35 text-[10px] font-mono font-bold hover:bg-sky-500/25 transition-colors"
-                      title={lang === 'pt' ? 'Abrir Paper Zenodo DOI' : 'Open Zenodo DOI Paper'}
-                    >
-                      <FileText className="w-3 h-3" />
-                      <span>DOI</span>
-                    </a>
-                  )}
+                  {project.paperUrl && (() => {
+                    const doi = getDoiBadge(project.paperUrl);
+                    return (
+                      <a
+                        href={project.paperUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1 px-2 py-0.5 rounded bg-sky-500/15 text-[#38bdf8] border border-sky-400/35 text-[10px] font-mono font-bold hover:bg-sky-500/25 transition-colors whitespace-nowrap"
+                        title={doi.title}
+                      >
+                        <FileText className="w-3 h-3" />
+                        <span>{doi.short}</span>
+                      </a>
+                    );
+                  })()}
                   {project.colabUrl && (
                     <a
                       href={project.colabUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-1 px-2 py-0.5 rounded bg-[#adff2f]/15 text-[#adff2f] border border-[#adff2f]/40 text-[10px] font-mono font-bold hover:bg-[#adff2f]/25 transition-colors"
-                      title={lang === 'pt' ? 'Abrir Live Test no Google Colab' : 'Launch Live Test on Google Colab'}
+                      title={lang === 'pt' ? 'Abrir Teste Ao Vivo no Google Colab' : 'Launch Live Test on Google Colab'}
                     >
                       <PlayCircle className="w-3 h-3" />
                       <span>Colab</span>
@@ -166,9 +215,9 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ lang = 'en' })
               <p className="text-xs text-zinc-400 leading-relaxed mb-4">{project.summary}</p>
 
               {project.metrics && (
-                <div className="grid grid-cols-2 gap-2 my-3 p-2.5 bg-zinc-900/50 rounded-lg border border-zinc-850">
-                  {project.metrics.slice(0, 2).map((m, idx) => (
-                    <div key={idx} className="flex flex-col">
+                <div className="grid grid-cols-2 gap-2 my-3 p-2.5 bg-zinc-900/50 rounded-lg border border-zinc-800">
+                  {project.metrics.slice(0, 2).map((m) => (
+                    <div key={m.label} className="flex flex-col">
                       <span className="text-[10px] font-mono text-zinc-500">{m.label}</span>
                       <span className="text-xs font-mono font-bold text-zinc-200 tabular-nums">{m.value}</span>
                     </div>
@@ -177,7 +226,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ lang = 'en' })
               )}
             </div>
 
-            <div className="pt-4 border-t border-zinc-850 mt-2">
+            <div className="pt-4 border-t border-zinc-800 mt-2">
               <div className="flex flex-wrap gap-1.5 mb-3">
                 {project.techStack.slice(0, 4).map((tech) => (
                   <span
@@ -200,7 +249,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ lang = 'en' })
                   className="w-full text-xs font-mono py-2 rounded-lg bg-[#adff2f] hover:bg-lime-300 text-black font-bold transition-all flex items-center justify-center gap-1.5 shadow-md shadow-lime-400/10 mb-2 cursor-pointer"
                 >
                   <FlaskConical className="w-3.5 h-3.5" />
-                  <span>{lang === 'pt' ? 'Testar no Lab Ao Vivo Nesta Página' : 'Test in Live Lab on This Page'}</span>
+                  <span>{getAnchorLabel(project.labAnchor)}</span>
                 </a>
               )}
 
@@ -212,7 +261,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ lang = 'en' })
                   className="w-full text-xs font-mono py-2 rounded-lg bg-[#adff2f] hover:bg-lime-300 text-black font-bold transition-all flex items-center justify-center gap-1.5 shadow-md shadow-lime-400/10 mb-2 cursor-pointer"
                 >
                   <PlayCircle className="w-3.5 h-3.5" />
-                  <span>{lang === 'pt' ? 'Executar Live Test no Colab' : 'Run Live Test on Colab'}</span>
+                  <span>{lang === 'pt' ? 'Abrir Notebook no Colab' : 'Open Notebook on Colab'}</span>
                 </a>
               )}
 
@@ -231,12 +280,22 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ lang = 'en' })
 
       {/* Project Detail Modal */}
       {activeProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-2xl bg-zinc-950 border border-zinc-750 rounded-2xl p-6 lg:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActiveProjectModal(null);
+          }}
+        >
+          <div className="relative w-full max-w-2xl bg-zinc-950 border border-zinc-700 rounded-2xl p-6 lg:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between pb-4 border-b border-zinc-800">
               <div>
                 <span className="text-xs font-mono text-[#adff2f]">{activeProject.badge}</span>
-                <h3 className="text-2xl font-bold text-white mt-1">{activeProject.title}</h3>
+                <h3 id="project-modal-title" className="text-2xl font-bold text-white mt-1">
+                  {activeProject.title}
+                </h3>
                 {activeProject.specs && (
                   <p className="text-xs font-mono text-[#38bdf8] mt-0.5">{activeProject.specs}</p>
                 )}
@@ -244,6 +303,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ lang = 'en' })
               <button
                 type="button"
                 onClick={() => setActiveProjectModal(null)}
+                aria-label={lang === 'pt' ? 'Fechar janela' : 'Close dialog'}
                 className="text-zinc-400 hover:text-white p-2 rounded-lg hover:bg-zinc-900 transition-colors cursor-pointer"
                 title={lang === 'pt' ? 'Fechar' : 'Close'}
               >
@@ -290,19 +350,32 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ lang = 'en' })
               </div>
             </div>
 
-            <div className="pt-4 border-t border-zinc-850 flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
-                {activeProject.paperUrl && (
+                {activeProject.labAnchor && (
                   <a
-                    href={activeProject.paperUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={activeProject.labAnchor}
+                    onClick={() => setActiveProjectModal(null)}
                     className="flex items-center gap-2 px-4 py-2 bg-[#adff2f] text-black font-mono text-xs font-bold rounded-lg hover:bg-lime-300 transition-colors shadow-lg shadow-lime-400/10 cursor-pointer"
                   >
-                    <FileText className="w-4 h-4" />
-                    <span>Zenodo DOI</span>
+                    <FlaskConical className="w-4 h-4" />
+                    <span>{getAnchorLabel(activeProject.labAnchor)}</span>
                   </a>
                 )}
+                {activeProject.paperUrl && (() => {
+                  const doi = getDoiBadge(activeProject.paperUrl);
+                  return (
+                    <a
+                      href={activeProject.paperUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 px-4 py-2 bg-sky-500/15 text-[#38bdf8] border border-sky-400/40 font-mono text-xs font-bold rounded-lg hover:bg-sky-500/25 transition-colors cursor-pointer"
+                    >
+                      <FileText className="w-4 h-4" />
+                      <span>{doi.long}</span>
+                    </a>
+                  );
+                })()}
                 {activeProject.colabUrl && (
                   <a
                     href={activeProject.colabUrl}

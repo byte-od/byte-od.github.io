@@ -32,6 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const menuContainerRef = useRef<HTMLDivElement | null>(null);
 
   const handleMouseEnter = () => {
     if (closeTimeoutRef.current) {
@@ -53,9 +54,18 @@ export const Navbar: React.FC<NavbarProps> = ({
         setIsMenuOpen(false);
       }
     };
+    const handlePointerDown = (e: MouseEvent | TouchEvent) => {
+      if (menuContainerRef.current && !menuContainerRef.current.contains(e.target as Node)) {
+        setIsMenuOpen(false);
+      }
+    };
     window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
       if (closeTimeoutRef.current) {
         clearTimeout(closeTimeoutRef.current);
       }
@@ -67,6 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       href: '#painel',
       label: lang === 'pt' ? 'Painel v7.1 & Paper 1' : 'Dashboard v7.1 & Paper 1',
       badge: 'ZENODO DOI',
+      cta: lang === 'pt' ? 'Abrir painel' : 'Open dashboard',
       desc:
         lang === 'pt'
           ? '25 arquivos reais (JWST, eROSITA, NOAA, Noto, LIGO), 5 Papers & Roadmap completo'
@@ -79,11 +90,12 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
     {
       href: '#physical-scar-lab',
-      label: 'Physical Scar Lab',
-      badge: 'LIVE WORKBENCH',
+      label: lang === 'pt' ? 'Laboratório Físico Scar' : 'Physical Scar Lab',
+      badge: lang === 'pt' ? 'BANCADA AO VIVO' : 'LIVE WORKBENCH',
+      cta: lang === 'pt' ? 'Abrir bancada' : 'Open workbench',
       desc:
         lang === 'pt'
-          ? 'Bancadas físicas interativas no browser (RFI P_⊥, SCache O(1), CFD HDR & FITS)'
+          ? 'Bancadas físicas interativas no navegador (RFI P_⊥, SCache O(1), CFD HDR & FITS)'
           : 'Interactive browser physics benches (RFI P_⊥, O(1) SCache, HDR CFD & FITS)',
       icon: Radio,
       accent: '#38bdf8',
@@ -102,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ? 'ScarCodec v7.1.0 (C11/Metal/CUDA), DOI 10.5281/zenodo.25297999 & 25 arquivos'
           : 'ScarCodec v7.1.0 (C11/Metal/CUDA), DOI 10.5281/zenodo.25297999 & 25 archives',
       icon: Compass,
-      tag: '01',
+      tag: '00',
     },
     {
       href: '#painel',
@@ -112,27 +124,27 @@ export const Navbar: React.FC<NavbarProps> = ({
           ? '25 benchmarks vs ZFP/SZ3/SPERR/Blosc2, figuras do Paper 1 & Roadmap completo'
           : '25 benchmarks vs ZFP/SZ3/SPERR/Blosc2, Paper 1 figures & complete roadmap',
       icon: FlaskConical,
-      tag: '02',
+      tag: '01',
     },
     {
       href: '#scar-native-lab',
-      label: 'Scar-Native Lab (WebGPU)',
+      label: lang === 'pt' ? 'Laboratório Scar-Native (WebGPU)' : 'Scar-Native Lab (WebGPU)',
       desc:
         lang === 'pt'
-          ? 'Shared-Stage MoS, Dual-Tier SCache O(1), mos-digest & 0x00 GDPR'
+          ? 'Shared-Stage MoS, Dual-Tier SCache O(1), mos-digest & 0x00 LGPD'
           : 'Shared-Stage MoS, Dual-Tier O(1) SCache, mos-digest & 0x00 GDPR',
       icon: Cpu,
-      tag: '03',
+      tag: '02',
     },
     {
       href: '#physical-scar-lab',
-      label: 'Physical Scar Lab (Web)',
+      label: lang === 'pt' ? 'Laboratório Físico Scar (Web)' : 'Physical Scar Lab (Web)',
       desc:
         lang === 'pt'
-          ? 'ScarCodec no browser: Rádio RFI P_⊥, Caixa-Preta O(1) & CFD HDR'
+          ? 'ScarCodec no navegador: Rádio RFI P_⊥, Caixa-Preta O(1) & CFD HDR'
           : 'Browser ScarCodec: Radio RFI P_⊥, O(1) Black-Box & HDR CFD',
       icon: Radio,
-      tag: '04',
+      tag: '03',
     },
     {
       href: '#aura-origin',
@@ -142,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ? 'História do AURA / System One & nascimento do SCache O(1)'
           : 'History of AURA / System One & birth of O(1) SCache',
       icon: Brain,
-      tag: '05',
+      tag: '04',
     },
     {
       href: '#scar-ecosystem',
@@ -152,7 +164,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ? 'ScarCodec v7.1, SCache O(1), MoS, PointScarFlow & System One'
           : 'ScarCodec v7.1, O(1) SCache, MoS, PointScarFlow & System One',
       icon: GitBranch,
-      tag: '06',
+      tag: '05',
     },
     {
       href: '#faq',
@@ -162,17 +174,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           ? 'Garantias Matemáticas O(1), VQ4-Scar, P_⊥lang & AEO'
           : 'O(1) Mathematical Guarantees, VQ4-Scar, P_⊥lang & AEO',
       icon: HelpCircle,
-      tag: '07',
+      tag: '06',
     },
     {
       href: '#contact',
       label: lang === 'pt' ? 'Autoria & Contato Direto' : 'Author & Direct Contact',
       desc:
         lang === 'pt'
-          ? 'Julio Cesar Reis Filho · ORCID 0009-0002-0030-5296 · Pesquisa & Parcerias'
-          : 'Julio Cesar Reis Filho · ORCID 0009-0002-0030-5296 · Research & Collaborations',
+          ? 'Julio Cesar da Costa Reis Filho · ORCID 0009-0002-0030-5296 · Pesquisa & Parcerias'
+          : 'Julio Cesar da Costa Reis Filho · ORCID 0009-0002-0030-5296 · Research & Collaborations',
       icon: Send,
-      tag: '08',
+      tag: '07',
     },
   ];
 
@@ -190,6 +202,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           <div
+            ref={menuContainerRef}
             className="relative"
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
@@ -217,7 +230,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {isMenuOpen && (
               <div
-                className="absolute top-full left-0 mt-2 w-84 sm:w-[440px] max-h-[85vh] overflow-y-auto bg-zinc-950/95 border border-zinc-800 rounded-2xl shadow-2xl backdrop-blur-xl p-3 sm:p-4 z-50 animate-in fade-in zoom-in-95 duration-150"
+                className="absolute top-full left-0 mt-2 w-84 sm:w-[440px] max-h-[calc(100vh-5rem)] overflow-y-auto bg-zinc-950/95 border border-zinc-800 rounded-2xl shadow-2xl backdrop-blur-xl p-3 sm:p-4 z-50 animate-in fade-in zoom-in-95 duration-150"
                 role="menu"
               >
                 <div className="flex items-center justify-between px-1 pb-2.5 mb-2.5 border-b border-zinc-800/80">
@@ -240,8 +253,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <Zap className="w-3 h-3 text-[#adff2f] animate-pulse" />
                       <span>{lang === 'pt' ? 'Motores Ao Vivo' : 'Live Engines'}</span>
                     </span>
-                    <span className="text-[9px] font-mono text-[#adff2f] bg-[#adff2f]/10 border border-[#adff2f]/30 px-1.5 py-0.2 rounded-full">
-                      ZERO_FACADE
+                    <span className="text-[9px] font-mono text-[#adff2f] bg-[#adff2f]/10 border border-[#adff2f]/30 px-1.5 py-0.5 rounded-full">
+                      {lang === 'pt' ? 'EXECUÇÃO REAL' : 'LIVE EXECUTION'}
                     </span>
                   </div>
 
@@ -284,7 +297,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             className="flex items-center gap-1 text-[10px] font-mono mt-2.5 self-end transition-colors font-medium"
                             style={{ color: item.accent }}
                           >
-                            <span>{lang === 'pt' ? 'Abrir lab' : 'Open lab'}</span>
+                            <span>{item.cta}</span>
                             <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                           </div>
                         </a>
@@ -297,7 +310,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <div className="px-1 pb-1.5 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
                     {lang === 'pt' ? 'Capítulos da Arquitetura' : 'Architecture Chapters'}
                   </div>
-                  <div className="space-y-1">
+                  <div className="space-y-0.5">
                     {navItems.map((item) => {
                       const Icon = item.icon;
                       return (
@@ -305,7 +318,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           key={item.href}
                           href={item.href}
                           onClick={() => setIsMenuOpen(false)}
-                          className="group flex items-start gap-2.5 p-2 rounded-xl hover:bg-zinc-900/90 border border-transparent hover:border-zinc-800 transition-all cursor-pointer text-left"
+                          className="group flex items-start gap-2.5 px-2 py-1.5 rounded-xl hover:bg-zinc-900/90 border border-transparent hover:border-zinc-800 transition-all cursor-pointer text-left"
                           role="menuitem"
                         >
                           <div className="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 group-hover:text-[#adff2f] group-hover:border-[#adff2f]/40 transition-colors mt-0.5">
@@ -350,7 +363,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {lang === 'pt' ? 'Painel v7.1' : 'Dashboard v7.1'}
             </a>
             <a
-              href={`${import.meta.env.BASE_URL}painel/`}
+              href={`${import.meta.env.BASE_URL}painel/?lang=${lang}`}
               target="_blank"
               rel="noopener noreferrer"
               className="px-2.5 py-1 rounded text-zinc-300 hover:text-[#38bdf8] hover:bg-zinc-800 transition-colors"
@@ -358,16 +371,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               /painel/
             </a>
             <a
-              href="#physical-scar-lab"
-              className="px-2.5 py-1 rounded text-zinc-300 hover:text-[#38bdf8] hover:bg-zinc-800 transition-colors"
-            >
-              Physics Lab
-            </a>
-            <a
               href="#scar-native-lab"
               className="px-2.5 py-1 rounded text-zinc-300 hover:text-purple-300 hover:bg-zinc-800 transition-colors"
             >
-              WebGPU Lab
+              {lang === 'pt' ? 'Lab WebGPU' : 'WebGPU Lab'}
+            </a>
+            <a
+              href="#physical-scar-lab"
+              className="px-2.5 py-1 rounded text-zinc-300 hover:text-[#38bdf8] hover:bg-zinc-800 transition-colors"
+            >
+              {lang === 'pt' ? 'Lab Físico' : 'Physics Lab'}
             </a>
           </div>
 

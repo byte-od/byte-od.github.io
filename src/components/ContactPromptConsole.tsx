@@ -26,25 +26,25 @@ export const ContactPromptConsole: React.FC<ContactPromptConsoleProps> = ({
 
   const presets = [
     {
-      label: lang === 'pt' ? '🧬 Colaboração Científica / Pesquisa Scar' : '🧬 Scar Research Collaboration',
+      label: lang === 'pt' ? '🧬 Testes em Dados Reais / Paper 1 ScarCodec' : '🧬 Real-Data Evaluation / Paper 1 ScarCodec',
       text:
         lang === 'pt'
-          ? 'Olá Julio, acompanhei os papers no Zenodo e os motores ScarNativeLM v6.0, MoS, SCache O(1) e PointScarFlow v1.0. Gostaria de conversar sobre colaboração científica / benchmarking conjunto.'
-          : 'Hello Julio, I reviewed your Zenodo papers and live engines (ScarNativeLM v6.0, MoS, O(1) SCache, PointScarFlow v1.0) and would like to discuss a research or benchmarking collaboration.',
+          ? 'Olá Julio, li o Paper 1 no Zenodo (DOI 10.5281/zenodo.25297999) sobre o ScarCodec v7.1.0 (C11/Metal/CUDA) e gostaria de testar o codec ou o SCache O(1) em nossos dados científicos.'
+          : 'Hello Julio, I reviewed Paper 1 on Zenodo (DOI 10.5281/zenodo.25297999) on ScarCodec v7.1.0 (C11/Metal/CUDA) and would like to evaluate the codec or O(1) SCache on our scientific datasets.',
     },
     {
-      label: lang === 'pt' ? '⚡ Implantação MoS & SCache O(1) (WebGPU / GPU)' : '⚡ MoS & SCache O(1) Deployment',
+      label: lang === 'pt' ? '⚡ Implantação ScarCodec & SCache O(1) (C11 / GPU)' : '⚡ ScarCodec & O(1) SCache Deployment (C11 / GPU)',
       text:
         lang === 'pt'
-          ? 'Olá Julio, temos um desafio de inferência sob orçamento estrito de VRAM / contexto longo e gostaríamos de conversar sobre aplicar Mixture of Scars (MoS) e SCache O(1) em nossa infraestrutura.'
-          : 'Hi Julio, we have a strict-VRAM / long-horizon inference challenge and would love to discuss deploying Mixture of Scars (MoS) and O(1) SCache in our stack.',
+          ? 'Olá Julio, temos um desafio de compressão com acesso aleatório O(1) ou streaming contínuo sob orçamento rígido de RAM/VRAM e gostaríamos de conversar sobre integrar o Scar-Cache em nossa infraestrutura.'
+          : 'Hi Julio, we have an O(1) random-access compression or strict-RAM continuous streaming challenge and would love to discuss integrating Scar-Cache into our stack.',
     },
     {
-      label: lang === 'pt' ? '🚀 Liderança em Arquitetura de IA' : '🚀 Principal AI Architecture Role',
+      label: lang === 'pt' ? '🚀 Colaboração de P&D / Arquitetura de Sistemas' : '🚀 R&D Collaboration / Principal Systems Role',
       text:
         lang === 'pt'
-          ? 'Olá Julio, vimos os motores WebGPU/WGSL e PyTorch do ecossistema de cicatrizes e gostaríamos de conversar sobre uma posição de Principal AI Systems Architect em nossa equipe.'
-          : 'Hi Julio, we explored your WebGPU/WGSL and PyTorch Scar Architecture engines and would like to discuss a Principal AI Systems Architect opportunity with our team.',
+          ? 'Olá Julio, acompanhamos o ecossistema nativo em C11/SIMD, Apple Metal e NVIDIA CUDA (ScarCodec, SCache O(1) e MoS) e gostaríamos de conversar sobre pesquisa aplicada ou arquitetura de sistemas.'
+          : 'Hi Julio, we explored your native C11/SIMD, Apple Metal, and NVIDIA CUDA ecosystem (ScarCodec, O(1) SCache, and MoS) and would like to discuss applied R&D or a principal systems architecture opportunity.',
     },
   ];
 
@@ -67,7 +67,11 @@ export const ContactPromptConsole: React.FC<ContactPromptConsoleProps> = ({
       lang === 'pt' ? 'Remetente' : 'Sender'
     }: ${cleanSender || (lang === 'pt' ? 'Não informado' : 'Not specified')}\n${
       lang === 'pt' ? 'Origem' : 'Origin'
-    }: Mixture of Scars & SCache O(1) Portfolio (byte-od.github.io)\nTimestamp: ${new Date().toISOString()}`;
+    }: ${
+      lang === 'pt'
+        ? 'Portfólio Scar-Cache & ScarCodec (byte-od.github.io)'
+        : 'Scar-Cache & ScarCodec Portfolio (byte-od.github.io)'
+    }\n${lang === 'pt' ? 'Data/Hora' : 'Timestamp'}: ${new Date().toISOString()}`;
 
     const subject = encodeURIComponent(subjectStr);
     const body = encodeURIComponent(bodyContent);
@@ -76,19 +80,27 @@ export const ContactPromptConsole: React.FC<ContactPromptConsoleProps> = ({
     return { mailto, bodyContent };
   };
 
-  const handleDispatch = (e: React.FormEvent) => {
+  const handleDispatch = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!promptText.trim()) return;
 
     const { mailto, bodyContent } = generateMailtoPayload();
 
     if (mailto.length > 1900) {
-      navigator.clipboard.writeText(bodyContent);
-      setStatusMessage(
-        lang === 'pt'
-          ? '✓ Mensagem longa copiada para a área de transferência. Abrindo e-mail...'
-          : '✓ Long message copied to clipboard. Opening email...'
-      );
+      try {
+        await navigator.clipboard.writeText(bodyContent);
+        setStatusMessage(
+          lang === 'pt'
+            ? '✓ Mensagem longa copiada para a área de transferência. Abrindo e-mail...'
+            : '✓ Long message copied to clipboard. Opening email...'
+        );
+      } catch {
+        setStatusMessage(
+          lang === 'pt'
+            ? 'Abrindo cliente de e-mail (se o texto cortar, copie manualmente)...'
+            : 'Opening email client (copy manually if truncated)...'
+        );
+      }
     } else {
       setStatusMessage(
         lang === 'pt'
@@ -100,7 +112,7 @@ export const ContactPromptConsole: React.FC<ContactPromptConsoleProps> = ({
     window.location.href = mailto;
   };
 
-  const handleCopyPrompt = () => {
+  const handleCopyPrompt = async () => {
     if (!promptText.trim()) return;
 
     const cleanSender = senderInfo.replace(/[\r\n\t\0]/g, ' ').trim().slice(0, 100);
@@ -110,16 +122,23 @@ export const ContactPromptConsole: React.FC<ContactPromptConsoleProps> = ({
       cleanSender || (lang === 'pt' ? 'Não especificado' : 'Not specified')
     }]`;
 
-    navigator.clipboard.writeText(fullPayload);
-    setCopied(true);
-    setStatusMessage(
-      lang === 'pt' ? '✓ Mensagem copiada para a área de transferência!' : '✓ Message copied to clipboard!'
-    );
-
-    setTimeout(() => {
-      setCopied(false);
-      setTimeout(() => setStatusMessage(null), 3000);
-    }, 2000);
+    try {
+      await navigator.clipboard.writeText(fullPayload);
+      setCopied(true);
+      setStatusMessage(
+        lang === 'pt' ? '✓ Mensagem copiada para a área de transferência!' : '✓ Message copied to clipboard!'
+      );
+      setTimeout(() => {
+        setCopied(false);
+        setTimeout(() => setStatusMessage(null), 3000);
+      }, 2000);
+    } catch {
+      setStatusMessage(
+        lang === 'pt'
+          ? 'Não foi possível copiar automaticamente. Selecione o texto manualmente.'
+          : 'Automatic copy unavailable. Please select and copy the message manually.'
+      );
+    }
   };
 
   return (
@@ -137,7 +156,7 @@ export const ContactPromptConsole: React.FC<ContactPromptConsoleProps> = ({
         </div>
 
         <div className="flex items-center gap-2 text-[11px] text-zinc-400">
-          <span className="text-[#38bdf8]">dest:</span>
+          <span className="text-[#38bdf8]">{lang === 'pt' ? 'dest:' : 'to:'}</span>
           <span className="text-zinc-200">reisfilho1116@gmail.com</span>
         </div>
       </div>
@@ -167,7 +186,9 @@ export const ContactPromptConsole: React.FC<ContactPromptConsoleProps> = ({
             <label htmlFor="contact-prompt-input" className="text-zinc-400">
               {lang === 'pt' ? '> Mensagem sobre pesquisa, engenharia ou parceria:' : '> Message regarding research, engineering, or collaboration:'}
             </label>
-            <span className="text-zinc-500">{promptText.length} chars</span>
+            <span className="text-zinc-500">
+              {promptText.length} {lang === 'pt' ? 'caracteres' : 'chars'}
+            </span>
           </div>
 
           <textarea
@@ -181,8 +202,8 @@ export const ContactPromptConsole: React.FC<ContactPromptConsoleProps> = ({
             }}
             placeholder={
               lang === 'pt'
-                ? 'Ex: Olá Julio, gostaríamos de discutir os resultados do ScarNativeLM v6.0 / MoS / PointScarFlow...'
-                : 'E.g., Hi Julio, we would love to discuss ScarNativeLM v6.0 / MoS / PointScarFlow...'
+                ? 'Ex: Olá Julio, gostaríamos de testar o ScarCodec v7.1.0 / SCache O(1) em nossos dados...'
+                : 'E.g., Hi Julio, we would like to test ScarCodec v7.1.0 / O(1) SCache on our datasets...'
             }
             className="w-full p-3.5 bg-zinc-950 border border-zinc-800 focus:border-[#adff2f]/70 rounded-xl text-xs sm:text-sm text-zinc-100 placeholder-zinc-600 focus:outline-hidden transition-all resize-y font-mono leading-relaxed"
           />
@@ -245,7 +266,11 @@ export const ContactPromptConsole: React.FC<ContactPromptConsoleProps> = ({
         </div>
 
         {statusMessage && (
-          <div className="p-2.5 rounded-lg bg-[#adff2f]/10 border border-[#adff2f]/30 text-[11px] text-[#adff2f] flex items-center gap-2">
+          <div
+            role="status"
+            aria-live="polite"
+            className="p-2.5 rounded-lg bg-[#adff2f]/10 border border-[#adff2f]/30 text-[11px] text-[#adff2f] flex items-center gap-2"
+          >
             <Zap className="w-3.5 h-3.5 shrink-0" />
             <span>{statusMessage}</span>
           </div>
