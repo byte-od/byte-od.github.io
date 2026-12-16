@@ -25,11 +25,6 @@
       "summary": "Consolidated interactive dashboard presenting all 25 SHA-256 public physical archives (82.85 MB, 1992-2026: 16 Classic v2 + 9 Modern Era v3 including JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a/GWTC-3, EarthScope 2024 Noto), Paper 1 published on Zenodo (v4.0.0, DOI 10.5281/zenodo.25297999, commit eb455b7), 47,214/0-failure verification gate, Scope & Limitations, and the 5-paper publication roadmap."
     },
     {
-      "id": "scar-native-lab",
-      "title": "Scar-Native Lab v6.0 & Frontier ScarField v7.0 (Live WebGPU)",
-      "summary": "Interactive WebGPU lab featuring 12-layer Shared-Stage MoS (v6.0, 26 WGSL shaders, mos-digest cartridges) plus Frontier ScarField v7.0 Post-Transformer Zero-Legacy Engine (Gosset E8 1.000 bpw, Chunkwise WY, reversible Cayley-Woodbury, 0x00 vacuum abstention)."
-    },
-    {
       "id": "physical-scar-lab",
       "title": "Physical Scar Lab — Live Browser Scientific Compression Workbench",
       "summary": "Interactive browser workbench complementing Paper 1 (ScarCodec v7.1.0 native C11/Metal/CUDA): executes Gosset E8 (1.0 bpw), VQ4-Scar (2.0 bpw), and L_inf Dekker splitting live on observational slices."

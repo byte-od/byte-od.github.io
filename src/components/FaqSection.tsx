@@ -48,12 +48,12 @@ const FAQ_ITEMS: FaqItem[] = [
     detailsEn: [
       'Zero PTQ Shock: Because forward passes during pretraining already execute on exact D4-LUT256 codewords and INT4 low-rank factors, exporting to binary shards incurs 0.000000 KL divergence.',
       'End-to-End O(1) Attention Training: Parallel Chunkwise WY scan (12.63× speedup on A100) trains Surprise-Routed Micro-Pages + Widrow-Hoff W_scar directly in O(1) VRAM.',
-      '26 Custom WebGPU WGSL 1.0 Shaders: Achieves cos > 0.99999 numerical parity in the interactive browser WebGPU lab (Section 02).',
+      '26 Custom WebGPU WGSL 1.0 Shaders: Validated with cos > 0.99999 numerical parity against the reference C99/A100 implementation.',
     ],
     detailsPt: [
       'Zero Choque PTQ: Como o forward durante o pré-treino já opera sobre codewords exatos D4-LUT256 e fatores INT4, o empacotamento binário produz divergência 0,000000 KL.',
       'Treinamento O(1) Ponta a Ponta: O scan paralelo Chunkwise WY (12,63× mais rápido na A100) treina Micro-Pages por Surpresa + Widrow-Hoff W_scar diretamente em VRAM O(1).',
-      '26 Compute Shaders WebGPU WGSL 1.0: Paridade numérica cos > 0,99999 comprovada no laboratório WebGPU interativo nesta página (Seção 02).',
+      '26 Compute Shaders WebGPU WGSL 1.0: Paridade numérica cos > 0,99999 validada contra a implementação de referência em C99/A100.',
     ],
   },
   {
@@ -196,7 +196,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ lang }) => {
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-[#adff2f] uppercase tracking-wider">
             <HelpCircle className="w-3.5 h-3.5" />
-            <span>{lang === 'pt' ? '06. Dossiê Técnico Scar & FAQ' : '06. Scar Technical Dossier & FAQ'}</span>
+            <span>{lang === 'pt' ? '05. Dossiê Técnico Scar & FAQ' : '05. Scar Technical Dossier & FAQ'}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight mt-1">
             {lang === 'pt'
@@ -208,8 +208,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ lang }) => {
           <Sparkles className="w-3.5 h-3.5 text-[#38bdf8]" />
           <span>
             {lang === 'pt'
-              ? 'C11/Metal/CUDA Nativo (47.214 asserções) & Labs WebGPU'
-              : 'Native C11/Metal/CUDA (47,214 Assertions) & WebGPU Labs'}
+              ? 'C11/Metal/CUDA Nativo (47.214 asserções) & Lab Físico'
+              : 'Native C11/Metal/CUDA (47,214 Assertions) & Physical Lab'}
           </span>
         </div>
       </div>

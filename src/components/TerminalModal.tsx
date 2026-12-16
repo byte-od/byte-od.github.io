@@ -170,13 +170,13 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
       newLogs.push({
         type: 'output',
         text: isPt
-          ? `[SCARNATIVE-LM v6.0 — ARQUITETURA TABULA RASA (LAB WEBGPU)]
+          ? `[SCARNATIVE-LM v6.0 — ARQUITETURA TABULA RASA]
   Pré-treino:         100% do zero (passo t = 0, zero nn.Linear) em NVIDIA A100 via Chunkwise WY (12,63×)
   Operador Linear:    Shared-Stage D4-LUT256 VQ4-STE + Especialistas MoS Direcionais ReLU INT4
   Choque PTQ:         0,000000 KL no empacotamento binário · PPL held-out 1,395 vs. 1,583 Dense FP16
   Cartuchos:          mos-digest Zero-SGD em páginas 4 KB HTTP 206 + Procrustes R_lang (PT/EN/ES/FR) + <abstain>
   Paridade WebGPU:    26 compute shaders WGSL 1.0 (cos > 0,99999)`
-          : `[SCARNATIVE-LM v6.0 — TABULA RASA FOUNDATION ARCHITECTURE (WEBGPU LAB)]
+          : `[SCARNATIVE-LM v6.0 — TABULA RASA FOUNDATION ARCHITECTURE]
   Pretraining:        100% from scratch (step t = 0, zero nn.Linear) on NVIDIA A100 via Chunkwise WY (12.63×)
   Linear Operator:    Shared-Stage D4-LUT256 VQ4-STE + Directional ReLU INT4 MoS Scar Experts
   PTQ Packing Shock:  0.000000 KL on binary export · held-out PPL 1.395 vs. 1.583 Dense FP16

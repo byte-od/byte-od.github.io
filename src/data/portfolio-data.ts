@@ -78,7 +78,6 @@ export const PROJECTS_EN: ProjectData[] = [
     ],
     techStack: ['ScarField v7.0', 'Gosset E8 1bpw', 'Reversible Cayley', '1-Hop Kalman-Scar', 'Tsallis-1.5', 'RiemannianMuon'],
     githubUrl: 'https://github.com/byte-od/mixture-of-scars/tree/main/native',
-    labAnchor: '#scar-native-lab',
     metrics: [
       { label: 'Unseen PIN @ T=160 / 512', value: '100% / 75% (vs 0% Dense)' },
       { label: 'A100 WY / CPU C-SIMD', value: '306.9x / 58.8x Faster' },
@@ -103,7 +102,6 @@ export const PROJECTS_EN: ProjectData[] = [
     techStack: ['ScarNativeLM v6.0', 'Shared-Stage MoS', 'Dual-Tier SCache O(1)', 'Chunkwise WY', '26 WGSL Shaders', 'mos-digest R_lang'],
     githubUrl: 'https://github.com/byte-od/mixture-of-scars',
     paperUrl: 'https://doi.org/10.5281/zenodo.24172784',
-    labAnchor: '#scar-native-lab',
     metrics: [
       { label: 'PTQ Packing Shock', value: '0.000000 KL' },
       { label: 'v6-Frontier 96L Peak', value: '0.91 GiB Stream (O(1))' },
@@ -224,7 +222,6 @@ export const PROJECTS_PT: ProjectData[] = [
     ],
     techStack: ['ScarField v7.0', 'Gosset E8 1bpw', 'Cayley Reversível', '1-Hop Kalman-Scar', 'Tsallis-1.5', 'RiemannianMuon'],
     githubUrl: 'https://github.com/byte-od/mixture-of-scars/tree/main/native',
-    labAnchor: '#scar-native-lab',
     metrics: [
       { label: 'PIN Inédito @ T=160 / 512', value: '100% / 75% (vs. 0% Denso)' },
       { label: 'WY A100 / C-SIMD CPU', value: '306,9x / 58,8x Mais Rápido' },
@@ -249,7 +246,6 @@ export const PROJECTS_PT: ProjectData[] = [
     techStack: ['ScarNativeLM v6.0', 'Shared-Stage MoS', 'Dual-Tier SCache O(1)', 'Chunkwise WY', '26 Shaders WGSL', 'mos-digest R_lang'],
     githubUrl: 'https://github.com/byte-od/mixture-of-scars',
     paperUrl: 'https://doi.org/10.5281/zenodo.24172784',
-    labAnchor: '#scar-native-lab',
     metrics: [
       { label: 'Choque PTQ no Empacotamento', value: '0,000000 KL' },
       { label: 'Pico v6-Frontier 96L', value: '0,91 GiB Streaming (O(1))' },

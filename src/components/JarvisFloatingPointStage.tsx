@@ -91,7 +91,7 @@ function resolveRelevantDomSectionId(capsuleIds: string[]): string | null {
   for (const cid of capsuleIds) {
     const low = cid.toLowerCase();
     if (low.includes('contact') || low.includes('hire')) return 'contact';
-    if (low.includes('scarnative') || low.includes('vq4') || low.includes('tabula')) return 'scar-native-lab';
+    if (low.includes('scarnative') || low.includes('vq4') || low.includes('tabula')) return 'scar-ecosystem';
     if (low.includes('codec') || low.includes('rfi') || low.includes('cfd') || low.includes('landauer')) {
       return 'physical-scar-lab';
     }

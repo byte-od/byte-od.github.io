@@ -5,7 +5,6 @@ import {
   Bot,
   Menu,
   ChevronRight,
-  Cpu,
   Radio,
   GitBranch,
   Send,
@@ -127,16 +126,6 @@ export const Navbar: React.FC<NavbarProps> = ({
       tag: '01',
     },
     {
-      href: '#scar-native-lab',
-      label: lang === 'pt' ? 'Laboratório Scar-Native (WebGPU)' : 'Scar-Native Lab (WebGPU)',
-      desc:
-        lang === 'pt'
-          ? 'Shared-Stage MoS, Dual-Tier SCache O(1), mos-digest & 0x00 LGPD'
-          : 'Shared-Stage MoS, Dual-Tier O(1) SCache, mos-digest & 0x00 GDPR',
-      icon: Cpu,
-      tag: '02',
-    },
-    {
       href: '#physical-scar-lab',
       label: lang === 'pt' ? 'Laboratório Físico Scar (Web)' : 'Physical Scar Lab (Web)',
       desc:
@@ -144,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ? 'ScarCodec no navegador: Rádio RFI P_⊥, Caixa-Preta O(1) & CFD HDR'
           : 'Browser ScarCodec: Radio RFI P_⊥, O(1) Black-Box & HDR CFD',
       icon: Radio,
-      tag: '03',
+      tag: '02',
     },
     {
       href: '#aura-origin',
@@ -154,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ? 'História do AURA / System One & nascimento do SCache O(1)'
           : 'History of AURA / System One & birth of O(1) SCache',
       icon: Brain,
-      tag: '04',
+      tag: '03',
     },
     {
       href: '#scar-ecosystem',
@@ -164,7 +153,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ? 'ScarCodec v7.1, SCache O(1), MoS, PointScarFlow & System One'
           : 'ScarCodec v7.1, O(1) SCache, MoS, PointScarFlow & System One',
       icon: GitBranch,
-      tag: '05',
+      tag: '04',
     },
     {
       href: '#faq',
@@ -174,7 +163,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ? 'Garantias Matemáticas O(1), VQ4-Scar, P_⊥lang & AEO'
           : 'O(1) Mathematical Guarantees, VQ4-Scar, P_⊥lang & AEO',
       icon: HelpCircle,
-      tag: '06',
+      tag: '05',
     },
     {
       href: '#contact',
@@ -184,7 +173,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ? 'Julio Cesar da Costa Reis Filho · ORCID 0009-0002-0030-5296 · Pesquisa & Parcerias'
           : 'Julio Cesar da Costa Reis Filho · ORCID 0009-0002-0030-5296 · Research & Collaborations',
       icon: Send,
-      tag: '07',
+      tag: '06',
     },
   ];
 
@@ -369,12 +358,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="px-2.5 py-1 rounded text-zinc-300 hover:text-[#38bdf8] hover:bg-zinc-800 transition-colors"
             >
               /painel/
-            </a>
-            <a
-              href="#scar-native-lab"
-              className="px-2.5 py-1 rounded text-zinc-300 hover:text-purple-300 hover:bg-zinc-800 transition-colors"
-            >
-              {lang === 'pt' ? 'Lab WebGPU' : 'WebGPU Lab'}
             </a>
             <a
               href="#physical-scar-lab"

@@ -1328,8 +1328,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-mono text-[#adff2f] uppercase tracking-wider">
             {lang === 'pt'
-              ? '03. Bancada Interativa no Navegador (ScarCodec) · Complemento Visual ao Paper 1 (v7.1.0 na Seção 01)'
-              : '03. Interactive Browser Workbench (ScarCodec) · Visual Companion to Paper 1 (v7.1.0 in Section 01)'}
+              ? '02. Bancada Interativa no Navegador (ScarCodec) · Complemento Visual ao Paper 1 (v7.1.0 na Seção 01)'
+              : '02. Interactive Browser Workbench (ScarCodec) · Visual Companion to Paper 1 (v7.1.0 in Section 01)'}
           </span>
 
           <div className="flex flex-wrap items-center gap-2">

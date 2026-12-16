@@ -17,7 +17,7 @@ linkedin: https://linkedin.com/in/juliocrfilho
 ---
 
 ## Architectural Thesis
-Scar-Cache is a self-contained, zero-third-party-dependency native C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library (`native/`, linking only standard OS/GPU libraries) uniting bilateral `2^E`-equilibrated lattice-shock compression (**ScarCodec v7.1.0**), constant-memory associative telemetry (**SCache O(1)**, `delta_bytes = 0`), and directional vector quantization + low-rank residual scars (**Mixture of Scars / MoS**). The unified dashboard is published at https://byte-od.github.io/painel/ alongside live client-side WebGPU labs at https://byte-od.github.io/.
+Scar-Cache is a self-contained, zero-third-party-dependency native C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library (`native/`, linking only standard OS/GPU libraries) uniting bilateral `2^E`-equilibrated lattice-shock compression (**ScarCodec v7.1.0**), constant-memory associative telemetry (**SCache O(1)**, `delta_bytes = 0`), and directional vector quantization + low-rank residual scars (**Mixture of Scars / MoS**). The unified dashboard is published at https://byte-od.github.io/painel/ alongside the interactive Physical Scar Lab at https://byte-od.github.io/#physical-scar-lab.
 
 ## Core Pillars & Published Evidence
 
@@ -39,9 +39,9 @@ Scar-Cache is a self-contained, zero-third-party-dependency native C11/SIMD, App
 - **Paper 2 (Planned)**: Sovereign Post-Backprop AI Architecture (`Mixture of Scars`, `UVV(8,16)`, reversible Cayley-Woodbury, `Riemannian Muon`, `.sfield.scar v9`).
 - **Paper 3 (Planned)**: High-Speed Streaming Cybersecurity & Epistemic Anomaly Detection via `SCache O(1)` + `.uscar v2`.
 
-### 3. Mixture of Scars (MoS), SCache O(1) & Live WebGPU Labs
+### 3. Mixture of Scars (MoS), SCache O(1) & Physical Scar Lab
 - **72.7B Single-GPU Execution**: Streams all 80 layers of `Qwen2.5-72B` on a single 16 GB GPU with peak VRAM `<= 2.40 GB`; constant `SCache O(1)` replaces linear `O(T)` KV Cache with `delta_bytes = 0`.
-- **ScarNativeLM v6.0 & ScarField v7.0 (Historical WebGPU Showcase)**: Tabula-Rasa `D4-LUT256 VQ4` + `Gosset E8` experiments and `26` WebGPU WGSL shaders preserved as interactive browser demos.
+- **Physical Scar Lab (`#physical-scar-lab`)**: Interactive client-side scientific compression workbench executing Gosset `E8` (`1.0 bpw`), `VQ4-Scar` (`2.0 bpw`), and `L_inf` Dekker splitting live on observational slices.
 - **PointScarFlow v1.0**: `11.85M`-parameter (`3.87 MiB`) continuous 3D Optimal-Transport Rectified Flow (`12` WGSL shaders, `86.45 ms` on Apple M2).
 - **AURA / System One**: Embodied Deep RL origin of `34.8 KB` `GradientScarMemory` (`SCache`), Frontier Ghost-Jump Scouts, and `0.23 ms` bare-CPU `UniversalS1Agent`.
 

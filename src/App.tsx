@@ -9,7 +9,6 @@ import { VisitorTelemetryBadge } from './components/VisitorTelemetryBadge';
 import { HostIntegrityBanner } from './components/HostIntegrityBanner';
 import { PortfolioAgentWidget } from './components/PortfolioAgentWidget';
 import { PhysicalScarLab } from './components/PhysicalScarLab';
-import { ScarNativeLab } from './components/ScarNativeLab';
 import { UnifiedResearchDashboard } from './components/UnifiedResearchDashboard';
 
 const ENABLE_JARVIS_WIDGET = false;
@@ -19,7 +18,6 @@ import {
   Linkedin,
   ExternalLink,
   Terminal,
-  Cpu,
   Radio,
   Bot,
   Blocks,
@@ -201,14 +199,6 @@ export default function App() {
             </a>
 
             <a
-              href="#scar-native-lab"
-              className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white text-xs font-mono rounded-lg border border-zinc-800 hover:border-purple-400/60 transition-all flex items-center gap-2 cursor-pointer"
-            >
-              <Cpu className="w-4 h-4 text-purple-400" />
-              <span>{lang === 'pt' ? 'Laboratório WebGPU' : 'WebGPU Lab'}</span>
-            </a>
-
-            <a
               href="#physical-scar-lab"
               className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white text-xs font-mono rounded-lg border border-zinc-800 hover:border-[#38bdf8]/60 transition-all flex items-center gap-2 cursor-pointer"
             >
@@ -365,20 +355,17 @@ export default function App() {
         {/* CHAPTER 01: CONSOLIDATED SCAR-CACHE DASHBOARD (25 BENCHMARKS, 5 PAPERS & ROADMAP) */}
         <UnifiedResearchDashboard lang={lang} />
 
-        {/* CHAPTER 02: PURE SCAR-NATIVE FOUNDATION ENGINE LAB (WebGPU) */}
-        <ScarNativeLab lang={lang} />
-
-        {/* CHAPTER 03: DOMAIN-INDEPENDENT PHYSICAL SCAR LAB (Browser Workbench) */}
+        {/* CHAPTER 02: DOMAIN-INDEPENDENT PHYSICAL SCAR LAB (Browser Workbench) */}
         <PhysicalScarLab lang={lang} />
 
-        {/* CHAPTER 04: ORIGIN STORY OF THE SCAR OPERATOR — AURA / SYSTEM ONE */}
+        {/* CHAPTER 03: ORIGIN STORY OF THE SCAR OPERATOR — AURA / SYSTEM ONE */}
         <section id="aura-origin" className="space-y-6 scroll-mt-24">
           <div className="space-y-2 border-b border-zinc-800 pb-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-mono text-[#c4b5fd] uppercase tracking-wider">
                 {lang === 'pt'
-                  ? '04. História & Origem · Onde Nasceu o Operador Cicatriz (34,8 KB O(1))'
-                  : '04. Origin Story · Where the Scar Operator Was Born (34.8 KB O(1))'}
+                  ? '03. História & Origem · Onde Nasceu o Operador Cicatriz (34,8 KB O(1))'
+                  : '03. Origin Story · Where the Scar Operator Was Born (34.8 KB O(1))'}
               </span>
               <a
                 href="https://github.com/byte-od/system_one"
@@ -448,14 +435,14 @@ export default function App() {
           </div>
         </section>
 
-        {/* CHAPTER 05: SCAR ARCHITECTURE MODULES & PUBLICATIONS */}
+        {/* CHAPTER 04: SCAR ARCHITECTURE MODULES & PUBLICATIONS */}
         <section id="scar-ecosystem" className="space-y-6 scroll-mt-24">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-800 pb-4 gap-3">
             <div>
               <span className="text-xs font-mono text-[#adff2f] uppercase tracking-wider">
                 {lang === 'pt'
-                  ? '05. Pilares da Arquitetura de Cicatrizes & Código Aberto'
-                  : '05. Scar Architecture Pillars & Open-Source Releases'}
+                  ? '04. Pilares da Arquitetura de Cicatrizes & Código Aberto'
+                  : '04. Scar Architecture Pillars & Open-Source Releases'}
               </span>
               <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">
                 {lang === 'pt'
@@ -477,14 +464,14 @@ export default function App() {
           <ProjectShowcase lang={lang} />
         </section>
 
-        {/* CHAPTER 06: TECHNICAL DOSSIER & FAQ */}
+        {/* CHAPTER 05: TECHNICAL DOSSIER & FAQ */}
         <FaqSection lang={lang} />
 
-        {/* CHAPTER 07: AUTHOR IDENTITY & DIRECT CONTACT */}
+        {/* CHAPTER 06: AUTHOR IDENTITY & DIRECT CONTACT */}
         <section id="contact" className="p-8 sm:p-12 bg-zinc-950/80 border border-zinc-800 rounded-3xl relative overflow-hidden scroll-mt-24">
           <div className="relative z-10 max-w-4xl space-y-6">
             <span className="text-xs font-mono text-[#adff2f] uppercase tracking-wider">
-              {lang === 'pt' ? '07. AUTORIA & CONTATO DIRETO' : '07. AUTHORSHIP & DIRECT CONTACT'}
+              {lang === 'pt' ? '06. AUTORIA & CONTATO DIRETO' : '06. AUTHORSHIP & DIRECT CONTACT'}
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
               Julio Cesar da Costa Reis Filho

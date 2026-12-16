@@ -29,12 +29,11 @@ All active core algorithms reside in `native/` (`C11/SIMD`, `Apple Metal Zero-Co
   4. **Seismology (Noto 2024 40 Hz BHZ at `~8.55x`)**: Highest STA/LTA profile cosine (`0.99809`, trigger offset `-19` samples vs. `+5` for SPERR) among the four tested codecs.
   5. **Candid Scope & Limitations**: `SZ3` and `SPERR` retain advantages on full-array global RMSE and strict uniform `L_inf` ratios for smooth finite arrays without random single-block seek requirements; `ZFP` variable-rate fixed-accuracy and `cuZFP` serve distinct rate-control regimes; `C-Blosc2` serves lossless compression.
 
-## 3. Unified Dashboard & Interactive WebGPU Labs on `byte-od.github.io`
+## 3. Unified Dashboard & Interactive Physical Scar Lab on `byte-od.github.io`
 1. **Unified Research Dashboard (`/painel/` & `/#painel`)**: Interactive 4-tab dossier (All 25 Benchmarks, Plain-Language Guide, Full Technical Roadmap, 5-Paper Series & Paper 1 Figures).
-2. **Scar-Native Lab v6.0 & ScarField v7.0 (`#scar-native-lab`)**: Historical WebGPU showcase (`26` WGSL shaders, Shared-Stage MoS, Dual-Tier `SCache O(1)`, `mos-digest` cartridges).
-3. **Physical Scar Lab (`#physical-scar-lab`)**: Client-side TypeScript scientific compression workbench on verbatim observational slices.
-4. **PointScarFlow v1.0**: `11.85M`-parameter (`3.87 MiB`) continuous 3D Optimal-Transport Rectified Flow (`12` WGSL shaders, `86.45 ms` on Apple M2).
-5. **AURA / System One (`#aura-origin`)**: Embodied Deep RL origin of `34.8 KB` `GradientScarMemory` (`SCache`), Frontier Ghost-Jump Scouts, and `0.23 ms` bare-CPU `UniversalS1Agent`.
+2. **Physical Scar Lab (`#physical-scar-lab`)**: Client-side TypeScript scientific compression workbench on verbatim observational slices.
+3. **PointScarFlow v1.0**: `11.85M`-parameter (`3.87 MiB`) continuous 3D Optimal-Transport Rectified Flow (`12` WGSL shaders, `86.45 ms` on Apple M2).
+4. **AURA / System One (`#aura-origin`)**: Embodied Deep RL origin of `34.8 KB` `GradientScarMemory` (`SCache`), Frontier Ghost-Jump Scouts, and `0.23 ms` bare-CPU `UniversalS1Agent`.
 
 ## 4. Author & Canonical Links
 - Author: Julio Cesar da Costa Reis Filho (Independent Researcher / Byte-OD)
