@@ -1,6 +1,6 @@
 # Julio Cesar da Costa Reis Filho (Byte-OD) — Complete Scar-Cache & Scar Architecture Technical Dossier (llms-full.txt)
 > Comprehensive machine-readable specification of Scar-Cache / ScarCodec v7.1.0, Associative SCache O(1), and Mixture of Scars (MoS).
-> Paper 1 Zenodo DOI: 10.5281/zenodo.25297999 | ORCID: 0009-0002-0030-5296 | Dashboard: https://byte-od.github.io/painel/ | Contact: reisfilho1116@gmail.com
+> Paper 1 DOI: 10.5281/zenodo.25297999 | Paper 0.1 DOI: 10.5281/zenodo.25308166 | ORCID: 0009-0002-0030-5296 | Dashboard: https://byte-od.github.io/painel/ | Contact: reisfilho1116@gmail.com
 
 ## 1. Sovereign Native Stack (`native/` — Zero Third-Party Dependencies)
 All active core algorithms reside in `native/` (`C11/SIMD`, `Apple Metal Zero-Copy`, `NVIDIA CUDA 80GB C++20/PTX`), linking exclusively against standard OS/GPU libraries with zero Python/PyTorch/NumPy runtime dependencies:
@@ -29,6 +29,16 @@ All active core algorithms reside in `native/` (`C11/SIMD`, `Apple Metal Zero-Co
   4. **Seismology (Noto 2024 40 Hz BHZ at `~8.55x`)**: Highest STA/LTA profile cosine (`0.99809`, trigger offset `-19` samples vs. `+5` for SPERR) among the four tested codecs.
   5. **Candid Scope & Limitations**: `SZ3` and `SPERR` retain advantages on full-array global RMSE and strict uniform `L_inf` ratios for smooth finite arrays without random single-block seek requirements; `ZFP` variable-rate fixed-accuracy and `cuZFP` serve distinct rate-control regimes; `C-Blosc2` serves lossless compression.
 
+## 2b. Published Paper 0.1 — Constant-RAM O(1) Continuous Streaming Memory (`SCache` + `.uscar v2`)
+- **Title**: *"Constant-RAM O(1) Continuous Streaming Memory with Biorthogonal Associative Recall and Memory-Mapped Cartridge Spillover"*
+- **Zenodo Release**: Version `v1.0.0` (December 16, 2026) — **DOI `https://doi.org/10.5281/zenodo.25308166`**
+- **Single-Commit Reproducibility**: `https://github.com/byte-od/mixture-of-scars` at commit `0a12018` (`paper_latex/paper0_1_o1_streaming_engine/reproducibility/`).
+- **Verified Benchmarks (`22` SHA-256 public files = `63.83 MiB` across `7` domains + `T = 10^7` stress tests)**:
+  1. **Unbounded Horizon (`T = 10^4 -> 10^7`, `2.38 GiB` raw stream)**: Fixed `73,856 B` (`72.1 KiB`) total arena (`delta_arena = 0 B`, steady-state `delta_RSS = 0 B`), `402.6 MiB/s` single-thread C11 L2-hot calm throughput (`0.625 µs` p50, `0.833 µs` p99), retaining `4/4` orthogonal early faults at `0.99903` unobserved cosine vs. `0/4` (`-0.0428`) FIFO.
+  2. **Tier-1 RAM -> Tier-2 `.uscar v2` Spillover**: `29.9 KiB` Tier-1 arena (`M=12`) draining `18` times into a `1.45 MiB` `.uscar v2` store recovers `18/18` verified-evicted orthogonal faults from `0.0000` (RAM-only vacuum abstention) to `1.0000`.
+  3. **14 Public Streams (`SMD`, `SKAB`, `NAB`, `NASA Shuttle`, `MIT-BIH 119`, `PhysioNet 64-Ch EEG`, `EarthScope 2024 Noto`)**: Highest strictly causal AD AUROC on `7/12` streams in `14.1–48.1 KiB` (vs. `0.63–1.65 MiB` Isolation Forests), leading partial-cue recall on 64-ch EEG (`0.9598`), Noto (`0.9954`), SMD `m2_1` (`0.9447`), and NAB `ec2_24ae8d` (`0.9607`).
+  4. **400-Decade Equivariance & Durability**: Exact `S(alpha*x)/S(x) = 1.000000` across `10^-300` to `10^100`, `6/6` fail-closed forged-container rejections, RAM-mapped `0x00` wipe in `0.102–0.953 ms` median (`1.122 ms` p99 at `N=4096`) separated from NVMe `F_FULLFSYNC` (`2.72–4.12 ms`).
+
 ## 3. Unified Dashboard & Interactive Physical Scar Lab on `byte-od.github.io`
 1. **Unified Research Dashboard (`/painel/` & `/#painel`)**: Interactive 4-tab dossier (All 25 Benchmarks, Plain-Language Guide, Full Technical Roadmap, 5-Paper Series & Paper 1 Figures).
 2. **Physical Scar Lab (`#physical-scar-lab`)**: Client-side TypeScript scientific compression workbench on verbatim observational slices.
@@ -39,6 +49,7 @@ All active core algorithms reside in `native/` (`C11/SIMD`, `Apple Metal Zero-Co
 - Author: Julio Cesar da Costa Reis Filho (Independent Researcher / Byte-OD)
 - ORCID: https://orcid.org/0009-0002-0030-5296
 - Paper 1 Zenodo DOI (v4.0.0): https://doi.org/10.5281/zenodo.25297999
+- Paper 0.1 Zenodo DOI (v1.0.0): https://doi.org/10.5281/zenodo.25308166
 - Unified Research Dashboard: https://byte-od.github.io/painel/
 - GitHub (Scar-Cache / MoS): https://github.com/byte-od/mixture-of-scars
 - Historical AI/MoS Preprints (v1–v5): https://doi.org/10.5281/zenodo.24172784

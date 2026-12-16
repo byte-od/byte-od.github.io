@@ -221,19 +221,25 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
   Paper 1 (Publicado · 16/dez/2026 · v4.0.0):
     DOI: 10.5281/zenodo.25297999 (https://doi.org/10.5281/zenodo.25297999)
     Escopo: ScarCodec v7.1.0 nativo C11/Metal/CUDA em 25 arquivos públicos de física (commit eb455b7)
+  Paper 0.1 (Publicado · 16/dez/2026 · v1.0.0):
+    DOI: 10.5281/zenodo.25308166 (https://doi.org/10.5281/zenodo.25308166)
+    Escopo: Motor nativo C11 de streaming contínuo RAM O(1) (72,1 KiB, ΔRSS=0 B em T=10^7, 402,6 MiB/s, 7/12 AUROC, .uscar v2 mmap, commit 0a12018)
   Preprints Históricos de IA / MoS (v1.0 – v5.0):
     DOI: 10.5281/zenodo.24172784 (https://doi.org/10.5281/zenodo.24172784)
   Próximos na Série (paper_latex/PAPER_ROADMAP.md):
-    Paper 0 (Matemática) · Paper 0.1 (Streaming RAM O(1)) · Paper 2 (IA Pós-Backprop) · Paper 3 (Cibersegurança)
+    Paper 0 (Matemática — em andamento) · Paper 2 (IA Pós-Backprop) · Paper 3 (Cibersegurança)
   ORCID do Autor:     0009-0002-0030-5296`
           : `[ZENODO SCIENTIFIC RELEASES & 5-PAPER SERIES]
   Paper 1 (Published · Dec 16, 2026 · v4.0.0):
     DOI: 10.5281/zenodo.25297999 (https://doi.org/10.5281/zenodo.25297999)
     Scope: Native C11/Metal/CUDA ScarCodec v7.1.0 across 25 public physical archives (commit eb455b7)
+  Paper 0.1 (Published · Dec 16, 2026 · v1.0.0):
+    DOI: 10.5281/zenodo.25308166 (https://doi.org/10.5281/zenodo.25308166)
+    Scope: Native C11 Constant-RAM O(1) streaming engine (72.1 KiB, ΔRSS=0 B at T=10^7, 402.6 MiB/s, 7/12 AD AUROC, .uscar v2 mmap, commit 0a12018)
   Historical AI / MoS Preprints (v1.0 – v5.0):
     DOI: 10.5281/zenodo.24172784 (https://doi.org/10.5281/zenodo.24172784)
   Upcoming Series (paper_latex/PAPER_ROADMAP.md):
-    Paper 0 (Mathematics) · Paper 0.1 (Constant-RAM O(1) Streaming) · Paper 2 (Post-Backprop AI) · Paper 3 (Cybersecurity)
+    Paper 0 (Mathematics — in progress) · Paper 2 (Post-Backprop AI) · Paper 3 (Cybersecurity)
   Author ORCID:       0009-0002-0030-5296`,
       });
     } else if (lower === 'projects' || lower === 'projetos') {

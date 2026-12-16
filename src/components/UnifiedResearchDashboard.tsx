@@ -114,8 +114,8 @@ export const UnifiedResearchDashboard: React.FC<UnifiedResearchDashboardProps> =
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>
               {lang === 'pt'
-                ? '01. Painel Consolidado Scar-Cache · v7.1.0 · Paper 1 Publicado (Zenodo v4.0.0)'
-                : '01. Consolidated Scar-Cache Dashboard · v7.1.0 · Paper 1 Published (Zenodo v4.0.0)'}
+                ? '01. Painel Consolidado Scar-Cache · v7.1.0 · Papers 1 & 0.1 Publicados no Zenodo'
+                : '01. Consolidated Scar-Cache Dashboard · v7.1.0 · Papers 1 & 0.1 Published on Zenodo'}
             </span>
           </span>
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
@@ -126,7 +126,16 @@ export const UnifiedResearchDashboard: React.FC<UnifiedResearchDashboardProps> =
               className="text-[#38bdf8] hover:underline inline-flex items-center gap-1"
             >
               <FileText className="w-3.5 h-3.5" />
-              <span>DOI 10.5281/zenodo.25297999</span>
+              <span>Paper 1 · 10.5281/zenodo.25297999</span>
+            </a>
+            <a
+              href="https://doi.org/10.5281/zenodo.25308166"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-400 hover:underline inline-flex items-center gap-1"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Paper 0.1 · 10.5281/zenodo.25308166</span>
             </a>
             <a
               href="https://github.com/byte-od/mixture-of-scars/tree/eb455b7"

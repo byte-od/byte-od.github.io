@@ -398,7 +398,11 @@
         </a>
         <a href="https://doi.org/10.5281/zenodo.25297999" target="_blank" rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--chart-2)] font-semibold hover:opacity-90">
-          Paper 1 Zenodo &middot; DOI 10.5281/zenodo.25297999
+          Paper 1 &middot; DOI 10.5281/zenodo.25297999
+        </a>
+        <a href="https://doi.org/10.5281/zenodo.25308166" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--success)] font-semibold hover:opacity-90">
+          Paper 0.1 &middot; DOI 10.5281/zenodo.25308166
         </a>
         <a href="https://github.com/byte-od/mixture-of-scars/tree/eb455b7" target="_blank" rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-90">
@@ -478,7 +482,7 @@
     <!-- Notice for EN visitors on PT-authored dossier tables (Tabs 1-3) -->
     <div id="enDossierNotice" class="hidden rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
       <span>
-        <strong class="text-[var(--chart-2)]">Language Note:</strong> Detailed audit rows in Tabs 1&ndash;3 are synced verbatim from the repository&rsquo;s Portuguese engineering dossier. The complete English scientific manuscript is published on Zenodo (<a href="https://doi.org/10.5281/zenodo.25297999" target="_blank" rel="noopener noreferrer" class="text-[var(--primary)] font-semibold">DOI 10.5281/zenodo.25297999</a>), and <strong>Tab 4 (5-Paper Series &amp; Figures)</strong> is fully available in English.
+        <strong class="text-[var(--chart-2)]">Language Note:</strong> Detailed audit rows in Tabs 1&ndash;3 are synced verbatim from the repository&rsquo;s Portuguese engineering dossier. Complete English scientific preprints are published on Zenodo (Paper 1 <a href="https://doi.org/10.5281/zenodo.25297999" target="_blank" rel="noopener noreferrer" class="text-[var(--primary)] font-semibold">10.5281/zenodo.25297999</a> &middot; Paper 0.1 <a href="https://doi.org/10.5281/zenodo.25308166" target="_blank" rel="noopener noreferrer" class="text-[var(--success)] font-semibold">10.5281/zenodo.25308166</a>), and <strong>Tab 4 (5-Paper Series &amp; Figures)</strong> is fully available in English.
       </span>
       <button id="enJumpPapersBtn" type="button" class="text-xs font-mono font-semibold text-[var(--primary)] cursor-pointer hover:opacity-85 shrink-0">
         Open Tab 4 (English) &rarr;
@@ -818,14 +822,16 @@
             <div id="p4c0Targets" class="text-xs font-mono text-[var(--muted-foreground)]">Alvos: math.NA / cs.IT &middot; SIAM SISC / IEEE TIT</div>
           </div>
 
-          <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-4 space-y-2">
+          <div class="rounded-lg border-2 border-[var(--success)] bg-[var(--content)] p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-mono font-bold text-[var(--chart-2)]">PAPER 0.1</span>
-              <span id="p4c01Badge" class="text-xs font-semibold px-2 py-0.5 rounded-full badge-next">Pr&oacute;ximo &middot; Sistemas</span>
+              <span class="text-xs font-mono font-bold text-[var(--success)]">PAPER 0.1</span>
+              <span id="p4c01Badge" class="text-xs font-semibold px-2 py-0.5 rounded-full badge-done">PUBLICADO &middot; Zenodo</span>
             </div>
-            <h3 id="p4c01Title" class="text-sm font-bold">Motor Nativo de Dados Cont&iacute;nuos/Massivos com RAM Constante O(1)</h3>
-            <p id="p4c01Desc" class="text-xs text-[var(--muted-foreground)]">ScarPhysicalSCacheO1 (&Delta;bytes = 0, zero malloc), Roda Dupla Biortogonal + Tsallis-1.5, drenagem online RRR para cartuchos .uscar v2 mmap zero-copy, Chunkwise WY e apagamento 0x00 em 49 &micro;s em horizontes T &ge; 10^7.</p>
-            <div id="p4c01Targets" class="text-xs font-mono text-[var(--muted-foreground)]">Alvos: cs.DB / cs.OS &middot; VLDB / SIGMOD / USENIX ATC</div>
+            <h3 id="p4c01Title" class="text-sm font-bold">Mem&oacute;ria Cont&iacute;nua em RAM Constante O(1) + Spillover .uscar v2</h3>
+            <p id="p4c01Desc" class="text-xs text-[var(--muted-foreground)]">ScarPhysicalSCacheO1 (72,1 KiB, &Delta;RSS = 0 B em T = 10^7, 402,6 MiB/s), Roda Dupla Biortogonal + Tsallis-1.5, 7/12 AUROC causal em 14 streams p&uacute;blicos, spillover .uscar v2 mmap (18/18 recuperadas 0,0000 &rarr; 1,0000) e wipe RAM 0x00 sub-ms (commit 0a12018).</p>
+            <div class="text-xs font-mono">
+              <a href="https://doi.org/10.5281/zenodo.25308166" target="_blank" rel="noopener noreferrer" class="text-[var(--chart-2)] font-semibold">DOI 10.5281/zenodo.25308166 &rarr;</a>
+            </div>
           </div>
 
           <div class="rounded-lg border-2 border-[var(--success)] bg-[var(--content)] p-4 space-y-2">
@@ -1334,6 +1340,21 @@
         mathUsed: "SC2DSCAR v2/v3, SCARNDv1, SZR6 v2, ScarBlockViewV6 O(1), ZERO_MASK/POPCNT_NANMASK, Behrens–Scharf + Branch C, SCache O(1).",
         caveat: "Próximos passos de impacto: submissão arXiv + peer-review formal (JOSS / Astronomy & Computing / ACM TOMS) e conectores LibPressio / HDF5 / Zarr v3."
       },
+      {
+        id: "rm_done_paper01_zenodo",
+        horizon: "done",
+        category: "science_ai",
+        categoryLabel: "Publicação Científica · Paper 0.1 (Zenodo)",
+        badge: "Publicado · 16/dez (v1.0.0)",
+        badgeClass: "badge-done",
+        title: "Paper 0.1 Publicado no Zenodo (DOI 10.5281/zenodo.25308166) — Motor Contínuo RAM O(1) + .uscar v2",
+        plain: "Paper 0.1 publicado no Zenodo focado no motor nativo C11 de streaming contínuo em RAM constante (14 páginas, 24 referências, 4 figuras vetoriais) com suíte autocontida de 1 comando (make reproduce), aprovado 3/3 em revisão Cold-Eyes independente.",
+        sectors: "Zenodo · arXiv (cs.DB / cs.OS) · VLDB / SIGMOD / USENIX ATC",
+        proof: "DOI 10.5281/zenodo.25308166, commit 0a12018, 22/22 SHA-256 (63,83 MiB), 72,1 KiB ΔRSS=0 B em T=10^7 (402,6 MiB/s), 7/12 AUROC causal, 18/18 spillover .uscar v2 (0,0000 -> 1,0000)",
+        whyFit: "Isola e comprova rigorosamente o motor de memória contínua SCache O(1) + .uscar v2 mmap contra Frequent Directions, EWMA, Reservoir Sampling, NN-Proto e Isolation Forest em 7 domínios públicos.",
+        mathUsed: "hypot-Welford 2^E, ancoragem anti-DC + relaxamento bidirecional, fusão Grassmanniana, Roda Dupla Biortogonal Cholesky vs. Tsallis-1.5, RRR Primal/Dual Woodbury e CRC32 incremental GF(2).",
+        caveat: "Escala linear de consulta em .uscar v2 (varredura de buckets/disjoint-span), arena single-writer e durabilidade NVMe F_FULLFSYNC (2,72–4,12 ms) documentadas explicitamente na seção Scope & Limitations."
+      },
 
       // ==================== H1 ATIVO — MELHORIAS TITAN & POC QWEN3-32B E8 ====================
       {
@@ -1820,10 +1841,10 @@
         categoryLabel: "IA, Ciência & Indústria",
         badge: "H1 · 0–6m",
         badgeClass: "badge-next",
-        title: "Revisão por Pares Formal (arXiv / JOSS / ACM TOMS) & Série de 5 Papers (0, 0.1, 2, 3)",
-        plain: "Paper 1 já publicado no Zenodo (DOI 10.5281/zenodo.25297999). Próxima etapa: submeter o Paper 1 para revisão por pares formal e avançar na série separada: Paper 0 (Matemática), Paper 0.1 (Motor Streaming RAM O(1)), Paper 2 (IA MoS) e Paper 3 (Cibersegurança).",
-        sectors: "arXiv, JOSS, ACM TOMS, Astronomy & Computing, IEEE TPDS, VLDB, IEEE S&P",
-        proof: "Paper 1 publicado (10.5281/zenodo.25297999) + revisão independente em 3 papéis por paper",
+        title: "Revisão por Pares Formal & Série de 5 Papers (Paper 0 ativo; 2 e 3 no horizonte)",
+        plain: "Paper 1 (DOI 10.5281/zenodo.25297999) e Paper 0.1 (DOI 10.5281/zenodo.25308166) já publicados no Zenodo. Próxima etapa imediata: fechar o Paper 0 (Fundamentos Matemáticos), seguido por Paper 2 (IA MoS) e Paper 3 (Cibersegurança).",
+        sectors: "arXiv, JOSS, ACM TOMS, SIAM SISC, IEEE TIT, VLDB, IEEE S&P",
+        proof: "Paper 1 (10.5281/zenodo.25297999) + Paper 0.1 (10.5281/zenodo.25308166) publicados + revisão independente em 3 papéis por paper",
         whyFit: "Com o Paper 1 já auditado e reproduzível em 1 comando (make reproduce), a série modular separa teoria, streaming, física, IA e segurança sem sobrecarga de escopo.",
         mathUsed: "Todas as 8 soluções do Physics Lab certificadas em v7.1.0 + Roadmap de 5 Papers em paper_latex/PAPER_ROADMAP.md.",
         caveat: "Limitação: revisores exigirão também testes em servidores Linux x86/CUDA (já validados em L4 e A100, inclusive pareado contra cuZFP/nvCOMP) e comparação com passa-banda padrão do LIGO."
@@ -3344,8 +3365,8 @@
       setText("themeLabel", isDark ? "Escuro" : "Claro", isDark ? "Dark" : "Light");
 
       setText("hdrBadgeMain",
-        "v7.1.0 Publicado · Paper 1 DOI 10.5281/zenodo.25297999 · 0 Dependências Externas",
-        "v7.1.0 Published · Paper 1 DOI 10.5281/zenodo.25297999 · 0 Third-Party Dependencies");
+        "v7.1.0 Publicado · Papers 1 & 0.1 no Zenodo · 0 Dependências Externas",
+        "v7.1.0 Published · Papers 1 & 0.1 on Zenodo · 0 Third-Party Dependencies");
       setText("hdrTitle",
         "ScarCodec & Mixture of Scars — Consolidado, 25 Benchmarks Reais & Roadmap",
         "ScarCodec & Mixture of Scars — Consolidated Benchmarks (25 Archives) & Roadmap");
@@ -3411,12 +3432,11 @@
         "Formal theorems, error bounds, and numerical stability: 2^E Sterbenz–Dekker splitting, Gosset E8 + H8 Dead-Zone / E8-MultiShell, C1 rational ternary scars, reversible Cayley–Woodbury flow, Behrens–Scharf + Branch C, Tsallis-1.5 Fenchel–Young, and zero-Gaussian harmonic frames.");
       setText("p4c0Targets", "Alvos: math.NA / cs.IT · SIAM SISC / IEEE TIT", "Targets: math.NA / cs.IT · SIAM SISC / IEEE TIT");
 
-      setText("p4c01Badge", "Próximo · Sistemas", "Next · Systems");
-      setText("p4c01Title", "Motor Nativo de Dados Contínuos/Massivos com RAM Constante O(1)", "Native Constant-RAM O(1) Engine for Continuous Massive Streams");
+      setText("p4c01Badge", "PUBLICADO · Zenodo", "PUBLISHED · Zenodo");
+      setText("p4c01Title", "Memória Contínua em RAM Constante O(1) + Spillover .uscar v2", "Constant-RAM O(1) Continuous Streaming Memory + .uscar v2");
       setText("p4c01Desc",
-        "ScarPhysicalSCacheO1 (Δbytes = 0, zero malloc), Roda Dupla Biortogonal + Tsallis-1.5, drenagem online RRR para cartuchos .uscar v2 mmap zero-copy, Chunkwise WY e apagamento 0x00 em 49 µs em horizontes T ≥ 10^7.",
-        "ScarPhysicalSCacheO1 (Δbytes = 0, zero malloc), Biorthogonal Dual Wheel + Tsallis-1.5, online RRR drainage to zero-copy mmap .uscar v2 cartridges, Chunkwise WY scan, and 49 µs 0x00 erasure over T ≥ 10^7 horizons.");
-      setText("p4c01Targets", "Alvos: cs.DB / cs.OS · VLDB / SIGMOD / USENIX ATC", "Targets: cs.DB / cs.OS · VLDB / SIGMOD / USENIX ATC");
+        "ScarPhysicalSCacheO1 (72,1 KiB, ΔRSS = 0 B em T = 10^7, 402,6 MiB/s), Roda Dupla Biortogonal + Tsallis-1.5, 7/12 AUROC causal em 14 streams públicos, spillover .uscar v2 mmap (18/18 recuperadas 0,0000 → 1,0000) e wipe RAM 0x00 sub-ms (commit 0a12018).",
+        "ScarPhysicalSCacheO1 (72.1 KiB, ΔRSS = 0 B at T = 10^7, 402.6 MiB/s), Biorthogonal Dual Gram + Tsallis-1.5, 7/12 causal AD AUROC across 14 public streams, .uscar v2 mmap spillover (18/18 recovered 0.0000 → 1.0000), and sub-ms RAM 0x00 wipe (commit 0a12018).");
 
       setText("p4c1Badge", "PUBLICADO · Zenodo", "PUBLISHED · Zenodo");
       setText("p4c1Title", "Codec Científico / Física (ScarCodec)", "Scientific Array Compression / Physics (ScarCodec)");

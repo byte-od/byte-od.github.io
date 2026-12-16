@@ -73,6 +73,13 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ lang = 'en' })
         title: lang === 'pt' ? 'Abrir Paper 1 no Zenodo (DOI 10.5281/zenodo.25297999)' : 'Open Paper 1 on Zenodo (DOI 10.5281/zenodo.25297999)',
       };
     }
+    if (url.includes('25308166')) {
+      return {
+        short: 'Paper 0.1 DOI',
+        long: 'Paper 0.1 Zenodo DOI',
+        title: lang === 'pt' ? 'Abrir Paper 0.1 no Zenodo (DOI 10.5281/zenodo.25308166)' : 'Open Paper 0.1 on Zenodo (DOI 10.5281/zenodo.25308166)',
+      };
+    }
     return {
       short: 'MoS DOI',
       long: lang === 'pt' ? 'Preprint Histórico MoS DOI' : 'Historical MoS Preprint DOI',
