@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
+    "sync:painel": "node scripts/sync_painel.mjs",
     "test:jarvis": "tsx --import ./scripts/wgsl_raw_loader.mjs scripts/verify_scarfield_v9_jarvis_antifacade.ts"
   },
   "dependencies": {

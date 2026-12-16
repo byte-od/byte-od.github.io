@@ -10,6 +10,7 @@ import { HostIntegrityBanner } from './components/HostIntegrityBanner';
 import { PortfolioAgentWidget } from './components/PortfolioAgentWidget';
 import { PhysicalScarLab } from './components/PhysicalScarLab';
 import { ScarNativeLab } from './components/ScarNativeLab';
+import { UnifiedResearchDashboard } from './components/UnifiedResearchDashboard';
 
 const ENABLE_JARVIS_WIDGET = false;
 import {
@@ -24,7 +25,6 @@ import {
   Blocks,
   PlayCircle,
   Sparkles,
-  Brain,
   FileText,
 } from 'lucide-react';
 
@@ -73,11 +73,27 @@ export default function App() {
           <div className="flex items-center gap-2.5 text-xs font-mono text-zinc-400 mb-6 flex-wrap">
             <span className="text-[#adff2f] font-bold">
               {lang === 'pt'
-                ? 'ECOSSISTEMA PROPRIETÁRIO · MIXTURE OF SCARS (MoS) & SCACHE O(1)'
-                : 'PROPRIETARY ECOSYSTEM · MIXTURE OF SCARS (MoS) & SCACHE O(1)'}
+                ? 'SCAR-CACHE · SCARCODEC v7.1.0 & SCACHE O(1) · 100% NATIVO C11 / METAL / CUDA'
+                : 'SCAR-CACHE · SCARCODEC v7.1.0 & O(1) SCACHE · 100% NATIVE C11 / METAL / CUDA'}
             </span>
             <span aria-hidden="true">·</span>
-            <span>Zenodo DOI 10.5281/zenodo.24172784</span>
+            <a
+              href="https://doi.org/10.5281/zenodo.25297999"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#38bdf8] hover:underline"
+            >
+              Paper 1 DOI 10.5281/zenodo.25297999
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://orcid.org/0009-0002-0030-5296"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white"
+            >
+              ORCID 0009-0002-0030-5296
+            </a>
             <span aria-hidden="true">·</span>
             <VisitorTelemetryBadge
               lang={lang}
@@ -87,102 +103,103 @@ export default function App() {
 
           <div className="space-y-4 mb-6">
             <p className="text-xs sm:text-sm font-mono uppercase tracking-widest text-[#38bdf8]">
-              Julio Cesar da Costa Reis Filho
+              Julio Cesar Reis Filho · Byte-OD Research
             </p>
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08] max-w-5xl">
               {lang === 'pt'
-                ? 'Arquitetura de Cicatrizes: Memória O(1) Constante, Streaming Sub-Linear & Síntese 3D Contínua.'
-                : 'The Scar Architecture: Constant O(1) Memory, Sub-Linear Streaming & Continuous 3D Synthesis.'}
+                ? 'Scar-Cache & ScarCodec: Compressão Científica O(1), Isolamento Nativo de Máscaras e Memória Constante.'
+                : 'Scar-Cache & ScarCodec: O(1) Scientific Compression, Built-In Bitmask Isolation & Constant Memory.'}
             </h1>
           </div>
 
           <div className="max-w-3xl border-l-2 border-[#adff2f]/60 pl-6 my-7">
             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-sans">
               {lang === 'pt'
-                ? 'Pesquisa aberta e motores WebGPU/C99/PyTorch reais que substituem o KV Cache linear O(T) e matrizes densas monolíticas por decomposição vetorial em cicatrizes: Mixture of Scars (MoS), SCache Associativo O(1) (34.8 KB), ScarCodec v6.0 (Zero-PyTorch C99/SIMD 0,388 µs + Zarr + E8 21x), ScarNativeLM v6.0, ScarField v7.0 (Pós-Transformer E8 1.000 bpw), PointScarFlow v1.0 e AURA / System One.'
-                : 'Open research and live WebGPU/C99/PyTorch engines replacing linear O(T) KV Cache and monolithic dense matrices with directional scar decomposition: Mixture of Scars (MoS), Associative O(1) SCache (34.8 KB), ScarCodec v6.0 (Zero-PyTorch C99/SIMD 0.388 µs + Zarr + 21x E8), ScarNativeLM v6.0, ScarField v7.0 (Post-Transformer 1.000 bpw E8), PointScarFlow v1.0, and AURA / System One.'}
+                ? 'Biblioteca 100% nativa em C11/SIMD, Apple Metal Zero-Copy e NVIDIA CUDA com zero dependências de terceiros: compressão bilateral 2^E com reticulados Gosset E8 e D4/F4 (SC2DSCAR v2/v3, SCARNDv1 3D, SZR6 v2 Zarr v3), acesso aleatório O(1) via mmap, pré-condicionamento oblíquo Behrens–Scharf e telemetria SCache O(1) (Δbytes = 0) validados em 25 arquivos públicos de observatórios e sensores (82,85 MB, 1992–2026).'
+                : 'Self-contained native C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library with zero third-party runtime dependencies: bilateral 2^E lattice-shock compression over Gosset E8 and D4/F4 (SC2DSCAR v2/v3, 3D SCARNDv1, 14-dtype SZR6 v2 Zarr v3), O(1) mmap row-strip gather, Behrens–Scharf oblique pre-conditioning, and constant-memory O(1) SCache (Δbytes = 0), validated across 25 SHA-256 public physical archives (82.85 MB, 1992–2026).'}
             </p>
           </div>
 
-          {/* 4 Verified Scar Proof Metrics */}
+          {/* 4 Verified Native Scar-Cache Proof Metrics (Paper 1 eb455b7) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-6 border-y border-zinc-800/80 my-8">
             <div>
-              <div className="text-3xl font-bold font-mono text-[#adff2f] tabular-nums">2.40 GB</div>
+              <div className="text-3xl font-bold font-mono text-[#adff2f] tabular-nums">0.334 µs</div>
               <div className="text-xs text-zinc-400 mt-1">
                 {lang === 'pt'
-                  ? 'Pico de VRAM em 72.7B (80 Camadas MoS)'
-                  : '72.7B Peak VRAM (80-Layer MoS Stream)'}
+                  ? 'Seek O(1) 1×64 mmap (CPU 1T · eROSITA / Spitzer)'
+                  : 'O(1) 1×64 mmap Seek (1T CPU · eROSITA / Spitzer)'}
               </div>
             </div>
             <div>
-              <div className="text-3xl font-bold font-mono text-[#38bdf8] tabular-nums">34.8 KB</div>
+              <div className="text-3xl font-bold font-mono text-[#38bdf8] tabular-nums">141.9 GB/s</div>
               <div className="text-xs text-zinc-400 mt-1">
                 {lang === 'pt'
-                  ? 'SCache O(1) Constante (Δ +0 B vs 32.8 GB)'
-                  : 'Constant O(1) SCache (Δ +0 B vs 32.8 GB)'}
+                  ? '2D Decode CUDA H100 (kernel-only L2-hot)'
+                  : 'H100 CUDA 2D Decode (L2-hot kernel-only)'}
               </div>
             </div>
             <div>
-              <div className="text-3xl font-bold font-mono text-[#c4b5fd] tabular-nums">0.0000 KL</div>
+              <div className="text-3xl font-bold font-mono text-emerald-400 tabular-nums">0.000 °C</div>
               <div className="text-xs text-zinc-400 mt-1">
                 {lang === 'pt'
-                  ? 'Choque PTQ no ScarNativeLM v6.0 (VQ4-STE)'
-                  : 'PTQ Shock in ScarNativeLM v6.0 (VQ4-STE)'}
+                  ? 'Bleed em continentes NOAA v2.1 (vs 40 °C ZFP) · 100% 2D NaN'
+                  : 'NOAA v2.1 Land Bleed (vs 40 °C ZFP) · 100% 2D NaN'}
               </div>
             </div>
             <div>
-              <div className="text-3xl font-bold font-mono text-emerald-400 tabular-nums">38 WGSL</div>
+              <div className="text-3xl font-bold font-mono text-[#c4b5fd] tabular-nums">25 / 47.2k</div>
               <div className="text-xs text-zinc-400 mt-1">
                 {lang === 'pt'
-                  ? 'Compute Shaders no Browser (26 LLM + 12 3D)'
-                  : 'Browser Compute Shaders (26 LLM + 12 3D)'}
+                  ? 'Arquivos SHA-256 (82,85 MB) · 47.214 asserções (0 falhas)'
+                  : 'SHA-256 Archives (82.85 MB) · 47,214 Assertions (0 fails)'}
               </div>
             </div>
           </div>
 
           {/* Primary Action Bar */}
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
-            {ENABLE_JARVIS_WIDGET && (
-              <button
-                type="button"
-                data-testid="hero-open-jarvis-btn"
-                onClick={() => {
-                  window.dispatchEvent(new CustomEvent('open-jarvis-agent'));
-                }}
-                className="px-5 py-2.5 bg-[#adff2f] hover:bg-lime-300 text-black text-xs font-mono font-extrabold rounded-lg transition-all flex items-center gap-2 shadow-[0_0_24px_rgba(173,255,47,0.3)] hover:shadow-[0_0_34px_rgba(173,255,47,0.5)] cursor-pointer"
-                title={
-                  lang === 'pt'
-                    ? 'Focar JARVIS + PointScarFlow 3D'
-                    : 'Focus JARVIS + PointScarFlow 3D'
-                }
-              >
-                <Bot className="w-4 h-4" />
-                <span>JARVIS + PointScarFlow 3D</span>
-              </button>
-            )}
+            <a
+              href="#painel"
+              className="px-5 py-2.5 bg-[#adff2f] hover:bg-lime-300 text-black text-xs font-mono font-extrabold rounded-lg transition-all flex items-center gap-2 shadow-[0_0_24px_rgba(173,255,47,0.3)] cursor-pointer"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>{lang === 'pt' ? 'Painel Consolidado & 5 Papers' : 'Consolidated Dashboard & 5 Papers'}</span>
+            </a>
 
             <a
-              href="#scar-native-lab"
-              className="px-5 py-2.5 bg-[#adff2f] hover:bg-lime-300 text-black text-xs font-mono font-extrabold rounded-lg transition-all flex items-center gap-2 shadow-[0_0_24px_rgba(173,255,47,0.28)] cursor-pointer"
+              href={`${import.meta.env.BASE_URL}painel/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 bg-zinc-900 hover:bg-zinc-850 text-[#adff2f] text-xs font-mono font-bold rounded-lg border border-[#adff2f]/50 hover:border-[#adff2f] transition-all flex items-center gap-2 cursor-pointer"
             >
-              <Cpu className="w-4 h-4" />
-              <span>Scar-Native Lab v6.0</span>
+              <ExternalLink className="w-4 h-4" />
+              <span>{lang === 'pt' ? 'Abrir /painel/ em Tela Cheia' : 'Open /painel/ Full Screen'}</span>
+            </a>
+
+            <a
+              href="https://doi.org/10.5281/zenodo.25297999"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 bg-zinc-900 hover:bg-zinc-850 text-[#38bdf8] text-xs font-mono font-bold rounded-lg border border-[#38bdf8]/40 hover:border-[#38bdf8] transition-all flex items-center gap-2 cursor-pointer"
+            >
+              <FileText className="w-4 h-4" />
+              <span>Paper 1 · Zenodo DOI</span>
             </a>
 
             <a
               href="#physical-scar-lab"
-              className="px-5 py-2.5 bg-zinc-900 hover:bg-zinc-850 text-white text-xs font-mono rounded-lg border border-zinc-800 hover:border-[#38bdf8]/60 transition-all flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-850 text-zinc-200 hover:text-white text-xs font-mono rounded-lg border border-zinc-800 hover:border-[#38bdf8]/60 transition-all flex items-center gap-2 cursor-pointer"
             >
               <Radio className="w-4 h-4 text-[#38bdf8]" />
-              <span>Physical Scar Lab v4.0</span>
+              <span>Physical Lab</span>
             </a>
 
             <a
-              href="#aura-origin"
-              className="px-5 py-2.5 bg-zinc-900 hover:bg-zinc-850 text-zinc-200 hover:text-white text-xs font-mono rounded-lg border border-zinc-800 hover:border-purple-400/60 transition-all flex items-center gap-2 cursor-pointer"
+              href="#scar-native-lab"
+              className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-850 text-zinc-200 hover:text-white text-xs font-mono rounded-lg border border-zinc-800 hover:border-purple-400/60 transition-all flex items-center gap-2 cursor-pointer"
             >
-              <Brain className="w-4 h-4 text-purple-400" />
-              <span>{lang === 'pt' ? 'AURA (Origem 34.8 KB)' : 'AURA (34.8 KB Origin)'}</span>
+              <Cpu className="w-4 h-4 text-purple-400" />
+              <span>WebGPU Lab</span>
             </a>
 
             <button
@@ -216,7 +233,7 @@ export default function App() {
             </a>
           </div>
 
-          {/* Flagship Unified Architecture & PointScarFlow v1.0 Card */}
+          {/* Flagship Paper 1 Published & Scar-Cache v7.1.0 Card */}
           <div className="relative mt-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-zinc-900/95 via-zinc-950 to-black border-2 border-[#adff2f]/70 shadow-[0_0_40px_rgba(173,255,47,0.14)] overflow-hidden">
             <div className="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 bg-[#adff2f]/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -226,90 +243,90 @@ export default function App() {
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[#adff2f]/15 text-[#adff2f] border border-[#adff2f]/40 shadow-xs">
                     <Sparkles className="w-3.5 h-3.5 animate-pulse" />
                     {lang === 'pt'
-                      ? 'NOVO · SCARNATIVE v6.0 (SHARED-STAGE MoS) + POINTSCARFLOW v1.0 (3D OT FLOW)'
-                      : 'NEW · SCARNATIVE v6.0 (SHARED-STAGE MoS) + POINTSCARFLOW v1.0 (3D OT FLOW)'}
+                      ? 'PUBLICADO (DEZ/2026) · PAPER 1 SCARCODEC v7.1.0 · 3/3 CLEAN_ZERO_BUGS'
+                      : 'PUBLISHED (DEC 2026) · PAPER 1 SCARCODEC v7.1.0 · 3/3 CLEAN_ZERO_BUGS'}
                   </span>
                   <a
-                    href="https://doi.org/10.5281/zenodo.24172784"
+                    href="https://doi.org/10.5281/zenodo.25297999"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[11px] font-mono text-[#38bdf8] hover:underline bg-zinc-900 px-2.5 py-1 rounded border border-zinc-800"
                   >
                     <FileText className="w-3 h-3" />
-                    <span>DOI 10.5281/zenodo.24172784</span>
+                    <span>DOI 10.5281/zenodo.25297999</span>
                   </a>
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
                   {lang === 'pt'
-                    ? 'Do Latente P_⊥lang da Camada 23 a Nuvens 3D Contínuas em 86 ms na WebGPU'
-                    : 'From Layer-23 P_⊥lang Latents to Continuous 3D Point Manifolds in 86 ms on WebGPU'}
+                    ? 'Compressão Científica Nativa (C11/Metal/CUDA) em 25 Arquivos Públicos de Física (JWST, eROSITA, NOAA, Noto, LIGO)'
+                    : 'Self-Contained Scientific Array Compression (C11/Metal/CUDA) Across 25 Public Physical Archives (JWST, eROSITA, NOAA, Noto, LIGO)'}
                 </h2>
 
                 <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                   {lang === 'pt'
-                    ? 'O subespaço oculto invariante a idioma (P_⊥lang) condiciona diretamente o PointScarFlow v1.0 (11.85M params ScarNativeLinear em 3.87 MiB, zero nn.Linear, zero catálogo pré-definido), integrando 1.024 pontos 3D via 12 compute shaders WGSL com cosseno multilíngue > 0.997 (PT/EN/ES/FR) e desaprendizagem instantânea 0x00 GDPR.'
-                    : 'Language-invariant hidden subspace projections (P_⊥lang) directly condition PointScarFlow v1.0 (11.85M ScarNativeLinear params in 3.87 MiB, zero nn.Linear, zero preset catalog), integrating 1,024 3D points via 12 WGSL compute shaders with > 0.997 cross-lingual shape cosine (PT/EN/ES/FR) and instantaneous 0x00 GDPR unlearning.'}
+                    ? 'Menor RMSE que ZFP 1.0.1 fixed-rate (O(1)) em 8/8 arquivos modernos (1,40×–4,33×) e 7/8 clássicos, 54,6× menos erro de pico no NASA JWST MIRI 2D e 82,1× menos no SRG/eROSITA DR1 (157,2× em E8), 100% dos NaNs preservados em 4/4 FITS 2D onde o SPERR 0.8.5 aborta com SIGABRT em 5/5 arquivos, pré-condicionamento Behrens–Scharf no LIGO e SCache O(1) com apagamento 0x00 em 49 µs — com seção dedicada Scope & Limitations mostrando onde SZ3, SPERR e ZFP fixed-accuracy vencem.'
+                    : 'Lower RMSE than ZFP 1.0.1 fixed-rate (O(1)) on 8/8 Modern v3 (1.40×–4.33×) and 7/8 Classic v2 archives, 54.6× lower PSF peak error on NASA JWST MIRI 2D and 82.1× lower on SRG/eROSITA DR1 (157.2× in E8), 100% raw 2D FITS NaN preservation on 4/4 files where SPERR 0.8.5 aborts with SIGABRT on 5/5 raw-NaN archives, Behrens–Scharf LIGO conditioning, and O(1) SCache with 49 µs RAM 0x00 erasure — paired with an explicit Scope & Limitations section detailing where SZ3, SPERR, and ZFP fixed-accuracy remain superior.'}
                 </p>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                   <div className="p-2.5 rounded-lg bg-zinc-900/80 border border-zinc-800">
-                    <span className="text-[10px] font-mono text-zinc-500 block">PointScarFlow Shard</span>
-                    <span className="text-xs sm:text-sm font-mono font-bold text-[#adff2f]">3.87 MiB (11.85M)</span>
+                    <span className="text-[10px] font-mono text-zinc-500 block">JWST / eROSITA Peak</span>
+                    <span className="text-xs sm:text-sm font-mono font-bold text-[#adff2f]">54.6× / 82.1× &lt; ZFP</span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-zinc-900/80 border border-zinc-800">
-                    <span className="text-[10px] font-mono text-zinc-500 block">4-Step ODE WebGPU</span>
-                    <span className="text-xs sm:text-sm font-mono font-bold text-[#38bdf8]">86.45 ms · 7.51x OT</span>
+                    <span className="text-[10px] font-mono text-zinc-500 block">Raw 2D FITS NaN</span>
+                    <span className="text-xs sm:text-sm font-mono font-bold text-[#38bdf8]">100% (SPERR SIGABRT)</span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-zinc-900/80 border border-zinc-800">
-                    <span className="text-[10px] font-mono text-zinc-500 block">0x00 GDPR Wipe</span>
-                    <span className="text-xs sm:text-sm font-mono font-bold text-emerald-400">&lt; 0.2 ms · Δ=0.0</span>
+                    <span className="text-[10px] font-mono text-zinc-500 block">.uscar v2 RAM Wipe</span>
+                    <span className="text-xs sm:text-sm font-mono font-bold text-emerald-400">49.0 µs · Δbytes=0</span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-zinc-900/80 border border-zinc-800">
-                    <span className="text-[10px] font-mono text-zinc-500 block">Kaggle Benchmark</span>
-                    <span className="text-xs sm:text-sm font-mono font-bold text-[#c4b5fd]">0.625 (MoS ≤ 2.2 GB)</span>
+                    <span className="text-[10px] font-mono text-zinc-500 block">Apple M2 Metal ZC</span>
+                    <span className="text-xs sm:text-sm font-mono font-bold text-[#c4b5fd]">521 MB/s Enc · 7.64 GB/s</span>
                   </div>
                 </div>
               </div>
 
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto shrink-0">
                 <a
-                  href="https://github.com/byte-od/mixture-of-scars"
+                  href="https://doi.org/10.5281/zenodo.25297999"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-3 rounded-xl bg-[#adff2f] hover:bg-lime-300 text-black font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-lime-400/20 cursor-pointer"
                 >
-                  <Github className="w-4 h-4" />
-                  <span>{lang === 'pt' ? 'Repositório mixture-of-scars' : 'mixture-of-scars Repository'}</span>
+                  <FileText className="w-4 h-4" />
+                  <span>{lang === 'pt' ? 'Ler Paper 1 no Zenodo' : 'Read Paper 1 on Zenodo'}</span>
                 </a>
 
                 <a
-                  href="https://doi.org/10.5281/zenodo.24172784"
+                  href="https://github.com/byte-od/mixture-of-scars"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-[#38bdf8] font-mono text-xs font-bold border border-[#38bdf8]/40 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>{lang === 'pt' ? 'Papers Zenodo (v1 – v6)' : 'Zenodo Papers (v1 – v6)'}</span>
+                  <Github className="w-3.5 h-3.5" />
+                  <span>{lang === 'pt' ? 'Código & Reprodutibilidade' : 'Code & Reproducibility'}</span>
                 </a>
 
                 <a
-                  href="https://colab.research.google.com/github/byte-od/mixture-of-scars/blob/main/notebooks/MoS_SCache_72B_Live_Test.ipynb"
+                  href={`${import.meta.env.BASE_URL}painel/`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-mono text-xs border border-zinc-800 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <PlayCircle className="w-3.5 h-3.5 text-[#adff2f]" />
-                  <span>{lang === 'pt' ? 'Notebook 72.7B no Colab' : '72.7B Colab Notebook'}</span>
+                  <span>{lang === 'pt' ? 'Painel Completo (/painel/)' : 'Full Dashboard (/painel/)'}</span>
                 </a>
 
                 <a
-                  href="https://www.kaggle.com/competitions/name-that-llm/leaderboard"
+                  href="https://github.com/byte-od/mixture-of-scars/blob/main/paper_latex/PAPER_ROADMAP.md"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-900 text-zinc-400 hover:text-white font-mono text-[11px] border border-zinc-850 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <span>Kaggle Leaderboard (0.625)</span>
+                  <span>{lang === 'pt' ? 'Roadmap dos 5 Papers' : '5-Paper Roadmap'}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
@@ -317,7 +334,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* CHAPTER 01: PURE SCAR-NATIVE FOUNDATION ENGINE LAB (v5.0) */}
+        {/* CHAPTER 01: CONSOLIDATED SCAR-CACHE DASHBOARD (25 BENCHMARKS, 5 PAPERS & ROADMAP) */}
+        <UnifiedResearchDashboard lang={lang} />
+
+        {/* CHAPTER 02: PURE SCAR-NATIVE FOUNDATION ENGINE LAB (WebGPU) */}
         <ScarNativeLab lang={lang} />
 
         {/* CHAPTER 02: DOMAIN-INDEPENDENT PHYSICAL SCAR LAB (v4.0) */}
@@ -443,8 +463,8 @@ export default function App() {
             </h2>
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
               {lang === 'pt'
-                ? 'Criador e pesquisador responsável pela arquitetura Mixture of Scars (MoS), SCache Associativo O(1) (34.8 KB), D4-LUT256 VQ4-Scar, ScarCodec v4.0, ScarNativeLM v6.0, PointScarFlow v1.0 e AURA / System One. Aberto a colaborações de pesquisa científica, implantação de motores MoS/SCache em produção (Edge / WebGPU / GPU Clusters) e liderança arquitetural em IA.'
-                : 'Creator and principal researcher behind Mixture of Scars (MoS), Associative O(1) SCache (34.8 KB), D4-LUT256 VQ4-Scar, ScarCodec v4.0, ScarNativeLM v6.0, PointScarFlow v1.0, and AURA / System One. Open to research collaborations, production MoS/SCache deployments (Edge / WebGPU / GPU Clusters), and AI architecture leadership.'}
+                ? 'Pesquisador independente (Byte-OD) e criador da arquitetura nativa ScarCodec v7.1.0 (C11/SIMD, Apple Metal Zero-Copy, NVIDIA CUDA), SCache Associativo O(1) (Δbytes = 0), Mixture of Scars (MoS), PointScarFlow 3D e AURA / System One. Paper 1 publicado no Zenodo (DOI 10.5281/zenodo.25297999 · ORCID 0009-0002-0030-5296). Aberto a testes em dados reais de observatórios, clima, sismologia, HPC e colaborações de P&D.'
+                : 'Independent researcher (Byte-OD) and creator of native ScarCodec v7.1.0 (C11/SIMD, Apple Metal Zero-Copy, NVIDIA CUDA), constant-memory O(1) SCache (Δbytes = 0), Mixture of Scars (MoS), PointScarFlow 3D, and AURA / System One. Paper 1 published on Zenodo (DOI 10.5281/zenodo.25297999 · ORCID 0009-0002-0030-5296). Open to real-world data testing (observatories, climate, seismology, HPC) and R&D collaborations.'}
             </p>
 
             <ContactPromptConsole
@@ -513,12 +533,28 @@ export default function App() {
               <span>{lang === 'pt' ? 'Dossiê IA (llms.txt)' : 'AI Dossier (llms.txt)'}</span>
             </button>
             <a
-              href="https://doi.org/10.5281/zenodo.24172784"
+              href={`${import.meta.env.BASE_URL}painel/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#adff2f] transition-colors"
+            >
+              {lang === 'pt' ? 'Painel v7.1' : 'Dashboard v7.1'}
+            </a>
+            <a
+              href="https://doi.org/10.5281/zenodo.25297999"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#38bdf8] transition-colors"
             >
-              Zenodo DOI
+              Paper 1 DOI
+            </a>
+            <a
+              href="https://orcid.org/0009-0002-0030-5296"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              ORCID
             </a>
             <a
               href="https://github.com/byte-od/mixture-of-scars"

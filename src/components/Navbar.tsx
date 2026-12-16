@@ -64,27 +64,27 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const featuredHighlights = [
     {
-      href: '#scar-native-lab',
-      label: 'Scar-Native Lab v6.0',
-      badge: 'TABULA RASA A100',
+      href: '#painel',
+      label: lang === 'pt' ? 'Painel v7.1 & Paper 1' : 'Dashboard v7.1 & Paper 1',
+      badge: 'ZENODO DOI',
       desc:
         lang === 'pt'
-          ? 'ScarNativeLM v6.0 12L Shared-Stage MoS, Dual-Tier SCache O(1), mos-digest & 0x00 GDPR'
-          : 'Tabula-Rasa ScarNativeLM v6.0 12L Shared-Stage MoS, Dual-Tier SCache O(1) & mos-digest',
-      icon: FlaskConical,
+          ? '25 arquivos reais (JWST, eROSITA, NOAA, Noto, LIGO), 5 Papers & Roadmap completo'
+          : '25 real archives (JWST, eROSITA, NOAA, Noto, LIGO), 5-Paper series & full roadmap',
+      icon: Sparkles,
       accent: '#adff2f',
-      glowBorder: 'border-[#adff2f]/50 hover:border-[#adff2f]',
+      glowBorder: 'border-[#adff2f]/60 hover:border-[#adff2f]',
       glowBg: 'from-[#adff2f]/15 via-zinc-900 to-zinc-950',
       badgeBg: 'bg-[#adff2f]/15 text-[#adff2f] border-[#adff2f]/40',
     },
     {
       href: '#physical-scar-lab',
-      label: 'Physical Scar Lab v4.0',
-      badge: 'NASA & LIVE PDE',
+      label: 'Physical Scar Lab',
+      badge: 'LIVE WORKBENCH',
       desc:
         lang === 'pt'
-          ? '3 bancadas físicas ao vivo + 5 arquivos públicos reais (NASA Spitzer, Space Shuttle & PhysioNet)'
-          : '3 live physics testbeds + 5 real public archives (NASA Spitzer, Space Shuttle & PhysioNet)',
+          ? 'Bancadas físicas interativas no browser (RFI P_⊥, SCache O(1), CFD HDR & FITS)'
+          : 'Interactive browser physics benches (RFI P_⊥, O(1) SCache, HDR CFD & FITS)',
       icon: Radio,
       accent: '#38bdf8',
       glowBorder: 'border-[#38bdf8]/50 hover:border-[#38bdf8]',
@@ -96,53 +96,63 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navItems = [
     {
       href: '#overview',
-      label: lang === 'pt' ? 'Visão Geral & Arquitetura' : 'Overview & Architecture',
+      label: lang === 'pt' ? 'Visão Geral & Paper 1' : 'Overview & Paper 1',
       desc:
         lang === 'pt'
-          ? 'MoS 72.7B, SCache O(1), ScarNative v6.0 & PointScarFlow 3D'
-          : 'MoS 72.7B, SCache O(1), ScarNative v6.0 & PointScarFlow 3D',
+          ? 'ScarCodec v7.1.0 (C11/Metal/CUDA), DOI 10.5281/zenodo.25297999 & 25 arquivos'
+          : 'ScarCodec v7.1.0 (C11/Metal/CUDA), DOI 10.5281/zenodo.25297999 & 25 archives',
       icon: Compass,
       tag: '01',
     },
     {
+      href: '#painel',
+      label: lang === 'pt' ? 'Painel Consolidado & 5 Papers' : 'Consolidated Dashboard & 5 Papers',
+      desc:
+        lang === 'pt'
+          ? '25 benchmarks vs ZFP/SZ3/SPERR/Blosc2, figuras do Paper 1 & Roadmap completo'
+          : '25 benchmarks vs ZFP/SZ3/SPERR/Blosc2, Paper 1 figures & complete roadmap',
+      icon: FlaskConical,
+      tag: '02',
+    },
+    {
       href: '#scar-native-lab',
-      label: 'Scar-Native Lab v6.0',
+      label: 'Scar-Native Lab (WebGPU)',
       desc:
         lang === 'pt'
           ? 'Shared-Stage MoS, Dual-Tier SCache O(1), mos-digest & 0x00 GDPR'
           : 'Shared-Stage MoS, Dual-Tier O(1) SCache, mos-digest & 0x00 GDPR',
       icon: Cpu,
-      tag: '02',
+      tag: '03',
     },
     {
       href: '#physical-scar-lab',
-      label: 'Physical Scar Lab v4.0',
+      label: 'Physical Scar Lab (Web)',
       desc:
         lang === 'pt'
-          ? 'ScarCodec: Rádio RFI P_⊥, Caixa-Preta 34.8 KB & CFD HDR 12.05x'
-          : 'ScarCodec: Radio RFI P_⊥, 34.8 KB Black-Box & 12.05x HDR CFD',
+          ? 'ScarCodec no browser: Rádio RFI P_⊥, Caixa-Preta O(1) & CFD HDR'
+          : 'Browser ScarCodec: Radio RFI P_⊥, O(1) Black-Box & HDR CFD',
       icon: Radio,
-      tag: '03',
+      tag: '04',
     },
     {
       href: '#aura-origin',
       label: lang === 'pt' ? 'Origem do Operador Cicatriz' : 'Origin of the Scar Operator',
       desc:
         lang === 'pt'
-          ? 'História do AURA / System One & nascimento do SCache 34.8 KB'
-          : 'History of AURA / System One & birth of 34.8 KB SCache',
+          ? 'História do AURA / System One & nascimento do SCache O(1)'
+          : 'History of AURA / System One & birth of O(1) SCache',
       icon: Brain,
-      tag: '04',
+      tag: '05',
     },
     {
       href: '#scar-ecosystem',
-      label: lang === 'pt' ? 'Ecossistema & Papers Zenodo' : 'Scar Ecosystem & Zenodo Papers',
+      label: lang === 'pt' ? 'Ecossistema & Publicações' : 'Scar Ecosystem & Publications',
       desc:
         lang === 'pt'
-          ? 'ScarNativeLM, MoS, PointScarFlow v1.0, ScarCodec & System One'
-          : 'ScarNativeLM, MoS, PointScarFlow v1.0, ScarCodec & System One',
+          ? 'ScarCodec v7.1, SCache O(1), MoS, PointScarFlow & System One'
+          : 'ScarCodec v7.1, O(1) SCache, MoS, PointScarFlow & System One',
       icon: GitBranch,
-      tag: '05',
+      tag: '06',
     },
     {
       href: '#faq',
@@ -152,28 +162,28 @@ export const Navbar: React.FC<NavbarProps> = ({
           ? 'Garantias Matemáticas O(1), VQ4-Scar, P_⊥lang & AEO'
           : 'O(1) Mathematical Guarantees, VQ4-Scar, P_⊥lang & AEO',
       icon: HelpCircle,
-      tag: '06',
+      tag: '07',
     },
     {
       href: '#contact',
       label: lang === 'pt' ? 'Autoria & Contato Direto' : 'Author & Direct Contact',
       desc:
         lang === 'pt'
-          ? 'Julio Cesar Reis Filho · Pesquisa, Parcerias & Engenharia'
-          : 'Julio Cesar Reis Filho · Research, Collaborations & Engineering',
+          ? 'Julio Cesar Reis Filho · ORCID 0009-0002-0030-5296 · Pesquisa & Parcerias'
+          : 'Julio Cesar Reis Filho · ORCID 0009-0002-0030-5296 · Research & Collaborations',
       icon: Send,
-      tag: '07',
+      tag: '08',
     },
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 bg-[#07080a]/85 backdrop-blur-xl border-b border-zinc-800/80 px-6 lg:px-12 py-3.5 transition-all">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-40 bg-[#07080a]/85 backdrop-blur-xl border-b border-zinc-800/80 px-3 sm:px-6 lg:px-12 py-3 sm:py-3.5 transition-all">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
         {/* Zone 1: Wordmark & Navigation Flyout */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-4 min-w-0">
           <a
             href="#overview"
-            className="font-mono font-bold tracking-tight text-white hover:text-[#adff2f] transition-colors text-base flex items-center gap-1.5"
+            className="font-mono font-bold tracking-tight text-white hover:text-[#adff2f] transition-colors text-xs sm:text-base flex items-center gap-1 sm:gap-1.5 shrink-0"
           >
             <span>SCAR_ARCHITECTURE</span>
             <span className="text-[#adff2f] animate-pulse">_</span>
@@ -189,7 +199,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setIsMenuOpen((prev) => !prev)}
               aria-expanded={isMenuOpen}
               aria-label={lang === 'pt' ? 'Menu do Ecossistema de Cicatrizes' : 'Scar Ecosystem navigation menu'}
-              className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg border font-mono text-xs transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1.5 rounded-lg border font-mono text-xs transition-all cursor-pointer ${
                 isMenuOpen
                   ? 'bg-zinc-800 border-[#adff2f]/60 text-white shadow-sm shadow-lime-400/10'
                   : 'bg-zinc-900/90 border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700'
@@ -200,7 +210,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   isMenuOpen ? 'text-[#adff2f] rotate-90' : 'text-zinc-400'
                 }`}
               />
-              <span className="font-semibold text-[11px] tracking-wide">
+              <span className="hidden sm:inline font-semibold text-[11px] tracking-wide">
                 {lang === 'pt' ? 'Capítulos' : 'Chapters'}
               </span>
             </button>
@@ -220,7 +230,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </span>
                   </span>
                   <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest">
-                    MOS + SCACHE v6.0
+                    SCAR-CACHE v7.1
                   </span>
                 </div>
 
@@ -331,25 +341,33 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Zone 2: Quick Lab Links on Desktop + Primary Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <div className="hidden xl:flex items-center gap-1 p-1 bg-zinc-900/90 border border-zinc-800 rounded-lg text-[11px] font-mono">
             <a
-              href="#scar-native-lab"
-              className="px-2.5 py-1 rounded text-zinc-300 hover:text-[#adff2f] hover:bg-zinc-800 transition-colors"
+              href="#painel"
+              className="px-2.5 py-1 rounded text-[#adff2f] font-semibold hover:bg-zinc-800 transition-colors"
             >
-              ScarNative v6.0
+              {lang === 'pt' ? 'Painel v7.1' : 'Dashboard v7.1'}
+            </a>
+            <a
+              href={`${import.meta.env.BASE_URL}painel/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1 rounded text-zinc-300 hover:text-[#38bdf8] hover:bg-zinc-800 transition-colors"
+            >
+              /painel/
             </a>
             <a
               href="#physical-scar-lab"
               className="px-2.5 py-1 rounded text-zinc-300 hover:text-[#38bdf8] hover:bg-zinc-800 transition-colors"
             >
-              ScarCodec v4.0
+              Physics Lab
             </a>
             <a
-              href="#aura-origin"
+              href="#scar-native-lab"
               className="px-2.5 py-1 rounded text-zinc-300 hover:text-purple-300 hover:bg-zinc-800 transition-colors"
             >
-              AURA 34.8 KB
+              WebGPU Lab
             </a>
           </div>
 
@@ -357,7 +375,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'pt' : 'en')}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-xs font-mono text-zinc-300 transition-colors cursor-pointer"
+            className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-xs font-mono text-zinc-300 transition-colors cursor-pointer"
             title={lang === 'pt' ? 'Alternar Idioma (EN / PT)' : 'Switch Language (PT / EN)'}
           >
             <Globe className="w-3.5 h-3.5 text-[#adff2f]" />
@@ -374,18 +392,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ? 'Abrir dossiê estruturado Scar para agentes de IA (llms.txt & MCP)'
                 : 'Open structured Scar dossier for AI agents (llms.txt & MCP)'
             }
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700/80 hover:border-[#adff2f] text-xs font-mono text-zinc-200 hover:text-white transition-all cursor-pointer focus:ring-2 focus:ring-[#adff2f] focus:outline-hidden group"
+            className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700/80 hover:border-[#adff2f] text-xs font-mono text-zinc-200 hover:text-white transition-all cursor-pointer focus:ring-2 focus:ring-[#adff2f] focus:outline-hidden group"
             title={lang === 'pt' ? 'Dossiê para Agentes de IA (llms.txt & MCP)' : 'AI Agent Dossier (llms.txt & MCP)'}
           >
             <Bot className="w-3.5 h-3.5 text-[#adff2f] group-hover:scale-110 transition-transform" />
-            <span className="font-semibold">{lang === 'pt' ? 'llms.txt' : 'llms.txt'}</span>
+            <span className="hidden sm:inline font-semibold">llms.txt</span>
           </button>
 
           {/* Scar Kernel Terminal Action */}
           <button
             type="button"
             onClick={onOpenTerminal}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#adff2f] text-black font-mono text-xs font-bold hover:bg-lime-300 transition-all cursor-pointer whitespace-nowrap shadow-sm shadow-lime-400/20"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#adff2f] text-black font-mono text-xs font-bold hover:bg-lime-300 transition-all cursor-pointer whitespace-nowrap shadow-sm shadow-lime-400/20"
           >
             <Terminal className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Scar CLI</span>

@@ -1,53 +1,47 @@
-# Julio Cesar da Costa Reis Filho — Complete Scar Architecture Technical Dossier (llms-full.txt)
-> Comprehensive machine-readable specification of the Mixture of Scars (MoS) & Associative SCache O(1) Ecosystem.
-> Zenodo DOI: 10.5281/zenodo.24172784 | Canonical URL: https://byte-od.github.io/ | Contact: reisfilho1116@gmail.com
+# Julio Cesar da Costa Reis Filho (Byte-OD) — Complete Scar-Cache & Scar Architecture Technical Dossier (llms-full.txt)
+> Comprehensive machine-readable specification of Scar-Cache / ScarCodec v7.1.0, Associative SCache O(1), and Mixture of Scars (MoS).
+> Paper 1 Zenodo DOI: 10.5281/zenodo.25297999 | ORCID: 0009-0002-0030-5296 | Dashboard: https://byte-od.github.io/painel/ | Contact: reisfilho1116@gmail.com
 
-## 1. Unified Mathematical Operator
-Across language models, 3D point-cloud optimal-transport flow, embodied reinforcement learning, and physical sensor streams, the Scar Architecture applies a single unified operator:
+## 1. Sovereign Native Stack (`native/` — Zero Third-Party Dependencies)
+All active core algorithms reside in `native/` (`C11/SIMD`, `Apple Metal Zero-Copy`, `NVIDIA CUDA 80GB C++20/PTX`), linking exclusively against standard OS/GPU libraries with zero Python/PyTorch/NumPy runtime dependencies:
 
-  S(X) = P_perp( Q_VQ4( R * D^-1 * X ) + U * V^T ) + W_scar
+- **Bilateral `2^E`-Equilibrated Lattice-Shock Compression (`SC2DSCAR v2/v3`, `SCARNDv1`, `SZR6 v2`)**:
+  - Lossless Sterbenz-Dekker `2^E` scaling spans 29+ orders of magnitude (`10^-21` gravitational-wave strain to `1.5e8` photon counts) with exact built-in validity/NaN bitmasks (`uint64` zero-bleed isolation).
+  - Combines `D4 VQ4` (`LUT256`) or `Gosset E8` (`1.000 bpw` Conway-Sloane + vacuum `0x00` + `H_8` shells) with residual scars (`2-bit` ternary / low-rank `ASVD`).
+  - `ScarBlockViewV6` provides single-block `O(1)` `mmap` random access (`0.334 µs` median) with `CRC32` integrity verification.
+- **Interferometric Oblique Pre-Conditioning**:
+  - Behrens-Scharf oblique projector `P_biorth` paired with fail-closed `Branch C` preserves target waveforms under narrowband detector lines and broadband jamming.
+- **Constant-Memory Associative `SCache O(1)` & `.uscar v2`**:
+  - Fixed pre-allocated arena (`delta_bytes = 0` as sequence horizon `T -> infinity`) combining `Chunkwise WY` scans, dual biorthogonal poles, and modular `mmap` `.uscar v2` cartridges with `< 1 ms` surgical `0x00` erasure.
+- **Post-Backprop Geodesic AI Primitives (Paper 2 Track)**:
+  - Reversible symplectic Cayley-Woodbury flow (`O(1)` activations), `UVV(8,16)` Vernier Voronoi zero-shadow updates, `Riemannian Muon`, `Tsallis-1.5` (`Entmax-1.5` zero-Softmax), and `0x00` epistemic vacuum abstention.
 
-- `D^-1`: Per-channel diagonal equilibration neutralizing activation/weight outliers prior to rotation.
-- `R`: Block-64 randomized Fast Walsh-Hadamard Transform (`FWHT-64`) executed in shared workgroup memory.
-- `Q_VQ4`: Directional 4D vector quantization over `LUT256` (`256 x vec4<f16>` = `2 KB` per matrix) combining exact Entry-0 vacuum `(0,0,0,0)`, sparse axes, `D_4` root-lattice shells, and energy-weighted Lloyd-Max centroids.
-- `U * V^T`: Low-rank `INT4` residual scar (`2-Pass ASVD` for pretrained conversion, or `INT4-STE` for `Tabula Rasa` pretraining).
-- `P_perp`: Orthogonal subspace projector (`P_perp_lang = I - U_lang U_lang^T` at Golden Slice `2L/3` for language-invariant knowledge routing and 3D conditioning; `P_perp_RFI` for radio-interferometric excision; `P_perp_CJK` for script-subspace logit gating).
-- `W_scar`: Strict `O(1)` Widrow-Hoff delta-rule associative memory (`Δ = +0 B` across arbitrary horizon `T -> infinity`).
+## 2. Published Paper 1 — Verified Benchmarks Across 25 Public Physical Archives (1992–2026)
+- **Title**: *"Self-Contained Scientific Array Compression with O(1) Row-Strip Access, Built-In Bitmask Isolation, and Oblique Pre-Conditioning Across 25 Public Physical Archives (1992-2026)"*
+- **Zenodo Release**: Version `v4.0.0` (December 16, 2026) — **DOI `https://doi.org/10.5281/zenodo.25297999`**
+- **Single-Commit Reproducibility**: `https://github.com/byte-od/mixture-of-scars` at commit `eb455b7` (`paper_latex/paper1_scientific_scarcodec/reproducibility/`).
+- **Corpus**: `25` SHA-256-verified public physical archives (`82.85 MB` raw binary): `16` Classic v2 archives + `9` Modern Era v3 archives (NASA **JWST MIRI** 2D/3D, **SRG/eROSITA DR1**, **NOAA OISST v2.1**, **EarthScope 2024 Mw 7.5 Noto**, **LIGO O4a / GWTC-3**).
+- **Audit Gate**: `47,214` native assertions / `0` failures across C11/SIMD, Apple Metal, and NVIDIA CUDA targets.
+- **Key Head-to-Head Findings**:
+  1. **vs. `ZFP 1.0.1` (fixed-rate)**: ScarCodec VQ4 achieves lower RMSE on `7/8` Classic v2 (`1.10x–2.76x`) and `8/8` Modern v3 datasets (`1.40x–4.33x`), reaching `4.67x` lower RMSE and `157.2x` lower X-ray peak error on `SRG/eROSITA DR1 E8`, `6.23x` lower `float64` `LIGO O4a` error, and `0.000000 °C` land bleed on `NOAA OISST v2.1` (vs. `25.0–41.0 °C`).
+  2. **Raw FITS NaN Preservation**: Preserves `100%` of raw 2D FITS `NaN` masks inside a single `O(1)`-seekable container on `4/4` raw 2D archives where `SPERR 0.8.5` aborts with `SIGABRT` on `5/5` raw-NaN files.
+  3. **GPU Kernel Throughput**: `141.9 GB/s` device-resident kernel-only 2D decode on `NVIDIA H100` (L2-hot, excluding PCIe) and `44.3 GB/s` 3D spectral projection on `L4`.
+  4. **Seismology (Noto 2024 40 Hz BHZ at `~8.55x`)**: Highest STA/LTA profile cosine (`0.99809`, trigger offset `-19` samples vs. `+5` for SPERR) among the four tested codecs.
+  5. **Candid Scope & Limitations**: `SZ3` and `SPERR` retain advantages on full-array global RMSE and strict uniform `L_inf` ratios for smooth finite arrays without random single-block seek requirements; `ZFP` variable-rate fixed-accuracy and `cuZFP` serve distinct rate-control regimes; `C-Blosc2` serves lossless compression.
 
-## 2. Live Browser & Native Engines Verified in Repository
+## 3. Unified Dashboard & Interactive WebGPU Labs on `byte-od.github.io`
+1. **Unified Research Dashboard (`/painel/` & `/#painel`)**: Interactive 4-tab dossier (All 25 Benchmarks, Plain-Language Guide, Full Technical Roadmap, 5-Paper Series & Paper 1 Figures).
+2. **Scar-Native Lab v6.0 & ScarField v7.0 (`#scar-native-lab`)**: Historical WebGPU showcase (`26` WGSL shaders, Shared-Stage MoS, Dual-Tier `SCache O(1)`, `mos-digest` cartridges).
+3. **Physical Scar Lab (`#physical-scar-lab`)**: Client-side TypeScript scientific compression workbench on verbatim observational slices.
+4. **PointScarFlow v1.0**: `11.85M`-parameter (`3.87 MiB`) continuous 3D Optimal-Transport Rectified Flow (`12` WGSL shaders, `86.45 ms` on Apple M2).
+5. **AURA / System One (`#aura-origin`)**: Embodied Deep RL origin of `34.8 KB` `GradientScarMemory` (`SCache`), Frontier Ghost-Jump Scouts, and `0.23 ms` bare-CPU `UniversalS1Agent`.
 
-1. **ScarNativeLM v6.0 (`public/webgpu/scarnative_v6/` & `src/lib/scarNativeV6Engine.ts`)**:
-   - Zero `nn.Linear` layers; trained from `step t = 0` on `NVIDIA A100` with `4,096`-vocab byte-level BPE (`0 <unk>`, native `<abstain>` token), Shared-Stage `D4-LUT256 VQ4-STE` substrates (`0.000000` KL PTQ shock, held-out PPL `1.395` vs `1.583` Dense FP16), Top-`k` Directional `ReLU` `INT4` MoS Scar Experts (`Shaders #23–#24`), and Dual-Tier `SCache O(1)` (`Surprise Micro-Pages + Widrow-Hoff W_scar`, `Shaders #25–#26`, `100.0%` passkey recall up to `T = 567`, `Δ = +0 B`) trained via parallel `Chunkwise WY` scan (`12.63x` speedup).
-   - `24` `mos-digest` `4 KB`-aligned `.scarstore` cartridges compiled from `4` raw English Markdown documents (`0` trunk SGD) with Orthogonal Procrustes `R_lang in SO(D)` alignment firing across `PT/EN/ES/FR`, document-level `0x00` GDPR unlearning (`Δlogits = 0.00000000`), and `Sequential Stage-Streaming` (`0.0` discrepancy).
-   - Executed by `26` custom `WGSL 1.0` compute shaders (`cos > 0.99999` vs PyTorch).
-
-2. **Mixture of Scars (MoS) 72.7B & Qwen2.5-3B JARVIS (`public/webgpu/qwen3b/` & `src/lib/mosWebgpuEngine.ts`)**:
-   - `72.7B` single-GPU streaming in `<= 2.40 GB` peak VRAM across all 80 layers.
-   - `Qwen2.5-3B` `Track 2.5 ProtectedInt4Scar` (`1,601.55 MiB`, 36 layers) running in-browser via WebGPU WGSL with constant `SCache O(1)` (`Δ +0 B`) and `41` `HTTP/1.1 206 Partial Content` conceptual cartridges (`143,360 B` each) routed at `Layer 23` (`P_perp_lang`).
-   - Causal-split out-of-cone epistemic guard when `0` ScarStore cartridges fire + deterministic neural-motor constellation face (`zero Math.random()`).
-
-3. **PointScarFlow v1.0 (`public/webgpu/pointscar_v1/` & `src/lib/pointScarFlowEngine.ts`)**:
-   - Continuous 3D Optimal-Transport Rectified Flow (`11,852,614` `ScarNativeLinear` parameters, `3.87 MiB` shard, `12` `WGSL 1.0` compute shaders, `zero` preset shape catalog).
-   - Integrates `1,024` 3D points in `4` guided Euler steps (`86.45 ms` median on Apple M2 WebGPU) directly from `Qwen2.5-3B` `Layer 23` `P_perp_lang` latents.
-   - `7.51x` held-out Chamfer-L2 reduction vs sphere baseline (`0.0621` vs `0.4663`); cross-lingual 3D shape cosine `PT<->EN = 0.9978`, `ES<->EN = 0.9977`, `FR<->EN = 0.9974`.
-
-4. **ScarCodec v6.0 (`scar_codec/` C99/SIMD + `src/components/PhysicalScarLab.tsx`)**:
-   - Peer-review hardened on 5 SHA-256 public NASA/NIH archives against official `ZFP` (`1,636.2x` lower Spitzer peak error, `+4.50 dB` PhysioNet 64-ch EEG SNR) and `CFITSIO FITS fpack` (`15.3x` lower Bolocam Sgr A* peak error, `2.03x` lower 3D FCRAO peak error), plus `W_scar` orthogonal cortical superposition (`cos = 0.8826` vs `0.6917` `Min-Heap` ceiling).
-   - Zero-PyTorch `NumPy` + compiled C99/SIMD (`0.388 us` `O(1)` block decode = `11,088x` faster than `zlib -9`), `.scar` `CRC32` `mmap` + `ScarZarrCodec`, exact `L_inf` Dekker error bound (`10^-21` LIGO strain to `1.5e8` X-ray counts), `21.0x` Gosset `E_8` (`1.000 bpw`), and 3D `ScarCodecND`.
-
-5. **ScarField v7.0 (`scar_field/` & `public/webgpu/scar_field_v7_0_audit.json`)**:
-   - Post-Transformer Zero-Legacy architecture pretrained on `NVIDIA A100-SXM4-40GB` (`0 nn.Linear`, `0 ReLU/SwiGLU`, `0 Softmax/exp`, `0 RMSNorm`, `0 integer RoPE`, `0 static BPE`, `0 AdamW`): `1.87 MiB` `1.000 bpw` Gosset `E_8` (`9.22x` < FP16), `306.87x` `Chunkwise WY`, `11.65x` reversible Cayley VRAM savings, `100%` unseen PIN recall at `T=96, 160` & `75%` at `T=512` OOD (`0%` Dense), and `16/16 = 100%` `0x00` physical vacuum abstention.
-   - Accelerated `58.76x` on CPU (`8.04 ms/byte`, `31.68x` lower live `E8` RAM, `1.88 MiB` zero-pickle `.sfield.scar` `mmap` container) via decoupled `ScarCodec` C99/SIMD kernels.
-
-6. **AURA / System One (`src/components/SystemOneHudDemo.tsx` & `https://github.com/byte-od/system_one`)**:
-   - Birthplace of `34.8 KB` `O(1)` `GradientScarMemory` (`Surprise = R_0 - V(s_0)`), Frontier Ghost-Jump Scouts (`> 2,000 FPS` lookahead), and `Tri-Compass`.
-   - `0.23 ms` P50 bare-CPU `UniversalS1Agent` solving Rubik's Cube scrambles up to Depth 10 (`232.2B` states) with zero tree search.
-
-## 3. Author & Canonical Links
-- Author: Julio Cesar da Costa Reis Filho
-- Email: reisfilho1116@gmail.com
-- Zenodo DOI: https://doi.org/10.5281/zenodo.24172784
-- GitHub (MoS & ScarNative): https://github.com/byte-od/mixture-of-scars
+## 4. Author & Canonical Links
+- Author: Julio Cesar da Costa Reis Filho (Independent Researcher / Byte-OD)
+- ORCID: https://orcid.org/0009-0002-0030-5296
+- Paper 1 Zenodo DOI (v4.0.0): https://doi.org/10.5281/zenodo.25297999
+- Unified Research Dashboard: https://byte-od.github.io/painel/
+- GitHub (Scar-Cache / MoS): https://github.com/byte-od/mixture-of-scars
+- Historical AI/MoS Preprints (v1–v5): https://doi.org/10.5281/zenodo.24172784
 - GitHub (AURA / System One): https://github.com/byte-od/system_one
-- Kaggle Benchmark (`0.625` Name That LLM): https://www.kaggle.com/competitions/name-that-llm/leaderboard
-- LinkedIn: https://linkedin.com/in/juliocrfilho
+- Email: reisfilho1116@gmail.com | LinkedIn: https://linkedin.com/in/juliocrfilho

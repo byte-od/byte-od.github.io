@@ -1,31 +1,38 @@
 {
-  "version": "7.0.0",
-  "name": "Scar Architecture Ecosystem — Julio Cesar Reis Filho",
+  "version": "7.1.0",
+  "name": "Scar-Cache, ScarCodec v7.1.0 & Scar Architecture — Julio Cesar Reis Filho (Byte-OD)",
   "url": "https://byte-od.github.io/",
-  "zenodo_doi": "https://doi.org/10.5281/zenodo.24172784",
-  "description": "Official research and live WebGPU showcase of Mixture of Scars (MoS), Associative O(1) SCache (34.8 KB), ScarCodec v6.0 (Zero-PyTorch C99/SIMD 0.388 us + Zarr + 21x E8), ScarNativeLM v6.0, ScarField v7.0 (Post-Transformer E8 Geodesic Engine), PointScarFlow v1.0, and AURA / System One.",
+  "dashboard_url": "https://byte-od.github.io/painel/",
+  "zenodo_doi": "https://doi.org/10.5281/zenodo.25297999",
+  "historical_mos_doi": "https://doi.org/10.5281/zenodo.24172784",
+  "orcid": "https://orcid.org/0009-0002-0030-5296",
+  "reproducibility_commit": "eb455b7",
+  "description": "Independent research by Julio Cesar da Costa Reis Filho (Byte-OD): self-contained zero-dependency C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library (Scar-Cache / ScarCodec v7.1.0, Paper 1 Zenodo DOI 10.5281/zenodo.25297999 across 25 SHA-256 public physical archives), constant-memory Associative SCache O(1), Mixture of Scars (MoS), PointScarFlow v1.0, and AURA / System One.",
   "author": {
     "name": "Julio Cesar da Costa Reis Filho",
-    "role": "Creator of Mixture of Scars (MoS) & SCache O(1)",
+    "alias": "Byte-OD",
+    "role": "Independent Researcher — Creator of Scar-Cache, ScarCodec & Mixture of Scars (MoS)",
+    "orcid": "https://orcid.org/0009-0002-0030-5296",
     "email": "reisfilho1116@gmail.com",
     "github": "https://github.com/byte-od/mixture-of-scars",
     "linkedin": "https://linkedin.com/in/juliocrfilho"
   },
   "sections": [
     {
-      "id": "overview",
-      "title": "Overview, JARVIS Qwen 3B & PointScarFlow 3D",
-      "summary": "Live 38-shader WebGPU showcase uniting Qwen2.5-3B Track 2.5 ProtectedInt4Scar, O(1) SCache, HTTP 206 P_perp_lang ScarStore cartridges, and PointScarFlow v1.0 continuous 3D Optimal-Transport Flow."
+      "id": "painel",
+      "title": "Unified Research Dashboard v7.1.0, Paper 1 & 5-Paper Roadmap (/painel/)",
+      "url": "https://byte-od.github.io/painel/",
+      "summary": "Consolidated interactive dashboard presenting all 25 SHA-256 public physical archives (82.85 MB, 1992-2026: 16 Classic v2 + 9 Modern Era v3 including JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a/GWTC-3, EarthScope 2024 Noto), Paper 1 published on Zenodo (v4.0.0, DOI 10.5281/zenodo.25297999, commit eb455b7), 47,214/0-failure verification gate, Scope & Limitations, and the 5-paper publication roadmap."
     },
     {
       "id": "scar-native-lab",
-      "title": "Scar-Native Lab v6.0 & Frontier ScarField v7.0 (NVIDIA A100)",
-      "summary": "12-layer Shared-Stage MoS (v6.0, 26 WGSL shaders, 98.96% polyglot mos-digest) plus Frontier ScarField v7.0 Post-Transformer Zero-Legacy Engine (0 ReLU/Softmax/RoPE/BPE/AdamW, 1.87 MiB E8 1bpw, 306.87x Chunkwise WY, 100% unseen PIN @ T=160 & 75% @ T=512 OOD, 58.76x ScarCodec C99/SIMD CPU reflex speedup)."
+      "title": "Scar-Native Lab v6.0 & Frontier ScarField v7.0 (Live WebGPU)",
+      "summary": "Interactive WebGPU lab featuring 12-layer Shared-Stage MoS (v6.0, 26 WGSL shaders, mos-digest cartridges) plus Frontier ScarField v7.0 Post-Transformer Zero-Legacy Engine (Gosset E8 1.000 bpw, Chunkwise WY, reversible Cayley-Woodbury, 0x00 vacuum abstention)."
     },
     {
       "id": "physical-scar-lab",
-      "title": "Physical Scar Lab v6.0 (10 Real SHA-256 Archives Across 8 Sciences + Live Browser Workbench)",
-      "summary": "Standalone NumPy + C99/SIMD library (0.388 us O(1) mmap reads = 11,088x faster than zlib, .scar CRC32 + ScarZarrCodec, exact L_inf bound across 29 orders of magnitude, 21.0x Gosset E8, 3D ScarCodecND) verified across 10 SHA-256 public archives in 8 sciences (LIGO GW150914 10^-19 strain, IRIS Mw 9.1 Tohoku 3.13M seismogram, MIT-BIH 119 Holter ECG IEC ±50 uV + cos=0.9922 Lead-V1 dropout recall, NOAA OISST 3D 23.6x, ROSAT X-Ray 422.8x < ZFP, NASA Spitzer 1,636x < ZFP, Space Shuttle 6/6 faults, 64-ch EEG, Bolocam & FCRAO) plus live browser real-slice workbench."
+      "title": "Physical Scar Lab — Live Browser Scientific Compression Workbench",
+      "summary": "Interactive browser workbench complementing Paper 1 (ScarCodec v7.1.0 native C11/Metal/CUDA): executes Gosset E8 (1.0 bpw), VQ4-Scar (2.0 bpw), and L_inf Dekker splitting live on observational slices."
     },
     {
       "id": "aura-origin",
@@ -34,8 +41,8 @@
     },
     {
       "id": "scar-ecosystem",
-      "title": "Scar Ecosystem Pillars & Zenodo Papers",
-      "summary": "Complete open-source repositories, Colab notebooks, Kaggle 0.625 verification, and Zenodo v1–v5 publications."
+      "title": "Scar Ecosystem Pillars, Repositories & Zenodo Publications",
+      "summary": "Complete open-source repositories (native/ C11/Metal/CUDA, paper_latex/paper1_scientific_scarcodec/reproducibility/), Kaggle 0.625 verification, Paper 1 DOI 10.5281/zenodo.25297999, and historical AI/MoS preprints DOI 10.5281/zenodo.24172784."
     }
   ],
   "llms_manifests": {

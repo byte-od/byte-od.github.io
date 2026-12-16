@@ -61,6 +61,7 @@ jobs:
               "keyLocation": "https://byte-od.github.io/97f2b184918e47268d37449265e3170a.txt",
               "urlList": [
                 "https://byte-od.github.io/",
+                "https://byte-od.github.io/painel/",
                 "https://byte-od.github.io/llms.txt",
                 "https://byte-od.github.io/llms-full.txt",
                 "https://byte-od.github.io/ai-index.json",
