@@ -114,19 +114,19 @@ export const UnifiedResearchDashboard: React.FC<UnifiedResearchDashboardProps> =
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>
               {lang === 'pt'
-                ? '01. Painel Consolidado Scar-Cache · v7.1.0 · Papers 1 & 0.1 Publicados no Zenodo'
-                : '01. Consolidated Scar-Cache Dashboard · v7.1.0 · Papers 1 & 0.1 Published on Zenodo'}
+                ? '01. Painel Consolidado Scar-Cache · v7.1.0 · Papers 0, 0.1 & 1 Publicados no Zenodo'
+                : '01. Consolidated Scar-Cache Dashboard · v7.1.0 · Papers 0, 0.1 & 1 Published on Zenodo'}
             </span>
           </span>
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
             <a
-              href="https://doi.org/10.5281/zenodo.25297999"
+              href="https://doi.org/10.5281/zenodo.25334547"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#38bdf8] hover:underline inline-flex items-center gap-1"
+              className="text-violet-400 hover:underline inline-flex items-center gap-1"
             >
               <FileText className="w-3.5 h-3.5" />
-              <span>Paper 1 · 10.5281/zenodo.25297999</span>
+              <span>Paper 0 · 10.5281/zenodo.25334547</span>
             </a>
             <a
               href="https://doi.org/10.5281/zenodo.25308166"
@@ -136,6 +136,15 @@ export const UnifiedResearchDashboard: React.FC<UnifiedResearchDashboardProps> =
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Paper 0.1 · 10.5281/zenodo.25308166</span>
+            </a>
+            <a
+              href="https://doi.org/10.5281/zenodo.25297999"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#38bdf8] hover:underline inline-flex items-center gap-1"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Paper 1 · 10.5281/zenodo.25297999</span>
             </a>
             <a
               href="https://github.com/byte-od/mixture-of-scars/tree/eb455b7"

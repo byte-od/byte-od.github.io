@@ -1,8 +1,8 @@
 # Julio Cesar da Costa Reis Filho (Byte-OD) — Complete Scar-Cache & Scar Architecture Technical Dossier (llms-full.txt)
 > Comprehensive machine-readable specification of Scar-Cache / ScarCodec v7.1.0, Associative SCache O(1), and Mixture of Scars (MoS).
-> Paper 1 DOI: 10.5281/zenodo.25297999 | Paper 0.1 DOI: 10.5281/zenodo.25308166 | ORCID: 0009-0002-0030-5296 | Dashboard: https://byte-od.github.io/painel/ | Contact: reisfilho1116@gmail.com
+> Paper 0 DOI: 10.5281/zenodo.25334547 | Paper 0.1 DOI: 10.5281/zenodo.25308166 | Paper 1 DOI: 10.5281/zenodo.25297999 | ORCID: 0009-0002-0030-5296 | Dashboard: https://byte-od.github.io/painel/ | Contact: reisfilho1116@gmail.com
 
-## 1. Sovereign Native Stack (`native/` — Zero Third-Party Dependencies)
+## 1. Sovereign Native Stack (`native/` — Zero Third-Party Dependencies · Apache-2.0)
 All active core algorithms reside in `native/` (`C11/SIMD`, `Apple Metal Zero-Copy`, `NVIDIA CUDA 80GB C++20/PTX`), linking exclusively against standard OS/GPU libraries with zero Python/PyTorch/NumPy runtime dependencies:
 
 - **Bilateral `2^E`-Equilibrated Lattice-Shock Compression (`SC2DSCAR v2/v3`, `SCARNDv1`, `SZR6 v2`)**:
@@ -39,6 +39,18 @@ All active core algorithms reside in `native/` (`C11/SIMD`, `Apple Metal Zero-Co
   3. **14 Public Streams (`SMD`, `SKAB`, `NAB`, `NASA Shuttle`, `MIT-BIH 119`, `PhysioNet 64-Ch EEG`, `EarthScope 2024 Noto`)**: Highest strictly causal AD AUROC on `7/12` streams in `14.1–48.1 KiB` (vs. `0.63–1.65 MiB` Isolation Forests), leading partial-cue recall on 64-ch EEG (`0.9598`), Noto (`0.9954`), SMD `m2_1` (`0.9447`), and NAB `ec2_24ae8d` (`0.9607`).
   4. **400-Decade Equivariance & Durability**: Exact `S(alpha*x)/S(x) = 1.000000` across `10^-300` to `10^100`, `6/6` fail-closed forged-container rejections, RAM-mapped `0x00` wipe in `0.102–0.953 ms` median (`1.122 ms` p99 at `N=4096`) separated from NVMe `F_FULLFSYNC` (`2.72–4.12 ms`).
 
+## 2c. Published Paper 0 — Unified Numerical Operators for Finite-Precision Geometry
+- **Title**: *"Unified Numerical Operators for Finite-Precision Geometry: Exact 2^E Equilibration, Gosset E8 Multi-Shell Quantization, Symplectic Cayley-Woodbury Flows, Oblique Projectors, and Sparse Tsallis-1.5 Simplices"*
+- **Zenodo Release**: Version `v1.0.0` (December 17, 2026) — **DOI `https://doi.org/10.5281/zenodo.25334547`**
+- **Single-Commit Reproducibility**: `https://github.com/byte-od/mixture-of-scars` at commit `9c35b04` (`paper_latex/paper0_unified_mathematics/reproducibility/`; Theorems 2 & 8 upgrades integrated into `native/` in commit `f5e5f0f`).
+- **8 Formal Theorems Verified in Pure C11**:
+  1. **Exact `2^E` Equilibration & `uint64` `ldexp`**: `0 ULP` across all 277 binary32 exponent bins (`17,728` cases), `120,225` bit-exact `uint64` `ldexp` cases (`0` bit mismatches), monotone bilateral Ruiz equilibration, and 73-decade Riemannian unit-sphere pullback (`1.57e-8` tangency).
+  2. **Gosset `E8` `H8` Outer-Shell Dead-Zone Theorem & `E8-MultiShell`**: Proves `225/240` (`93.75%`) minimal `E8` root rays can never enter `H8` at any radius; 0-ULP 2-bit dyadic shells `{0.50, 0.8125, 1.125, 1.625}` + `0x00` cover `240/240` cones and lift SQNR by `+0.77` to `+2.54 dB`.
+  3. **Rational `C^1` Ternary Surrogate (`C^5(R)`)**: Sharp Lipschitz bound `L_tau = (2^(4/3)/3)*tau^(-2/3)` with `0` binary64 overflows across `[2^-149, FLT_MAX]`.
+  4. **Symplectic Cayley-Woodbury Flows**: `det >= 1`, exact `SO(D)`, `43.6x` speedup vs. dense at `D=256, r=16`, and `3.49e-7` reversal across `128` stacked layers in `O(1)` activation memory.
+  5. **Behrens-Scharf Ridge Convexity & Blind Branch C**: One-line convexity proof of mode-wise noise bound `<= 1/sin(theta_min)` and uniform AM-GM ceiling with exact target invariance `P_{BS,lambda} U_S = U_S` for all `lambda >= 0`, plus `||P_C||_2 = 1`.
+  6. **Tsallis-1.5 Simplex & Fenchel-Young (`2.22e-16`), `GF(2)` CRC32 (`58.0x` at 16 MiB), and Zero-Gaussian Frames / Noble-8 QMC**: Exposes `alpha_3 = 2*alpha_0 - 1` (`224/256` empty 2D bins) and proves its `sqrt(7)-2` Besicovitch fix (`0/256` empty bins).
+
 ## 3. Unified Dashboard & Interactive Physical Scar Lab on `byte-od.github.io`
 1. **Unified Research Dashboard (`/painel/` & `/#painel`)**: Interactive 4-tab dossier (All 25 Benchmarks, Plain-Language Guide, Full Technical Roadmap, 5-Paper Series & Paper 1 Figures).
 2. **Physical Scar Lab (`#physical-scar-lab`)**: Client-side TypeScript scientific compression workbench on verbatim observational slices.
@@ -48,8 +60,9 @@ All active core algorithms reside in `native/` (`C11/SIMD`, `Apple Metal Zero-Co
 ## 4. Author & Canonical Links
 - Author: Julio Cesar da Costa Reis Filho (Independent Researcher / Byte-OD)
 - ORCID: https://orcid.org/0009-0002-0030-5296
-- Paper 1 Zenodo DOI (v4.0.0): https://doi.org/10.5281/zenodo.25297999
+- Paper 0 Zenodo DOI (v1.0.0): https://doi.org/10.5281/zenodo.25334547
 - Paper 0.1 Zenodo DOI (v1.0.0): https://doi.org/10.5281/zenodo.25308166
+- Paper 1 Zenodo DOI (v4.0.0): https://doi.org/10.5281/zenodo.25297999
 - Unified Research Dashboard: https://byte-od.github.io/painel/
 - GitHub (Scar-Cache / MoS): https://github.com/byte-od/mixture-of-scars
 - Historical AI/MoS Preprints (v1–v5): https://doi.org/10.5281/zenodo.24172784

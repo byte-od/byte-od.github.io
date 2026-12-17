@@ -218,28 +218,34 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
         type: 'output',
         text: isPt
           ? `[PUBLICAÇÕES CIENTÍFICAS ZENODO & SÉRIE DE 5 PAPERS]
-  Paper 1 (Publicado · 16/dez/2026 · v4.0.0):
-    DOI: 10.5281/zenodo.25297999 (https://doi.org/10.5281/zenodo.25297999)
-    Escopo: ScarCodec v7.1.0 nativo C11/Metal/CUDA em 25 arquivos públicos de física (commit eb455b7)
+  Paper 0 (Publicado · 17/dez/2026 · v1.0.0):
+    DOI: 10.5281/zenodo.25334547 (https://doi.org/10.5281/zenodo.25334547)
+    Escopo: Operadores numéricos unificados em C11 (8 teoremas, 2^E 0-ULP, Zona Morta H8 225/240 + E8-MultiShell, Cayley-Woodbury 43,6x, Behrens-Scharf, Tsallis-1.5, CRC32 GF(2) 58,0x, Noble-8 √7-2, commit 9c35b04)
   Paper 0.1 (Publicado · 16/dez/2026 · v1.0.0):
     DOI: 10.5281/zenodo.25308166 (https://doi.org/10.5281/zenodo.25308166)
     Escopo: Motor nativo C11 de streaming contínuo RAM O(1) (72,1 KiB, ΔRSS=0 B em T=10^7, 402,6 MiB/s, 7/12 AUROC, .uscar v2 mmap, commit 0a12018)
+  Paper 1 (Publicado · 16/dez/2026 · v4.0.0):
+    DOI: 10.5281/zenodo.25297999 (https://doi.org/10.5281/zenodo.25297999)
+    Escopo: ScarCodec v7.1.0 nativo C11/Metal/CUDA em 25 arquivos públicos de física (commit eb455b7)
   Preprints Históricos de IA / MoS (v1.0 – v5.0):
     DOI: 10.5281/zenodo.24172784 (https://doi.org/10.5281/zenodo.24172784)
   Próximos na Série (paper_latex/PAPER_ROADMAP.md):
-    Paper 0 (Matemática — em andamento) · Paper 2 (IA Pós-Backprop) · Paper 3 (Cibersegurança)
+    Paper 2 (IA Pós-Backprop MoS + Titan 80GB) · Paper 3 (Cibersegurança Fail-Closed)
   ORCID do Autor:     0009-0002-0030-5296`
           : `[ZENODO SCIENTIFIC RELEASES & 5-PAPER SERIES]
-  Paper 1 (Published · Dec 16, 2026 · v4.0.0):
-    DOI: 10.5281/zenodo.25297999 (https://doi.org/10.5281/zenodo.25297999)
-    Scope: Native C11/Metal/CUDA ScarCodec v7.1.0 across 25 public physical archives (commit eb455b7)
+  Paper 0 (Published · Dec 17, 2026 · v1.0.0):
+    DOI: 10.5281/zenodo.25334547 (https://doi.org/10.5281/zenodo.25334547)
+    Scope: Unified C11 finite-precision operators (8 theorems, 2^E 0-ULP, H8 225/240 Dead-Zone + E8-MultiShell, Cayley-Woodbury 43.6x, Behrens-Scharf, Tsallis-1.5, GF(2) CRC32 58.0x, Noble-8 √7-2, commit 9c35b04)
   Paper 0.1 (Published · Dec 16, 2026 · v1.0.0):
     DOI: 10.5281/zenodo.25308166 (https://doi.org/10.5281/zenodo.25308166)
     Scope: Native C11 Constant-RAM O(1) streaming engine (72.1 KiB, ΔRSS=0 B at T=10^7, 402.6 MiB/s, 7/12 AD AUROC, .uscar v2 mmap, commit 0a12018)
+  Paper 1 (Published · Dec 16, 2026 · v4.0.0):
+    DOI: 10.5281/zenodo.25297999 (https://doi.org/10.5281/zenodo.25297999)
+    Scope: Native C11/Metal/CUDA ScarCodec v7.1.0 across 25 public physical archives (commit eb455b7)
   Historical AI / MoS Preprints (v1.0 – v5.0):
     DOI: 10.5281/zenodo.24172784 (https://doi.org/10.5281/zenodo.24172784)
   Upcoming Series (paper_latex/PAPER_ROADMAP.md):
-    Paper 0 (Mathematics — in progress) · Paper 2 (Post-Backprop AI) · Paper 3 (Cybersecurity)
+    Paper 2 (Post-Backprop AI MoS + Titan 80GB) · Paper 3 (Fail-Closed Cybersecurity)
   Author ORCID:       0009-0002-0030-5296`,
       });
     } else if (lower === 'projects' || lower === 'projetos') {

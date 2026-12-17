@@ -1,16 +1,19 @@
 # Julio Cesar da Costa Reis Filho (Byte-OD) — Scar-Cache, ScarCodec v7.1.0 & SCache O(1)
 > Official machine-readable specification (llms.txt) for AI agents, researchers, and answer engines.
-> Updated: December 2026 | Paper 1 DOI: 10.5281/zenodo.25297999 | Paper 0.1 DOI: 10.5281/zenodo.25308166 | ORCID: 0009-0002-0030-5296 | Contact: reisfilho1116@gmail.com
+> Updated: December 2026 | Paper 0 DOI: 10.5281/zenodo.25334547 | Paper 0.1 DOI: 10.5281/zenodo.25308166 | Paper 1 DOI: 10.5281/zenodo.25297999 | ORCID: 0009-0002-0030-5296 | Contact: reisfilho1116@gmail.com
 
 ---
 author: Julio Cesar da Costa Reis Filho (Independent Researcher / Byte-OD)
 orcid: https://orcid.org/0009-0002-0030-5296
-paper1_zenodo_doi: https://doi.org/10.5281/zenodo.25297999
+paper0_zenodo_doi: https://doi.org/10.5281/zenodo.25334547
 paper0_1_zenodo_doi: https://doi.org/10.5281/zenodo.25308166
+paper1_zenodo_doi: https://doi.org/10.5281/zenodo.25297999
 historical_mos_doi: https://doi.org/10.5281/zenodo.24172784
 mos_repository: https://github.com/byte-od/mixture-of-scars
-reproducibility_commit_paper1: eb455b7
+code_license: Apache-2.0
+reproducibility_commit_paper0: 9c35b04
 reproducibility_commit_paper0_1: 0a12018
+reproducibility_commit_paper1: eb455b7
 aura_repository: https://github.com/byte-od/system_one
 portfolio_url: https://byte-od.github.io/
 dashboard_url: https://byte-od.github.io/painel/
@@ -41,14 +44,21 @@ Scar-Cache is a self-contained, zero-third-party-dependency native C11/SIMD, App
   - Tier-1 (`29.9 KiB`, `M=12`) -> Tier-2 `.uscar v2` (`1.45 MiB`) spillover: `18/18` verified-evicted orthogonal faults recovered from `0.0000` (RAM-only vacuum abstention) to `1.0000`.
   - Highest strictly causal anomaly detection AUROC on **`7/12`** labeled streams in `14.1–48.1 KiB` (vs. `0.63–1.65 MiB` Isolation Forests), leading 50%-masked partial-cue recall on 64-ch EEG (`0.9598`), Noto (`0.9954`), SMD `m2_1` (`0.9447`), and NAB `ec2_24ae8d` (`0.9607`), plus exact 400-decade `2^E` equivariance (`10^-300` to `10^100`) and RAM `0x00` wipe in `0.102–0.953 ms` median (`F_FULLFSYNC` `2.72–4.12 ms`).
 
-### 3. Five-Paper Publication Series Roadmap
-- **Paper 0 (In Progress)**: Unified Mathematical Foundations (Gosset `E8`, `D4 VQ4`, bilateral `2^E` Sterbenz-Dekker splitting, Behrens-Scharf oblique projection, Cayley-Woodbury symplectic flow, `Tsallis-1.5` simplex).
+### 3. Paper 0 (Published Zenodo v1.0.0) — Unified Numerical Operators for Finite-Precision Geometry
+- **Publication**: *"Unified Numerical Operators for Finite-Precision Geometry: Exact 2^E Equilibration, Gosset E8 Multi-Shell Quantization, Symplectic Cayley-Woodbury Flows, Oblique Projectors, and Sparse Tsallis-1.5 Simplices"* — Zenodo Version v1.0.0, December 17, 2026, **DOI `10.5281/zenodo.25334547`**, single-commit reproducibility at `9c35b04` (`paper_latex/paper0_unified_mathematics/reproducibility/`; discoveries from Theorems 2 & 8 integrated into `native/` in commit `f5e5f0f`).
+- **8 Formal Theorems & Verified C11 Suites**:
+  - Two-step `2^E` equilibration (`0 ULP` across 277 binary32 exponent bins) + bit-exact `uint64` `ldexp` (`120,225` cases, `0` bit mismatches) + 73-decade Riemannian pullback.
+  - Algebraic **H8 Outer-Shell Dead-Zone Theorem** (`225/240` minimal `E8` rays unreachable by `H8` at any radius) + 0-ULP 2-bit dyadic `E8-MultiShell` (`240/240` cones, `+0.77` to `+2.54 dB` SQNR); `C^5` rational ternary surrogate (`L_tau = (2^(4/3)/3)*tau^(-2/3)`).
+  - Symplectic Cayley-Woodbury Schur reduction (`43.6x` faster at `D=256, r=16`, `3.49e-7` reversal across `128` layers in `O(1)` memory); ridge-convex Behrens-Scharf bound & blind Branch C (`||P_C||_2 = 1`); exact Tsallis-1.5 Fenchel-Young (`2.22e-16`); `GF(2)` incremental CRC32 (`58.0x` faster at 16 MiB); and zero-Gaussian harmonic frames + Noble-8 QMC 2D audit (`alpha_3 = 2*alpha_0 - 1` -> exact `sqrt(7)-2` Besicovitch fix).
+
+### 4. Five-Paper Publication Series Roadmap
+- **Paper 0 (Published — `10.5281/zenodo.25334547`)**: Unified Numerical Operators for Finite-Precision Geometry (8 theorems, closed-form proofs, single-command C11 verification suite).
 - **Paper 0.1 (Published — `10.5281/zenodo.25308166`)**: Constant-RAM `O(1)` Continuous Streaming Memory (`ScarPhysicalSCacheO1`, `.uscar v2` `mmap`, `delta_bytes = 0`).
 - **Paper 1 (Published — `10.5281/zenodo.25297999`)**: Scientific Physical Array Compression (`ScarCodec v7.1.0`, 25 public archives, 1992–2026).
 - **Paper 2 (Planned)**: Sovereign Post-Backprop AI Architecture (`Mixture of Scars`, `UVV(8,16)`, reversible Cayley-Woodbury, `Riemannian Muon`, `.sfield.scar v9`).
 - **Paper 3 (Planned)**: High-Speed Streaming Cybersecurity & Epistemic Anomaly Detection via `SCache O(1)` + `.uscar v2`.
 
-### 3. Mixture of Scars (MoS), SCache O(1) & Physical Scar Lab
+### 5. Mixture of Scars (MoS), SCache O(1) & Physical Scar Lab
 - **72.7B Single-GPU Execution**: Streams all 80 layers of `Qwen2.5-72B` on a single 16 GB GPU with peak VRAM `<= 2.40 GB`; constant `SCache O(1)` replaces linear `O(T)` KV Cache with `delta_bytes = 0`.
 - **Physical Scar Lab (`#physical-scar-lab`)**: Interactive client-side scientific compression workbench executing Gosset `E8` (`1.0 bpw`), `VQ4-Scar` (`2.0 bpw`), and `L_inf` Dekker splitting live on observational slices.
 - **PointScarFlow v1.0**: `11.85M`-parameter (`3.87 MiB`) continuous 3D Optimal-Transport Rectified Flow (`12` WGSL shaders, `86.45 ms` on Apple M2).
@@ -57,8 +67,9 @@ Scar-Cache is a self-contained, zero-third-party-dependency native C11/SIMD, App
 ## Contact & Canonical Links
 - Author: Julio Cesar da Costa Reis Filho (Independent Researcher / Byte-OD)
 - ORCID: https://orcid.org/0009-0002-0030-5296
-- Paper 1 Zenodo DOI (v4.0.0): https://doi.org/10.5281/zenodo.25297999
+- Paper 0 Zenodo DOI (v1.0.0): https://doi.org/10.5281/zenodo.25334547
 - Paper 0.1 Zenodo DOI (v1.0.0): https://doi.org/10.5281/zenodo.25308166
+- Paper 1 Zenodo DOI (v4.0.0): https://doi.org/10.5281/zenodo.25297999
 - Unified Research Dashboard: https://byte-od.github.io/painel/
 - Canonical Repository: https://github.com/byte-od/mixture-of-scars
 - Historical AI/MoS Preprints (v1–v5): https://doi.org/10.5281/zenodo.24172784

@@ -4,10 +4,14 @@
   "url": "https://byte-od.github.io/",
   "dashboard_url": "https://byte-od.github.io/painel/",
   "zenodo_doi": "https://doi.org/10.5281/zenodo.25297999",
+  "paper0_zenodo_doi": "https://doi.org/10.5281/zenodo.25334547",
+  "paper0_1_zenodo_doi": "https://doi.org/10.5281/zenodo.25308166",
+  "paper1_zenodo_doi": "https://doi.org/10.5281/zenodo.25297999",
   "historical_mos_doi": "https://doi.org/10.5281/zenodo.24172784",
+  "code_license": "Apache-2.0",
   "orcid": "https://orcid.org/0009-0002-0030-5296",
   "reproducibility_commit": "eb455b7",
-  "description": "Independent research by Julio Cesar da Costa Reis Filho (Byte-OD): self-contained zero-dependency C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library (Scar-Cache / ScarCodec v7.1.0, Paper 1 Zenodo DOI 10.5281/zenodo.25297999 across 25 SHA-256 public physical archives), constant-memory Associative SCache O(1), Mixture of Scars (MoS), PointScarFlow v1.0, and AURA / System One.",
+  "description": "Independent research by Julio Cesar da Costa Reis Filho (Byte-OD): self-contained zero-dependency Apache-2.0 C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library — Paper 0 Unified Mathematical Operators (DOI 10.5281/zenodo.25334547), Paper 0.1 Constant-RAM O(1) Streaming Memory (DOI 10.5281/zenodo.25308166), and Paper 1 Scientific ScarCodec v7.1.0 (DOI 10.5281/zenodo.25297999 across 25 SHA-256 public physical archives), Mixture of Scars (MoS), PointScarFlow v1.0, and AURA / System One.",
   "author": {
     "name": "Julio Cesar da Costa Reis Filho",
     "alias": "Byte-OD",
@@ -20,9 +24,9 @@
   "sections": [
     {
       "id": "painel",
-      "title": "Unified Research Dashboard v7.1.0, Paper 1 & 5-Paper Roadmap (/painel/)",
+      "title": "Unified Research Dashboard v7.1.0, Papers 0 / 0.1 / 1 & 5-Paper Roadmap (/painel/)",
       "url": "https://byte-od.github.io/painel/",
-      "summary": "Consolidated interactive dashboard presenting all 25 SHA-256 public physical archives (82.85 MB, 1992-2026: 16 Classic v2 + 9 Modern Era v3 including JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a/GWTC-3, EarthScope 2024 Noto), Paper 1 published on Zenodo (v4.0.0, DOI 10.5281/zenodo.25297999, commit eb455b7), 47,214/0-failure verification gate, Scope & Limitations, and the 5-paper publication roadmap."
+      "summary": "Consolidated interactive dashboard presenting Paper 0 (DOI 10.5281/zenodo.25334547, 8 unified C11 theorems), Paper 0.1 (DOI 10.5281/zenodo.25308166, 72.1 KiB Constant-RAM O(1) streaming across 14 public streams & T=10^7), Paper 1 (DOI 10.5281/zenodo.25297999, 25 SHA-256 public physical archives, 82.85 MB, 1992-2026), 47,214/0-failure verification gate, Scope & Limitations, and the 5-paper publication roadmap."
     },
     {
       "id": "physical-scar-lab",

@@ -80,12 +80,12 @@ export default function App() {
             </span>
             <span aria-hidden="true">·</span>
             <a
-              href="https://doi.org/10.5281/zenodo.25297999"
+              href="https://doi.org/10.5281/zenodo.25334547"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#38bdf8] hover:underline"
+              className="text-violet-400 hover:underline"
             >
-              Paper 1 DOI 10.5281/zenodo.25297999
+              Paper 0 DOI 10.5281/zenodo.25334547
             </a>
             <span aria-hidden="true">·</span>
             <a
@@ -95,6 +95,15 @@ export default function App() {
               className="text-emerald-400 hover:underline"
             >
               Paper 0.1 DOI 10.5281/zenodo.25308166
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://doi.org/10.5281/zenodo.25297999"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#38bdf8] hover:underline"
+            >
+              Paper 1 DOI 10.5281/zenodo.25297999
             </a>
             <span aria-hidden="true">·</span>
             <a
@@ -198,13 +207,13 @@ export default function App() {
             </a>
 
             <a
-              href="https://doi.org/10.5281/zenodo.25297999"
+              href="https://doi.org/10.5281/zenodo.25334547"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-[#38bdf8] text-xs font-mono font-bold rounded-lg border border-[#38bdf8]/40 hover:border-[#38bdf8] transition-all flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-violet-400 text-xs font-mono font-bold rounded-lg border border-violet-400/40 hover:border-violet-400 transition-all flex items-center gap-2 cursor-pointer"
             >
               <FileText className="w-4 h-4" />
-              <span>Paper 1 · Zenodo DOI</span>
+              <span>Paper 0 · Zenodo DOI</span>
             </a>
 
             <a
@@ -215,6 +224,16 @@ export default function App() {
             >
               <FileText className="w-4 h-4" />
               <span>Paper 0.1 · Zenodo DOI</span>
+            </a>
+
+            <a
+              href="https://doi.org/10.5281/zenodo.25297999"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-[#38bdf8] text-xs font-mono font-bold rounded-lg border border-[#38bdf8]/40 hover:border-[#38bdf8] transition-all flex items-center gap-2 cursor-pointer"
+            >
+              <FileText className="w-4 h-4" />
+              <span>Paper 1 · Zenodo DOI</span>
             </a>
 
             <a
@@ -497,8 +516,8 @@ export default function App() {
             </h2>
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
               {lang === 'pt'
-                ? 'Pesquisador independente (Byte-OD) e criador da arquitetura nativa ScarCodec v7.1.0 (C11/SIMD, Apple Metal Zero-Copy, NVIDIA CUDA), SCache Associativo O(1) (Δbytes = 0), Mixture of Scars (MoS), PointScarFlow 3D e AURA / System One. Paper 1 (DOI 10.5281/zenodo.25297999) e Paper 0.1 (DOI 10.5281/zenodo.25308166) publicados no Zenodo (ORCID 0009-0002-0030-5296). Aberto a testes em dados reais de observatórios, clima, sismologia, telemetria, HPC e colaborações de P&D.'
-                : 'Independent researcher (Byte-OD) and creator of native ScarCodec v7.1.0 (C11/SIMD, Apple Metal Zero-Copy, NVIDIA CUDA), constant-memory O(1) SCache (Δbytes = 0), Mixture of Scars (MoS), PointScarFlow 3D, and AURA / System One. Paper 1 (DOI 10.5281/zenodo.25297999) and Paper 0.1 (DOI 10.5281/zenodo.25308166) published on Zenodo (ORCID 0009-0002-0030-5296). Open to real-world data testing (observatories, climate, seismology, telemetry, HPC) and R&D collaborations.'}
+                ? 'Pesquisador independente (Byte-OD) e criador da arquitetura nativa ScarCodec v7.1.0 (C11/SIMD, Apple Metal Zero-Copy, NVIDIA CUDA), SCache Associativo O(1) (Δbytes = 0), Mixture of Scars (MoS), PointScarFlow 3D e AURA / System One. Paper 0 (DOI 10.5281/zenodo.25334547), Paper 0.1 (DOI 10.5281/zenodo.25308166) e Paper 1 (DOI 10.5281/zenodo.25297999) publicados no Zenodo (ORCID 0009-0002-0030-5296). Aberto a testes em dados reais de observatórios, clima, sismologia, telemetria, HPC e colaborações de P&D.'
+                : 'Independent researcher (Byte-OD) and creator of native ScarCodec v7.1.0 (C11/SIMD, Apple Metal Zero-Copy, NVIDIA CUDA), constant-memory O(1) SCache (Δbytes = 0), Mixture of Scars (MoS), PointScarFlow 3D, and AURA / System One. Paper 0 (DOI 10.5281/zenodo.25334547), Paper 0.1 (DOI 10.5281/zenodo.25308166), and Paper 1 (DOI 10.5281/zenodo.25297999) published on Zenodo (ORCID 0009-0002-0030-5296). Open to real-world data testing (observatories, climate, seismology, telemetry, HPC) and R&D collaborations.'}
             </p>
 
             <ContactPromptConsole
@@ -575,12 +594,12 @@ export default function App() {
               {lang === 'pt' ? 'Painel v7.1' : 'Dashboard v7.1'}
             </a>
             <a
-              href="https://doi.org/10.5281/zenodo.25297999"
+              href="https://doi.org/10.5281/zenodo.25334547"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#38bdf8] transition-colors"
+              className="hover:text-violet-400 transition-colors"
             >
-              Paper 1 DOI
+              Paper 0 DOI
             </a>
             <a
               href="https://doi.org/10.5281/zenodo.25308166"
@@ -589,6 +608,14 @@ export default function App() {
               className="hover:text-emerald-400 transition-colors"
             >
               Paper 0.1 DOI
+            </a>
+            <a
+              href="https://doi.org/10.5281/zenodo.25297999"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#38bdf8] transition-colors"
+            >
+              Paper 1 DOI
             </a>
             <a
               href="https://orcid.org/0009-0002-0030-5296"
