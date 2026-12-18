@@ -46,6 +46,16 @@ export const ContactPromptConsole: React.FC<ContactPromptConsoleProps> = ({
           ? 'Olá Julio, acompanhamos o ecossistema nativo em C11/SIMD, Apple Metal e NVIDIA CUDA (ScarCodec, SCache O(1) e MoS) e gostaríamos de conversar sobre pesquisa aplicada ou arquitetura de sistemas.'
           : 'Hi Julio, we explored your native C11/SIMD, Apple Metal, and NVIDIA CUDA ecosystem (ScarCodec, O(1) SCache, and MoS) and would like to discuss applied R&D or a principal systems architecture opportunity.',
     },
+    {
+      label:
+        lang === 'pt'
+          ? '💼 Licenciamento Comercial / PoC Paga / Patrocínio de P&D'
+          : '💼 Commercial Licensing / Paid PoC / R&D Sponsorship',
+      text:
+        lang === 'pt'
+          ? 'Olá Julio, temos interesse em discutir licenciamento comercial Byte-OD (conectores industriais/regulados, RTOS/FPGA, SLA), uma PoC paga em nossos dados ou patrocínio corporativo de P&D para o ecossistema ScarCodec / SCache O(1).'
+          : 'Hello Julio, we would like to discuss Byte-OD commercial licensing (industrial/regulated connectors, RTOS/FPGA, SLA), a paid PoC on our datasets, or corporate R&D sponsorship for the ScarCodec / O(1) SCache ecosystem.',
+    },
   ];
 
   const handleSelectPreset = (text: string) => {
