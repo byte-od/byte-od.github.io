@@ -170,7 +170,7 @@ export default function App() {
               </div>
               <div className="text-xs text-zinc-400 mt-1">
                 {lang === 'pt'
-                  ? 'Sangramento NOAA v2.1 (vs. 40,0 °C ZFP fixed-rate) · 100% NaN 2D'
+                  ? 'Sangramento NOAA v2.1 (vs. 40,0 °C ZFP taxa fixa) · 100% NaN 2D'
                   : 'NOAA v2.1 Land Bleed (vs. 40.0 °C ZFP fixed-rate) · 100% 2D NaN'}
               </div>
             </div>
@@ -307,14 +307,14 @@ export default function App() {
 
                 <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                   {lang === 'pt'
-                    ? 'Menor RMSE que ZFP 1.0.1 fixed-rate (O(1)) em 8/8 arquivos modernos (1,40×–4,33×) e 7/8 clássicos, 54,6× menos erro de pico no NASA JWST MIRI 2D e 82,1× menos no SRG/eROSITA DR1 (157,2× em E8), 100% dos NaNs preservados em 4/4 FITS 2D onde o SPERR 0.8.5 aborta com SIGABRT em 5/5 arquivos, pré-condicionamento Behrens–Scharf no LIGO e SCache O(1) com apagamento 0x00 em 49 µs — com seção dedicada Scope & Limitations mostrando onde SZ3, SPERR e ZFP fixed-accuracy vencem.'
+                    ? 'Menor RMSE que ZFP 1.0.1 (taxa fixa, O(1)) em 8/8 arquivos modernos (1,40×–4,33×) e 7/8 clássicos, 54,6× menos erro de pico no NASA JWST MIRI 2D e 82,1× menos no SRG/eROSITA DR1 (157,2× em E8), 100% dos NaNs preservados em 4/4 FITS 2D onde o SPERR 0.8.5 aborta com SIGABRT em 5/5 arquivos, pré-condicionamento Behrens–Scharf no LIGO e SCache O(1) com apagamento 0x00 em 49 µs — com seção dedicada de Escopo e Limitações mostrando onde SZ3, SPERR e ZFP em precisão fixa vencem.'
                     : 'Lower RMSE than ZFP 1.0.1 fixed-rate (O(1)) on 8/8 Modern v3 (1.40×–4.33×) and 7/8 Classic v2 archives, 54.6× lower PSF peak error on NASA JWST MIRI 2D and 82.1× lower on SRG/eROSITA DR1 (157.2× in E8), 100% raw 2D FITS NaN preservation on 4/4 files where SPERR 0.8.5 aborts with SIGABRT on 5/5 raw-NaN archives, Behrens–Scharf LIGO conditioning, and O(1) SCache with 49 µs RAM 0x00 erasure — paired with an explicit Scope & Limitations section detailing where SZ3, SPERR, and ZFP fixed-accuracy remain superior.'}
                 </p>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                   <div className="p-2.5 rounded-lg bg-zinc-900/80 border border-zinc-800">
                     <span className="text-[10px] font-mono text-zinc-500 block">
-                      {lang === 'pt' ? 'Pico JWST / eROSITA (vs. ZFP fixed-rate)' : 'JWST / eROSITA Peak (vs. ZFP fixed-rate)'}
+                      {lang === 'pt' ? 'Pico JWST / eROSITA (vs. ZFP taxa fixa)' : 'JWST / eROSITA Peak (vs. ZFP fixed-rate)'}
                     </span>
                     <span className="text-xs sm:text-sm font-mono font-bold text-[#adff2f]">
                       {lang === 'pt' ? '54,6× / 82,1× menor' : '54.6× / 82.1× lower'}
@@ -339,7 +339,7 @@ export default function App() {
                       {lang === 'pt' ? 'Apple M2 Metal ZC (2D E8)' : 'Apple M2 Metal ZC (2D E8)'}
                     </span>
                     <span className="text-xs sm:text-sm font-mono font-bold text-[#c4b5fd]">
-                      {lang === 'pt' ? '521 MB/s Enc · 5,25 GB/s Dec' : '521 MB/s Enc · 5.25 GB/s Dec'}
+                      {lang === 'pt' ? '521 MB/s Cod. · 5,25 GB/s Dec.' : '521 MB/s Enc · 5.25 GB/s Dec'}
                     </span>
                   </div>
                 </div>

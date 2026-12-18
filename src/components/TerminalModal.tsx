@@ -117,13 +117,13 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
         text: isPt
           ? `[SCARCODEC v7.1.0 — PAPER 1 PUBLICADO (ZENODO v4.0.0 · DOI 10.5281/zenodo.25297999)]
   Stack Nativa:       C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA (0 dependências externas)
-  Corpus Auditado:    25 arquivos públicos SHA-256 (82,85 MB, 1992–2026: 16 Classic v2 + 9 Modern v3)
+  Corpus Auditado:    25 arquivos públicos SHA-256 (82,85 MB, 1992–2026: 16 Clássicos v2 + 9 Modernos v3)
   Busca O(1) mmap:    0,334 µs (eROSITA E8, CPU 1T) · 0,378 µs (Spitzer E8) · 100% NaN 2D preservado
-  vs ZFP fixed-rate:  Menor RMSE em 7/8 Classic v2 e 8/8 Modern v3 (54,6× menor pico JWST; 82,1×/157,2× eROSITA)
-  Máscara / Vazamento: 0,000000 °C em NOAA v2.1 (vs. 40,0 °C ZFP fixed-rate) · SPERR aborta (SIGABRT) em 5/5 NaN bruto
-  Vazão GPU:          141,9 GB/s H100 (2D E8 decode kernel L2-hot) · 44,3 GB/s L4 (3D) · 521 MB/s Enc / 5,25 GB/s Dec (M2)
+  vs ZFP taxa fixa:   Menor RMSE em 7/8 Clássicos v2 e 8/8 Modernos v3 (54,6× menor pico JWST; 82,1×/157,2× eROSITA)
+  Máscara / Vazamento: 0,000000 °C em NOAA v2.1 (vs. 40,0 °C ZFP taxa fixa) · SPERR aborta (SIGABRT) em 5/5 NaN bruto
+  Vazão GPU:          141,9 GB/s H100 (decodificação 2D E8 kernel L2-hot) · 44,3 GB/s L4 (3D) · 521 MB/s Cod. / 5,25 GB/s Dec. (M2)
   Sismologia & LIGO:  Noto 2024 STA/LTA cos = 0,99809 (1º lugar) · LIGO O4a 6,23× menor erro float64 · Behrens–Scharf
-  Limites Honestos:   SZ3/SPERR vencem em RMSE global/strict-L_∞ de campos suaves; ZFP fixed-accuracy e C-Blosc2 têm escopos próprios
+  Limites Honestos:   SZ3/SPERR vencem em RMSE global/strict-L_∞ de campos suaves; ZFP (precisão fixa) e C-Blosc2 têm escopos próprios
   Reprodutibilidade:  Commit eb455b7 · 47.214 asserções nativas / 0 falhas`
           : `[SCARCODEC v7.1.0 — PAPER 1 PUBLISHED (ZENODO v4.0.0 · DOI 10.5281/zenodo.25297999)]
   Native Stack:       C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA (0 third-party dependencies)
@@ -173,7 +173,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
           ? `[SCARNATIVE-LM v6.0 — ARQUITETURA TABULA RASA]
   Pré-treino:         100% do zero (passo t = 0, zero nn.Linear) em NVIDIA A100 via Chunkwise WY (12,63×)
   Operador Linear:    Shared-Stage D4-LUT256 VQ4-STE + Especialistas MoS Direcionais ReLU INT4
-  Choque PTQ:         0,000000 KL no empacotamento binário · PPL held-out 1,395 vs. 1,583 Dense FP16
+  Choque PTQ:         0,000000 KL no empacotamento binário · PPL held-out 1,395 vs. 1,583 FP16 Denso
   Cartuchos:          mos-digest Zero-SGD em páginas 4 KB HTTP 206 + Procrustes R_lang (PT/EN/ES/FR) + <abstain>
   Paridade WebGPU:    26 compute shaders WGSL 1.0 (cos > 0,99999)`
           : `[SCARNATIVE-LM v6.0 — TABULA RASA FOUNDATION ARCHITECTURE]

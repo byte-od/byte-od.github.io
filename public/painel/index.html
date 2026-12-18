@@ -483,18 +483,8 @@
       </div>
     </header>
 
-    <!-- Notice for EN visitors on PT-authored dossier tables (Tabs 1-3) -->
-    <div id="enDossierNotice" class="hidden rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
-      <span>
-        <strong class="text-[var(--chart-2)]">Language Note:</strong> Detailed audit rows in Tabs 1&ndash;3 are synced verbatim from the repository&rsquo;s Portuguese engineering dossier. Complete English scientific preprints are published on Zenodo (Paper 0 <a href="https://doi.org/10.5281/zenodo.25334547" target="_blank" rel="noopener noreferrer" class="text-[var(--primary)] font-semibold">10.5281/zenodo.25334547</a> &middot; Paper 0.1 <a href="https://doi.org/10.5281/zenodo.25308166" target="_blank" rel="noopener noreferrer" class="text-[var(--success)] font-semibold">10.5281/zenodo.25308166</a> &middot; Paper 1 <a href="https://doi.org/10.5281/zenodo.25297999" target="_blank" rel="noopener noreferrer" class="text-[var(--chart-2)] font-semibold">10.5281/zenodo.25297999</a>), and <strong>Tab 4 (5-Paper Series &amp; Figures)</strong> is fully available in English.
-      </span>
-      <button id="enJumpPapersBtn" type="button" class="text-xs font-mono font-semibold text-[var(--primary)] cursor-pointer hover:opacity-85 shrink-0">
-        Open Tab 4 (English) &rarr;
-      </button>
-    </div>
-
     <!-- Primary Tabs (oculto em ?embed=1 porque o portfólio renderiza a barra sincronizada acima) -->
-    <nav class="embed-hide-chrome flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist" aria-label="Se&ccedil;&otilde;es do consolidado">
+    <nav id="primaryTabsNav" class="embed-hide-chrome flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist" aria-label="Se&ccedil;&otilde;es do consolidado">
       <button id="tab-consolidado" type="button" role="tab" aria-selected="true" aria-controls="panel-consolidado" data-tab="consolidado"
         class="tab-btn tab-active text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg border border-[var(--border)] cursor-pointer transition">
         <span id="tabLbl1">1. Tabela Consolidada &amp; Benchmarks</span> (<span id="benchTabCount">15</span>)
@@ -575,8 +565,9 @@
       </p>
     </section>
 
-    <!-- TAB 2: LAYPERSON GUIDE -->
+    <!-- TAB 2: LAYPERSON GUIDE (100% Bilingual PT & EN) -->
     <section id="panel-guia" role="tabpanel" aria-labelledby="tab-guia" class="hidden space-y-4">
+      <div id="guiaPt" class="space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
           <div class="flex items-center gap-2">
@@ -668,6 +659,103 @@
           <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1">
             <div class="font-bold text-sm text-[var(--foreground)]">Erro Médio (<code>RMSE</code>)</div>
             <p class="text-[var(--muted-foreground)]">Mede o quão próximo o dado descomprimido ficou do original. Quanto menor o número, mais fiel foi a reconstrução.</p>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div id="guiaEn" class="hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-win">Where ScarCodec &amp; SCache Excel Today</span>
+            </div>
+            <h2 class="text-base font-bold">When should you choose this architecture?</h2>
+            <ul class="space-y-2.5 text-sm text-[var(--foreground)]">
+              <li class="flex gap-2">
+                <span class="font-bold text-[var(--success)]">1.</span>
+                <span><strong>Instant row-strip or GPU batch reads without decompressing the entire file:</strong> reading 64 random floats on CPU (1 thread) takes <strong>0.334 &micro;s</strong> (eROSITA E8) and <strong>0.378&ndash;0.430 &micro;s</strong> (Spitzer E8/VQ4 &mdash; up to <strong>25,785&times; faster</strong> than full <code>SPERR</code> at 11.08 ms and <strong>2.60&times;&ndash;3.31&times;</strong> faster than <code>libzfp</code> on 1&times;64 strips). On Apple Metal GPU, large batches shine (<strong>0.135&ndash;0.305 &micro;s/block</strong> in 4,096-block batches; 1 isolated block costs 210&ndash;326 &micro;s).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold text-[var(--success)]">2.</span>
+                <span><strong>Data with empty borders, masked continents, or missing pixels (<code>0.0</code> / <code>NaN</code>):</strong> boundary bleed is exact <strong>0.000000</strong> (vs. <strong>25&ndash;41 &deg;C</strong> for <code>ZFP fixed-rate</code> on NOAA v2 and <strong>40.0 &deg;C</strong> on NOAA v2.1), and it is the only O(1)-seekable lossy compressor tested that preserves <strong>100% of raw <code>NaN</code>s</strong> on modern telescopes (<strong>1,469</strong> on JWST MIRI, <strong>1,594,756</strong> on SRG/eROSITA DR1, and <strong>20,399</strong> on Bolocam &mdash; where <code>SPERR</code> aborts with <code>SIGABRT</code> and lossy <code>ZFP</code> erases 100%).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold text-[var(--success)]">3.</span>
+                <span><strong>Tables mixing giant and tiny signals together:</strong> on the controlled 18-decade stress bench (<code>1e-12</code> next to <code>1e+6</code>), ScarCodec holds <strong>1.53%</strong> error on the weak row while <code>SZ3</code> zeroes it out and <code>ZFP</code>/<code>SPERR</code> contaminate it by trillions-fold.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold text-[var(--success)]">4.</span>
+                <span><strong>Extreme interference pre-conditioning &amp; 40 Hz Seismology:</strong> on real <code>LIGO</code> after Behrens&ndash;Scharf (<code>GW150914</code>, <code>GWTC-3 GW200129</code> VQ4 <code>cos 0.780</code> H1 / <code>0.854</code> L1, and <code>O4a GW230529</code> NS&ndash;BH <code>0.703</code> L1, beating <code>ZFP fixed-rate</code> 6/6) + <code>40 Hz</code> seismology (<code>Noto 2024 Mw 7.5</code>: <strong>#1 overall</strong> STA/LTA profile <code>0.99809</code>, ahead of <code>SZ3</code> and <code>SPERR</code>, while <code>ZFP</code> misses the trigger by <code>-967</code> samples).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold text-[var(--success)]">5.</span>
+                <span><strong>Constant memory that never grows + surgical erasure:</strong> retains rare anomalies with <code>+0 extra bytes</code> (avoiding <code>FD</code> collapse on NASA Shuttle) and overwrites a single record with <code>0x00</code> + non-cryptographic <code>CRC32</code> integrity check in <strong>49.0 &micro;s</strong> (median of 25 runs, IQR 2.0 &micro;s) in mapped RAM.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-market">Scientific Candor</span>
+            </div>
+            <h2 class="text-base font-bold">Where do market leaders win today?</h2>
+            <ul class="space-y-2.5 text-sm text-[var(--foreground)]">
+              <li class="flex gap-2">
+                <span class="font-bold text-[var(--warning)]">1.</span>
+                <span><strong>Minimum full-array error &amp; cold archiving (<code>L<sub>&infin;</sub></code>):</strong> <code>SZ3</code> and <code>SPERR</code> achieve <strong>1.17&times;&ndash;145&times; lower</strong> full-array RMSE (1.40&times;&ndash;145&times; in VQ4) and produce <strong>4.7&times;&ndash;15.1&times; smaller</strong> files under strict error bounds when O(1) random access is not required.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold text-[var(--warning)]">2.</span>
+                <span><strong>CPU encode speed &amp; square <code>4&times;4</code> patches:</strong> ScarCodec is optimized for <em>write-once, read-many</em>; 1-thread CPU encode (<strong>5&ndash;33 MB/s</strong>) is <strong>18&times;&ndash;111&times; slower</strong> than <code>ZFP</code> (47&times;&ndash;170&times; at 8T vs 8T), and <code>libzfp</code> wins isolated square <code>4&times;4</code> (0.065&ndash;0.094 &micro;s) and <code>4&times;16</code> (0.249&ndash;0.361 &micro;s) patches.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold text-[var(--warning)]">3.</span>
+                <span><strong>100% lossless (<code>0-ULP</code>) &amp; smooth mask-free simulations:</strong> <code>C-Blosc2</code> (1.14&times;&ndash;2.11&times;) and <code>ZFP Reversible</code> lead continuous lossless (entropy-free <code>SZR6 v2 RAW_CHUNK</code> / <code>RAW_BYPASS</code> stays near ~1.00&times;), and <code>SZ3</code>/<code>SPERR</code>/<code>rFFT</code> dominate smooth mask-free PDEs (<code>2D Burgers</code>).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold text-[var(--warning)]">4.</span>
+                <span><strong>Full-array CPU decode speed (matched threads):</strong> at identical CPU thread counts, <code>ZFP</code> decodes entire arrays faster across all 16 Classic v2 cases (2D near-tie to 2.0&times; at 8T; 3D up to <strong>6.1&times;</strong>). On Apple Metal Zero-Copy with large arrays (<code>[1024&times;4096]</code>), 2D decode beats 8T CPU by <strong>1.25&times;&ndash;1.75&times;</strong> (5.25&ndash;7.18 GB/s), while 1 isolated block still favors CPU.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold text-[var(--warning)]">5.</span>
+                <span><strong>Dense stationary streams without timestamps:</strong> on the <code>MIT-BIH 119</code> Holter exam, <code>Frequent Directions SVD</code> attains higher cosine (<strong>0.9952</strong> vs. 0.9766), though it stores zero arrhythmia timestamps and cannot selectively erase entries.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold text-[var(--warning)]">6.</span>
+                <span><strong>Billion-parameter frontier AI:</strong> the post-backprop engine runs end-to-end on <code>80GB CUDA</code> and <code>Apple Metal</code>, but still requires long campaigns at <code>500M&ndash;7B+</code> scale to compete with commercial <em>Transformers</em>.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <h2 class="text-base font-bold">Jargon-Free Glossary (Read Any Table Number in 10 Seconds)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1">
+              <div class="font-bold text-sm text-[var(--foreground)]">O(1) Access (<code>0.34 &micro;s</code> CPU)</div>
+              <p class="text-[var(--muted-foreground)]">Opening an exact page of a closed encyclopedia in under half a millionth of a second without reading the rest of the book first.</p>
+            </div>
+            <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1">
+              <div class="font-bold text-sm text-[var(--foreground)]">Zero Bleed (<code>0.000000</code>)</div>
+              <p class="text-[var(--muted-foreground)]">When a climate map measures ocean temperature only and masks continents to zero, the compressor never invents phantom heat over dry land.</p>
+            </div>
+            <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1">
+              <div class="font-bold text-sm text-[var(--foreground)]"><code>NaN</code> ("No-Data")</div>
+              <p class="text-[var(--muted-foreground)]">Marks a pixel the telescope did not observe. Confusing "unmeasured" with "measured zero" corrupts science &mdash; and crashes codecs like <code>SPERR</code>.</p>
+            </div>
+            <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1">
+              <div class="font-bold text-sm text-[var(--foreground)]">O(1) Memory (<code>delta = 0 B</code>)</div>
+              <p class="text-[var(--muted-foreground)]">Memory usage never grows by a single byte even after weeks of streaming data &mdash; retaining only genuinely surprising events.</p>
+            </div>
+            <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1">
+              <div class="font-bold text-sm text-[var(--foreground)]">Pareto Split</div>
+              <p class="text-[var(--muted-foreground)]">When no single tool wins every axis simultaneously: one wins instant random reads with zero border bleed, while another wins lower full-file average error.</p>
+            </div>
+            <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1">
+              <div class="font-bold text-sm text-[var(--foreground)]">Root Mean Square Error (<code>RMSE</code>)</div>
+              <p class="text-[var(--muted-foreground)]">Measures how close the decompressed array stays to the original. Smaller numbers mean higher reconstruction fidelity.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -796,7 +884,7 @@
             </a>
           </div>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-[var(--foreground)]">
+        <h2 id="p4MainTitle" class="text-lg sm:text-xl font-bold text-[var(--foreground)]">
           Paper 1: Self-Contained Scientific Array Compression with O(1) Row-Strip Access, Built-In Bitmask Isolation, and Oblique Pre-Conditioning Across 25 Public Physical Archives (1992&ndash;2026)
         </h2>
         <p id="p4Desc" class="text-sm text-[var(--muted-foreground)]">
@@ -903,6 +991,7 @@
 
   </div>
 
+  <script src="./i18n_en.js"></script>
   <script>
     const BENCH_ITEMS = [
       {
@@ -1709,7 +1798,7 @@
         badge: "H1 · 0–6m",
         badgeClass: "badge-next",
         title: "Wrappers Externos Opcionais via ABI C11 (Rust, Python, C++, Go, Swift, Julia, Zig)",
-        plain: "Publicar pacotes externos opcionais que chamam a biblioteca nativa C11 soberana sem cópia, permitindo que desenvolvedores usno ScarCodec na linguagem que já utilizam.",
+        plain: "Publicar pacotes externos opcionais que chamam a biblioteca nativa C11 soberana sem cópia, permitindo que desenvolvedores usem o ScarCodec na linguagem que já utilizam.",
         sectors: "Ecossistemas Rust, Python/SciPy (externo), C++20, Swift, Julia, Go, Zig, Java/JNI",
         proof: "ABI C11 estável + wrappers externos opcionais zero-copy mantendo native/ 100% livre de Python/NumPy",
         whyFit: "O núcleo soberano em native/ permanece 100% C11 / Apple Metal / NVIDIA CUDA com zero dependências; wrappers externos via FFI facilitam adoção sem contaminar o núcleo.",
@@ -1789,7 +1878,7 @@
         plain: "Encolher mapas gigantes de jogos (terrenos HDR, nuvens volumétricas, água, luz indireta) em 10×–20× sem criar degraus fantasmas nas bordas vazias, descomprimindo em lote direto no shader.",
         sectors: "Unreal Engine 5, Unity, Godot, Bevy, Estúdios AAA e Indies, OpenVDB",
         proof: "Plugin C++/Shader (HLSL/MSL/WGSL) reduzindo VRAM de volumes/terrenos em > 10× com 0,0 bleed",
-        whyFit: "Jogos modernos estouram VRAM com campos volumétricos e terrenos float32. As Soluções 3+4 descomprime em lote na GPU com 0,0 vazamento (encode feito offline na build do jogo!).",
+        whyFit: "Jogos modernos estouram VRAM com campos volumétricos e terrenos float32. As Soluções 3+4 descomprimem em lote na GPU com 0,0 vazamento (encode feito offline na build do jogo!).",
         mathUsed: "SCARNDv1 3D, zero_fiber_u64 (0 bleed), ScarBlockViewV6 Metal/CUDA/HLSL.",
         caveat: "Limitação: para texturas RGB comuns (cores de paredes/personagens), formatos de hardware BC7 e ASTC têm decodificador dedicado no silício da GPU e continuam invencíveis."
       },
@@ -2157,7 +2246,7 @@
         plain: "A biblioteca nativa atual em CPU 1-thread é feita para 'gravar uma vez e ler muitas'. Para gravar fluxos gigantes em tempo real só com CPU, o ZFP é 18×–111× mais rápido em 1 contra 1 thread (47×–170× em 8 contra 8).",
         sectors: "Gravadores de dados de alta vazão só em CPU sem GPU dedicada",
         proof: "Usar no lugar (em CPU): ZFP (412–1.018 MB/s em blocos / 420–995 MB/s inteiro) ou SZ3 (512–861 MB/s); ou aguardar o encode GPU/SIMD",
-        whyFit: "O encode busca cicatrizes de baixo posto, quantização D4/E8 e picos no mesmo passo, custando 5,3–11,6 MB/s (VQ4) e 23–33 MB/s (E8) em 1 núcleo (mediana de 3 sess2), ou 17–54 MB/s usando os 8 núcleos.",
+        whyFit: "O encode busca cicatrizes de baixo posto, quantização D4/E8 e picos no mesmo passo, custando 5,3–11,6 MB/s (VQ4) e 23–33 MB/s (E8) em 1 núcleo (mediana de 3 sessões), ou 17–54 MB/s usando os 8 núcleos.",
         mathUsed: "Benchmark real Seção 3D: encode ZFP/ScarCodec = 18×–111× (1 contra 1 thread) e 47×–170× (8 contra 8, ZFP com o mesmo agendador).",
         caveat: "Regra clara: excelente para bases consultadas milhares de vezes (WORM); ruim hoje para ingestão pesada em CPU única."
       },
@@ -2585,15 +2674,23 @@
     let expandedRoadmapIds = new Set();
 
     function benchView(item) {
-      if (!simpleMode) return item;
-      const p = BENCH_PLAIN[item.id];
-      return p ? Object.assign({}, item, p) : item;
+      const isEn = typeof uiLang !== "undefined" && uiLang === "en";
+      const enPack = isEn && window.SCAR_PANEL_I18N_EN && window.SCAR_PANEL_I18N_EN.bench ? window.SCAR_PANEL_I18N_EN.bench[item.id] : null;
+      const base = enPack ? Object.assign({}, item, enPack, { details: Object.assign({}, item.details, enPack.details || {}) }) : item;
+      if (!simpleMode) return base;
+      const plainMap = isEn && window.SCAR_PANEL_I18N_EN && window.SCAR_PANEL_I18N_EN.benchPlain ? window.SCAR_PANEL_I18N_EN.benchPlain : BENCH_PLAIN;
+      const p = plainMap[item.id];
+      return p ? Object.assign({}, base, p) : base;
     }
 
     function roadmapView(r) {
-      if (!simpleMode) return r;
-      const p = ROADMAP_PLAIN[r.id];
-      return p ? Object.assign({}, r, p) : r;
+      const isEn = typeof uiLang !== "undefined" && uiLang === "en";
+      const enPack = isEn && window.SCAR_PANEL_I18N_EN && window.SCAR_PANEL_I18N_EN.roadmap ? window.SCAR_PANEL_I18N_EN.roadmap[r.id] : null;
+      const base = enPack ? Object.assign({}, r, enPack) : r;
+      if (!simpleMode) return base;
+      const plainMap = isEn && window.SCAR_PANEL_I18N_EN && window.SCAR_PANEL_I18N_EN.roadmapPlain ? window.SCAR_PANEL_I18N_EN.roadmapPlain : ROADMAP_PLAIN;
+      const p = plainMap[r.id];
+      return p ? Object.assign({}, base, p) : base;
     }
 
     function escapeHtml(str) {
@@ -2654,12 +2751,13 @@
     function benchMatchesSearch(item, qObj) {
       if (!qObj) return true;
       const v = benchView(item);
+      const d = v.details || item.details;
       const fields = [
         v.tag, v.name, v.plain, v.benchmark, v.winnerLabel, v.summary,
-        item.details.analogy,
-        simpleMode ? item.details.plainWhy : item.details.why
+        d.analogy,
+        simpleMode ? d.plainWhy : d.why
       ];
-      if (!simpleMode) fields.push(...item.details.numbers);
+      if (!simpleMode) fields.push(...d.numbers);
       return matchesQuery(fields, qObj);
     }
 
@@ -2675,7 +2773,7 @@
       if (!qObj) return true;
       const v = roadmapView(r);
       const fields = [v.badge, v.categoryLabel, v.title, v.plain, v.sectors, v.proof, v.whyFit, v.caveat];
-      if (!simpleMode) fields.push(r.mathUsed);
+      if (!simpleMode) fields.push(v.mathUsed);
       return matchesQuery(fields, qObj);
     }
 
@@ -2866,22 +2964,24 @@
 
     function renderBenchDetailContent(item) {
       const isEn = typeof uiLang !== "undefined" && uiLang === "en";
+      const v = benchView(item);
+      const d = v.details || item.details;
       const rightTitle = isEn
         ? (simpleMode ? "Balanced summary (no jargon)" : "Why does this happen?")
         : (simpleMode ? "Resumo equilibrado (sem jargão)" : "Por que isso acontece?");
-      const rightBody = simpleMode ? item.details.plainWhy : item.details.why;
+      const rightBody = simpleMode ? d.plainWhy : d.why;
       const leftTitle = isEn ? "Plain-language explanation" : "Explicação para leigos";
       const midTitle = isEn ? "Technical scoreboard (measured live)" : "Placar técnico (medido ao vivo; projeções sinalizadas)";
       return `
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 text-xs sm:text-sm">
           <div class="rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3.5 space-y-1.5">
             <div class="text-xs font-bold uppercase tracking-wide text-[var(--primary)]">${escapeHtml(leftTitle)}</div>
-            <p class="text-[var(--foreground)] leading-relaxed">${escapeHtml(item.details.analogy)}</p>
+            <p class="text-[var(--foreground)] leading-relaxed">${escapeHtml(d.analogy)}</p>
           </div>
           <div class="rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3.5 space-y-1.5 ${simpleMode ? "hidden" : ""}">
             <div class="text-xs font-bold uppercase tracking-wide text-[var(--chart-2)]">${escapeHtml(midTitle)}</div>
             <ul class="space-y-1 text-xs text-[var(--foreground)] list-disc pl-4">
-              ${item.details.numbers.map(n => `<li>${escapeHtml(n)}</li>`).join("")}
+              ${d.numbers.map(n => `<li>${escapeHtml(n)}</li>`).join("")}
             </ul>
           </div>
           <div class="rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3.5 space-y-1.5 ${simpleMode ? "lg:col-span-2" : ""}">
@@ -2997,7 +3097,7 @@
             <div class="text-xs font-bold uppercase tracking-wide text-[var(--chart-2)]">
               ${escapeHtml(midHead)}
             </div>
-            <p class="text-xs text-[var(--foreground)] leading-relaxed">${escapeHtml(r.mathUsed)}</p>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">${escapeHtml(v.mathUsed)}</p>
           </div>
           <div class="rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3.5 space-y-1.5 ${simpleMode ? "lg:col-span-2" : ""}">
             <div class="text-xs font-bold uppercase tracking-wide ${isNeg ? "text-[var(--warning)]" : "text-[var(--error)]"}">
@@ -3362,9 +3462,12 @@
     let uiLang = requestedLang === "en" ? "en" : (requestedLang === "pt" ? "pt" : (typeof navigator !== "undefined" && navigator.language && !navigator.language.toLowerCase().startsWith("pt") ? "en" : "pt"));
 
     function updateEnDossierNotice() {
-      const notice = document.getElementById("enDossierNotice");
-      if (!notice) return;
-      notice.classList.toggle("hidden", !(uiLang === "en" && activeTabId !== "papers"));
+      const guiaPt = document.getElementById("guiaPt");
+      const guiaEn = document.getElementById("guiaEn");
+      if (guiaPt && guiaEn) {
+        guiaPt.classList.toggle("hidden", uiLang === "en");
+        guiaEn.classList.toggle("hidden", uiLang !== "en");
+      }
     }
 
     function applyUiLanguage(nextLang) {
@@ -3449,13 +3552,13 @@
       setText("p4c0Badge", "PUBLICADO · Zenodo", "PUBLISHED · Zenodo");
       setText("p4c0Title", "Operadores Numéricos Unificados em Precisão Finita", "Unified Numerical Operators for Finite-Precision Geometry");
       setText("p4c0Desc",
-        "8 teoremas formais e suíte C11: 2^E 0-ULP + uint64 ldexp (120.225 casos), Teorema da Zona Morta H8 (225/240) + E8-MultiShell (+0,77 a +2,54 dB), surrogate C5, Cayley–Woodbury (43,6×), Behrens–Scharf convexo + Branch C, Tsallis-1.5 (2,22e-16), CRC32 GF(2) (58,0×) e auditoria Noble-8 (√7−2, commit 9c35b04).",
+        "8 teoremas formais e suíte C11: 2^E 0-ULP + uint64 ldexp (120.225 casos), Teorema da Zona Morta H8 (225/240) + E8-MultiShell (+0,77 a +2,54 dB), substituto racional C5, Cayley–Woodbury (43,6×), Behrens–Scharf convexo + Branch C, Tsallis-1.5 (2,22e-16), CRC32 GF(2) (58,0×) e auditoria Noble-8 (√7−2, commit 9c35b04).",
         "8 formal theorems & C11 suite: 2^E 0-ULP + uint64 ldexp (120,225 cases), H8 Dead-Zone Theorem (225/240) + E8-MultiShell (+0.77 to +2.54 dB), C5 surrogate, Cayley–Woodbury (43.6×), convex Behrens–Scharf + Branch C, Tsallis-1.5 (2.22e-16), GF(2) CRC32 (58.0×), and Noble-8 audit (√7−2, commit 9c35b04).");
 
       setText("p4c01Badge", "PUBLICADO · Zenodo", "PUBLISHED · Zenodo");
-      setText("p4c01Title", "Memória Contínua em RAM Constante O(1) + Spillover .uscar v2", "Constant-RAM O(1) Continuous Streaming Memory + .uscar v2");
+      setText("p4c01Title", "Memória Contínua em RAM Constante O(1) + Transbordo .uscar v2", "Constant-RAM O(1) Continuous Streaming Memory + .uscar v2");
       setText("p4c01Desc",
-        "ScarPhysicalSCacheO1 (72,1 KiB, ΔRSS = 0 B em T = 10^7, 402,6 MiB/s), Roda Dupla Biortogonal + Tsallis-1.5, 7/12 AUROC causal em 14 streams públicos, spillover .uscar v2 mmap (18/18 recuperadas 0,0000 → 1,0000) e wipe RAM 0x00 sub-ms (commit 0a12018).",
+        "ScarPhysicalSCacheO1 (72,1 KiB, ΔRSS = 0 B em T = 10^7, 402,6 MiB/s), Roda Dupla Biortogonal + Tsallis-1.5, 7/12 AUROC causal em 14 fluxos públicos, transbordo .uscar v2 mmap (18/18 recuperadas 0,0000 → 1,0000) e apagamento RAM 0x00 sub-ms (commit 0a12018).",
         "ScarPhysicalSCacheO1 (72.1 KiB, ΔRSS = 0 B at T = 10^7, 402.6 MiB/s), Biorthogonal Dual Gram + Tsallis-1.5, 7/12 causal AD AUROC across 14 public streams, .uscar v2 mmap spillover (18/18 recovered 0.0000 → 1.0000), and sub-ms RAM 0x00 wipe (commit 0a12018).");
 
       setText("p4c1Badge", "PUBLICADO · Zenodo", "PUBLISHED · Zenodo");
@@ -3472,11 +3575,30 @@
       setText("p4c2Targets", "Alvos: cs.LG / cs.AI · ICML / NeurIPS / MLSys", "Targets: cs.LG / cs.AI · ICML / NeurIPS / MLSys");
 
       setText("p4c3Badge", "Fuzzing & IDS", "Fuzzing & IDS");
-      setText("p4c3Title", "Cibersegurança Fail-Closed, Unlearning < 1 ms & Defesa O(1)", "Fail-Closed Cybersecurity, < 1 ms Unlearning & O(1) Streaming Defense");
+      setText("p4c3Title", "Cibersegurança Fail-Closed, Desaprendizado < 1 ms & Defesa O(1)", "Fail-Closed Cybersecurity, < 1 ms Unlearning & O(1) Streaming Defense");
       setText("p4c3Desc",
-        "Unlearning verificável (.uscar v2 0x00 + crypto-shredding AEAD/MIA), detecção de intrusão em RAM constante (SCache + Branch C anti-jamming + abstenção 0x00) e parsers/containers mmap Zero-Dep auditados sob fuzzing.",
+        "Desaprendizado verificável (.uscar v2 0x00 + crypto-shredding AEAD/MIA), detecção de intrusão em RAM constante (SCache + Branch C anti-jamming + abstenção 0x00) e parsers/containers mmap sem dependências auditados sob fuzzing.",
         "Verifiable unlearning (.uscar v2 0x00 + AEAD crypto-shredding / MIA), constant-RAM intrusion detection (SCache + Branch C anti-jamming + 0x00 abstention), and fuzz-hardened zero-dependency mmap parsers.");
       setText("p4c3Targets", "Alvos: cs.CR · IEEE S&P / USENIX Security / CCS", "Targets: cs.CR · IEEE S&P / USENIX Security / CCS");
+
+      setText("p4MainTitle",
+        "Paper 1: Compressão Científica Autocontida com Acesso O(1) em Tiras, Isolamento Nativo de Máscaras e Pré-Condicionamento Oblíquo em 25 Arquivos Públicos de Física (1992–2026)",
+        "Paper 1: Self-Contained Scientific Array Compression with O(1) Row-Strip Access, Built-In Bitmask Isolation, and Oblique Pre-Conditioning Across 25 Public Physical Archives (1992–2026)");
+
+      setHtml("benchFooterNote",
+        "Fontes reconciliadas (16/dez/2026, commit <code>eb455b7</code>, Paper 1 Zenodo <code>10.5281/zenodo.25297999</code>): su&iacute;te autocontida em <code>paper_latex/paper1_scientific_scarcodec/reproducibility/</code> (<code>make reproduce</code>, 25/25 SHA-256 = 82,85 MB: 16 Cl&aacute;ssicos v2 + 9 Modernos v3, 20/20 gates / 47.214 asser&ccedil;&otilde;es em runtime, mediana+IQR multi-run CPU M2 1T/8T + Apple Metal Zero-Copy + NVIDIA CUDA H100/L4 kernel L2-hot) contra <code>ZFP 1.0.1</code> (taxa fixa, precis&atilde;o fixa, revers&iacute;vel), <code>SZ3 3.4.0</code>, <code>SPERR 0.8.5</code> e <code>C-Blosc2 3.6.1</code>. <strong>Fronteira nativa:</strong> 100% da stack nativa (<code>native/</code>) roda sem Python; drivers de competidores ficam isolados exclusivamente em <code>reproducibility/</code>. Clique em qualquer item para expandir.",
+        "Reconciled sources (Dec 16, 2026, commit <code>eb455b7</code>, Paper 1 Zenodo <code>10.5281/zenodo.25297999</code>): self-contained suite in <code>paper_latex/paper1_scientific_scarcodec/reproducibility/</code> (<code>make reproduce</code>, 25/25 SHA-256 = 82.85 MB: 16 Classic v2 + 9 Modern Era v3, 20/20 gates / 47,214 runtime assertions, multi-run median+IQR on M2 1T/8T CPU + Apple Metal Zero-Copy + NVIDIA CUDA H100/L4 L2-hot kernel-only) vs. <code>ZFP 1.0.1</code> (<code>fixed-rate</code>, <code>fixed-accuracy</code>, <code>reversible</code>), <code>SZ3 3.4.0</code>, <code>SPERR 0.8.5</code>, and <code>C-Blosc2 3.6.1</code>. <strong>Native boundary:</strong> 100% of <code>native/</code> runs without Python; competitor wrappers are strictly isolated inside <code>reproducibility/</code>. Click any row to expand.");
+      setHtml("benchFooterNoteSimple",
+        "Todos os testes acima foram medidos em hardware real (Mac e placa de v&iacute;deo NVIDIA), comparando o ScarCodec diretamente com os l&iacute;deres de mercado. Clique em qualquer linha para ler a explica&ccedil;&atilde;o sem jarg&atilde;o; clique em <strong>Modo</strong> no topo para ver os n&uacute;meros e arquivos brutos.",
+        "All tests above were measured on real hardware (Apple Silicon Mac and NVIDIA GPUs), comparing ScarCodec head-to-head against market leaders. Click any row for the jargon-free explanation; toggle <strong>Mode</strong> above to inspect raw numbers and files.");
+      setHtml("roadmapFooterNote",
+        "Dica: clique em qualquer linha do Roadmap (inclusive nas positivas) para ver a explica&ccedil;&atilde;o simples, a matem&aacute;tica usada e a <strong>limita&ccedil;&atilde;o / risco real</strong> de cada frente.",
+        "Tip: click any Roadmap row (including positive tracks) to inspect the plain-language explanation, underlying mathematics, and <strong>honest limitation / real risk</strong> of each track.");
+
+      const setAria = (id, pt, en) => { const el = document.getElementById(id); if (el) el.setAttribute("aria-label", isEn ? en : pt); };
+      setAria("primaryTabsNav", "Seções do consolidado", "Consolidated dashboard sections");
+      setAria("searchBench", "Buscar nos benchmarks consolidados", "Search consolidated benchmarks");
+      setAria("searchRoadmap", "Buscar no roadmap e negativos", "Search roadmap and limitations");
 
       setHtml("p4FigsTitle",
         "Figuras Vetoriais Reais do Paper 1 (Geradas Diretamente dos TSVs de <code>eb455b7</code>)",
@@ -3486,25 +3608,25 @@
         "Figura 2: Mapas reais JWST MIRI, SRG/eROSITA DR1 e NOAA OISST v2.1",
         "Figure 2: Real JWST MIRI, SRG/eROSITA DR1, and NOAA OISST v2.1 maps");
       setAlt("p4Fig1Img",
-        "Figura 1: Arquitetura nativa sem dependências e fatores de redução de erro sobre ZFP fixed-rate",
+        "Figura 1: Arquitetura nativa sem dependências e fatores de redução de erro sobre ZFP taxa fixa",
         "Figure 1: Native zero-dependency architecture and error reduction factors over ZFP fixed-rate");
       setAlt("p4Fig3Img",
         "Figura 3: Sismologia EarthScope Noto 2024 STA/LTA e ondas gravitacionais LIGO",
         "Figure 3: EarthScope Noto 2024 STA/LTA seismology and LIGO gravitational waves");
       setAlt("p4Fig4Img",
-        "Figura 4: Escala GPU Metal/CUDA, busca O(1), SCache e trade-offs L_inf",
+        "Figura 4: Escala GPU Metal/CUDA, busca O(1), SCache e compromissos L_inf",
         "Figure 4: GPU Metal/CUDA scaling, O(1) seek, SCache, and strict L_inf trade-offs");
       setText("p4Fig2Cap",
-        "Fig. 2 — Mapas Reais: JWST MIRI (54,6× menos erro PSF vs. ZFP fixed-rate), eROSITA (82,1×) e NOAA OISST v2.1 (0,000 °C vs. 40,0 °C)",
+        "Fig. 2 — Mapas Reais: JWST MIRI (54,6× menos erro PSF vs. ZFP taxa fixa), eROSITA (82,1×) e NOAA OISST v2.1 (0,000 °C vs. 40,0 °C)",
         "Fig. 2 — Real Observatory Maps: JWST MIRI (54.6× lower PSF error vs. ZFP fixed-rate), eROSITA (82.1×), and NOAA OISST v2.1 (0.000 °C vs. 40.0 °C bleed)");
       setText("p4Fig1Cap",
-        "Fig. 1 — Arquitetura Nativa C11/Metal/CUDA e Fatores de Redução de Erro sobre ZFP 1.0.1 fixed-rate (8/8 Modern v3)",
+        "Fig. 1 — Arquitetura Nativa C11/Metal/CUDA e Fatores de Redução de Erro sobre ZFP 1.0.1 taxa fixa (8/8 Modernos v3)",
         "Fig. 1 — Native C11/Metal/CUDA Architecture and Error Reduction Factors over ZFP 1.0.1 fixed-rate (8/8 Modern v3)");
       setText("p4Fig3Cap",
         "Fig. 3 — Sismologia EarthScope Noto 2024 (STA/LTA cos=0,99809) & LIGO O4a/GWTC-3 pós-Behrens–Scharf",
         "Fig. 3 — EarthScope Noto 2024 Seismology (STA/LTA cos=0.99809) & LIGO O4a/GWTC-3 Post-Behrens–Scharf");
       setText("p4Fig4Cap",
-        "Fig. 4 — Escala GPU (H100 141,9 GB/s / Metal 521 MB/s 2D Enc), Seek O(1) vs. ZFP/SZ3/SPERR, SCache e Trade-off Strict-L∞",
+        "Fig. 4 — Escala GPU (H100 141,9 GB/s / Metal 521 MB/s Cod. 2D), Busca O(1) vs. ZFP/SZ3/SPERR, SCache e Compromisso L∞ Estrito",
         "Fig. 4 — GPU Scaling (H100 141.9 GB/s / Metal 521 MB/s 2D Enc), O(1) Seek vs. ZFP/SZ3/SPERR, SCache & Strict-L∞ Trade-off");
 
       syncChromeForMode();

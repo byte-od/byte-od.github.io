@@ -363,7 +363,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               href="#physical-scar-lab"
               className="px-2.5 py-1 rounded text-zinc-300 hover:text-[#38bdf8] hover:bg-zinc-800 transition-colors"
             >
-              {lang === 'pt' ? 'Lab Físico' : 'Physics Lab'}
+              {lang === 'pt' ? 'Lab Físico' : 'Physical Lab'}
             </a>
           </div>
 

@@ -52,7 +52,7 @@ const FAQ_ITEMS: FaqItem[] = [
     ],
     detailsPt: [
       'Zero Choque PTQ: Como o forward durante o pré-treino já opera sobre codewords exatos D4-LUT256 e fatores INT4, o empacotamento binário produz divergência 0,000000 KL.',
-      'Treinamento O(1) Ponta a Ponta: O scan paralelo Chunkwise WY (12,63× mais rápido na A100) treina Micro-Pages por Surpresa + Widrow-Hoff W_scar diretamente em VRAM O(1).',
+      'Treinamento O(1) Ponta a Ponta: O scan paralelo Chunkwise WY (12,63× mais rápido na A100) treina Micropáginas por Surpresa + Widrow-Hoff W_scar diretamente em VRAM O(1).',
       '26 Compute Shaders WebGPU WGSL 1.0: Paridade numérica cos > 0,99999 validada contra a implementação de referência em C99/A100.',
     ],
   },
@@ -114,9 +114,9 @@ const FAQ_ITEMS: FaqItem[] = [
       'GPU Throughput & Candid Scope: 141.9 GB/s device-resident kernel-only 2D decode on H100 (L2-hot, excluding PCIe) and 44.3 GB/s 3D spectral projection on L4, while candidly documenting where SZ3, SPERR, ZFP variable-rate, and C-Blosc2 remain superior.',
     ],
     detailsPt: [
-      '25 Arquivos Públicos (16 Classic v2 + 9 Modern v3): ScarCodec VQ4 supera o ZFP 1.0.1 fixed-rate em RMSE em 7/8 Classic v2 (1,10x–2,76x) e 8/8 Modern v3 (1,40x–4,33x), atingindo 4,67x menor RMSE e 157,2x menor erro de pico em raios-X no SRG/eROSITA DR1 E8, 6,23x menor erro float64 no LIGO O4a e 0,000000 °C de sangramento (vs. 40,0 °C no NOAA v2.1 e 25,0–41,0 °C no NOAA v2).',
+      '25 Arquivos Públicos (16 Clássicos v2 + 9 Modernos v3): ScarCodec VQ4 supera o ZFP 1.0.1 (taxa fixa) em RMSE em 7/8 Clássicos v2 (1,10x–2,76x) e 8/8 Modernos v3 (1,40x–4,33x), atingindo 4,67x menor RMSE e 157,2x menor erro de pico em raios-X no SRG/eROSITA DR1 E8, 6,23x menor erro float64 no LIGO O4a e 0,000000 °C de sangramento (vs. 40,0 °C no NOAA v2.1 e 25,0–41,0 °C no NOAA v2).',
       'Máscara NaN Nativa & Busca O(1) mmap em 0,334 µs: Preserva 100% dos NaNs em 4/4 arquivos FITS 2D brutos em um único container ScarBlockViewV6 onde o SPERR 0.8.5 aborta com SIGABRT em 5/5 arquivos com NaN bruto.',
-      'Throughput em GPU & Transparência de Escopo: 141,9 GB/s na decodificação 2D residente em H100 (kernel L2-hot, sem PCIe) e 44,3 GB/s em projeção espectral 3D na L4, documentando com rigor onde SZ3, SPERR, ZFP variable-rate e C-Blosc2 permanecem superiores.',
+      'Vazão em GPU & Transparência de Escopo: 141,9 GB/s na decodificação 2D residente em H100 (kernel L2-hot, sem PCIe) e 44,3 GB/s em projeção espectral 3D na L4, documentando com rigor onde SZ3, SPERR, ZFP (taxa variável) e C-Blosc2 permanecem superiores.',
     ],
   },
   {
@@ -142,7 +142,7 @@ const FAQ_ITEMS: FaqItem[] = [
       'ORCID: https://orcid.org/0009-0002-0030-5296',
       'Paper 1 Zenodo DOI (v4.0.0): https://doi.org/10.5281/zenodo.25297999',
       'Painel Científico Unificado: https://byte-od.github.io/painel/',
-      'Repositório Canônico Open-Source: https://github.com/byte-od/mixture-of-scars',
+      'Repositório Canônico de Código Aberto: https://github.com/byte-od/mixture-of-scars',
       'Preprints Históricos de IA/MoS (v1–v5): https://doi.org/10.5281/zenodo.24172784',
     ],
   },

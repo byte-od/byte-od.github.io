@@ -2704,7 +2704,11 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                         : `Beats BOTH ZFP and FITS fpack on Bolocam in global RMSE (0.0365 vs 0.0518 / 0.0407) and peak error (204.4x < ZFP, 15.3x < fpack); +${(v11Audit.experiment_1_physionet_64ch_vs_zfp.scar_p_perp_array_snr_db - v11Audit.experiment_1_physionet_64ch_vs_zfp.zfp_with_p_perp_array_snr_db).toFixed(2)} dB over ZFP on 64-ch EEG.`}
                     </div>
                     <div>
-                      <span className="font-mono font-bold text-[#c4b5fd]">W_scar vs. Min-Heap (Superposição Ortogonal):</span>{' '}
+                      <span className="font-mono font-bold text-[#c4b5fd]">
+                        {lang === 'pt'
+                          ? 'W_scar vs. Min-Heap (Superposição Ortogonal):'
+                          : 'W_scar vs. Min-Heap (Orthogonal Superposition):'}
+                      </span>{' '}
                       {lang === 'pt'
                         ? `Quando 2 modos corticais reais ortogonais (|cos|=0,0012) coativam, W_scar reconstrói 32 canais cegos em ${v11Audit.experiment_2_minheap_vs_wscar_telemetry_ablation.minheap_vs_wscar_ablation.w_scar_single_gemv_query_us} µs com cos=${v11Audit.experiment_2_minheap_vs_wscar_telemetry_ablation.minheap_vs_wscar_ablation.orthogonal_dual_mode_32odd_cosine_w_scar.toFixed(4)} vs teto 1/√2 do Min-Heap (cos=${v11Audit.experiment_2_minheap_vs_wscar_telemetry_ablation.minheap_vs_wscar_ablation.orthogonal_dual_mode_32odd_cosine_minheap_nn.toFixed(4)}).`
                         : `Under simultaneous orthogonal real cortical modes (|cos|=0.0012), W_scar reconstructs 32 blind channels in ${v11Audit.experiment_2_minheap_vs_wscar_telemetry_ablation.minheap_vs_wscar_ablation.w_scar_single_gemv_query_us} µs at cos=${v11Audit.experiment_2_minheap_vs_wscar_telemetry_ablation.minheap_vs_wscar_ablation.orthogonal_dual_mode_32odd_cosine_w_scar.toFixed(4)} vs Min-Heap 1/√2 ceiling (cos=${v11Audit.experiment_2_minheap_vs_wscar_telemetry_ablation.minheap_vs_wscar_ablation.orthogonal_dual_mode_32odd_cosine_minheap_nn.toFixed(4)}).`}
@@ -2844,17 +2848,37 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                       : '4. Complete 10-Archive v6.2 Benchmark (16 SHA-256 Files · 0 Extra Bytes in .scar):'}
                   </span>{' '}
                   {lang === 'pt'
-                    ? `Desacoplamento Suave–Choque–Reticulado + Escala Dual Biortogonal melhora todos os campos 2D/3D sem alterar 1 byte do formato .scar (0,388 µs C99/SIMD): Sismo Tohoku Mw 9.1 +${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.iris_tohoku_mw91_3axis.vq4_mode.biorth_snr_gain_over_orth_db} dB (RMSE ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.iris_tohoku_mw91_3axis.vq4_mode.orth_rmse.toFixed(0)} -> ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.iris_tohoku_mw91_3axis.vq4_mode.biorth_rmse.toFixed(0)} counts, 7,25x < ZFP), Oceanos 3D NOAA ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.noaa_oisst_3d_climate.orth_3d_ocean_rmse_c} -> ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.noaa_oisst_3d_climate.biorth_3d_ocean_rmse_c} °C (0,0 °C na Antártida), Holter MIT-BIH ±50 µV ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.mitbih_119_holter_ecg.error_bounded_linf_mode.biorth_byte_savings_pct}% menor (0 violações), ROSAT E8 pico ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.rosat_allsky_xray.gosset_e8_1bpw_mode.orth_top32_peak_err.toFixed(1)} -> ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.rosat_allsky_xray.gosset_e8_1bpw_mode.biorth_top32_peak_err.toFixed(1)} (< SZ3 & SPERR CDF 9/7), e no SCache 34,8 KB: Ônibus Espacial cos=${biorthFullV62Audit.streaming_34p8kb_scache_biorthogonal_vs_sota.nasa_space_shuttle_radiator.corrupted_32sensor_fault_recall_orth_cosine} -> ${biorthFullV62Audit.streaming_34p8kb_scache_biorthogonal_vs_sota.nasa_space_shuttle_radiator.corrupted_32sensor_fault_recall_biorth_cosine} (159x < erro L2)!`
+                    ? `Desacoplamento Suave–Choque–Reticulado + Escala Dual Biortogonal melhora todos os campos 2D/3D sem alterar 1 byte do formato .scar (0,388 µs C99/SIMD): Sismo Tohoku Mw 9.1 +${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.iris_tohoku_mw91_3axis.vq4_mode.biorth_snr_gain_over_orth_db} dB (RMSE ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.iris_tohoku_mw91_3axis.vq4_mode.orth_rmse.toFixed(0)} -> ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.iris_tohoku_mw91_3axis.vq4_mode.biorth_rmse.toFixed(0)} contagens, 7,25x < ZFP), Oceanos 3D NOAA ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.noaa_oisst_3d_climate.orth_3d_ocean_rmse_c} -> ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.noaa_oisst_3d_climate.biorth_3d_ocean_rmse_c} °C (0,0 °C na Antártida), Holter MIT-BIH ±50 µV ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.mitbih_119_holter_ecg.error_bounded_linf_mode.biorth_byte_savings_pct}% menor (0 violações), ROSAT E8 pico ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.rosat_allsky_xray.gosset_e8_1bpw_mode.orth_top32_peak_err.toFixed(1)} -> ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.rosat_allsky_xray.gosset_e8_1bpw_mode.biorth_top32_peak_err.toFixed(1)} (< SZ3 & SPERR CDF 9/7), e no SCache 34,8 KB: Ônibus Espacial cos=${biorthFullV62Audit.streaming_34p8kb_scache_biorthogonal_vs_sota.nasa_space_shuttle_radiator.corrupted_32sensor_fault_recall_orth_cosine} -> ${biorthFullV62Audit.streaming_34p8kb_scache_biorthogonal_vs_sota.nasa_space_shuttle_radiator.corrupted_32sensor_fault_recall_biorth_cosine} (159x < erro L2)!`
                     : `Smooth–Shock–Lattice Decoupling + Dual Biorthogonal Scale Projection upgrades every 2D/3D field with zero format overhead (0.388 µs C99/SIMD): Tohoku Mw 9.1 +${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.iris_tohoku_mw91_3axis.vq4_mode.biorth_snr_gain_over_orth_db} dB (RMSE ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.iris_tohoku_mw91_3axis.vq4_mode.orth_rmse.toFixed(0)} -> ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.iris_tohoku_mw91_3axis.vq4_mode.biorth_rmse.toFixed(0)} counts, 7.25x < ZFP), NOAA 3D Ocean ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.noaa_oisst_3d_climate.orth_3d_ocean_rmse_c} -> ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.noaa_oisst_3d_climate.biorth_3d_ocean_rmse_c} °C (0.0 °C Antarctica), MIT-BIH ±50 µV ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.mitbih_119_holter_ecg.error_bounded_linf_mode.biorth_byte_savings_pct}% smaller (0 violations), ROSAT E8 peak ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.rosat_allsky_xray.gosset_e8_1bpw_mode.orth_top32_peak_err.toFixed(1)} -> ${biorthFullV62Audit.spatial_and_3d_fields_vs_modern_sota.rosat_allsky_xray.gosset_e8_1bpw_mode.biorth_top32_peak_err.toFixed(1)} (< SZ3 & SPERR CDF 9/7), and in 34.8 KB SCache: NASA Shuttle cos=${biorthFullV62Audit.streaming_34p8kb_scache_biorthogonal_vs_sota.nasa_space_shuttle_radiator.corrupted_32sensor_fault_recall_orth_cosine} -> ${biorthFullV62Audit.streaming_34p8kb_scache_biorthogonal_vs_sota.nasa_space_shuttle_radiator.corrupted_32sensor_fault_recall_biorth_cosine} (159x lower L2 err)!`}
                 </div>
               </div>
 
               {/* Official Provenance, Citation & SHA-256 Verification Footer */}
-              {prov && (
+              {prov && (() => {
+                const provPtMap: Record<string, { domain: string; license: string }> = {
+                  physionet_s001r01_eyes_open: { domain: 'Matriz Biomédica de 64 Canais EEG (Linha de Base Olhos Abertos)', license: 'ODC-By-1.0 (Dados Abertos PhysioNet)' },
+                  physionet_s001r02_eyes_closed: { domain: 'Matriz Biomédica de 64 Canais EEG (Repouso Olhos Fechados)', license: 'ODC-By-1.0 (Dados Abertos PhysioNet)' },
+                  physionet_s001r04_motor_task: { domain: 'Matriz Biomédica de 64 Canais EEG (Tarefa de Imagética Motora)', license: 'ODC-By-1.0 (Dados Abertos PhysioNet)' },
+                  nasa_shuttle_statlog: { domain: 'Telemetria Aeroespacial Multissensor (Controle de Radiadores do Ônibus Espacial NASA)', license: 'CC-BY-4.0 (Repositório UCI)' },
+                  nasa_spitzer_irac: { domain: 'Astrofísica Infravermelha Espacial (Telescópio Espacial NASA Spitzer IRAC)', license: 'BSD-3-Clause / Dados Públicos de Arquivo NASA' },
+                  cso_bolocam_galactic_center: { domain: 'Contínuo Submilimétrico do Centro Galáctico (CSO Bolocam 1,1 mm Sgr A* / Sgr B2)', license: 'BSD-3-Clause / Arquivo Astronômico Público' },
+                  fcrao_l1448_13co_cube: { domain: 'Cubo de Linha Espectral de Radioastronomia (FCRAO 14-m L1448 13CO J=1→0)', license: 'BSD-3-Clause / Arquivo Público de Radioastronomia' },
+                  ligo_gw150914_h1_strain: { domain: 'Interferometria de Ondas Gravitacionais (LIGO Hanford H1 GW150914 4096 Hz, ~10⁻¹⁹)', license: 'CC0-1.0 / Dados Públicos LIGO Open Science Center' },
+                  ligo_gw150914_l1_strain: { domain: 'Interferometria de Ondas Gravitacionais (LIGO Livingston L1 GW150914 4096 Hz, ~10⁻¹⁹)', license: 'CC0-1.0 / Dados Públicos LIGO Open Science Center' },
+                  iris_anmo_tohoku_2011_bh3: { domain: 'Sismologia Global de Banda Larga (USGS/IRIS IU.ANMO 2011 Mw 9.1 Tohoku-Oki 3 Eixos)', license: 'CC-BY-4.0 / Domínio Público EarthScope SAGE & USGS' },
+                  physionet_mitbih_119_dat: { domain: 'Telemetria Holter de Cardiologia Clínica (MIT-BIH Arritmia Registro 119, 360 Hz MLII+V1)', license: 'ODC-By-1.0 (Dados Abertos PhysioNet)' },
+                  physionet_mitbih_119_hea: { domain: 'Metadados de Cabeçalho de Cardiologia Clínica (MIT-BIH Registro 119)', license: 'ODC-By-1.0 (Dados Abertos PhysioNet)' },
+                  physionet_mitbih_119_atr: { domain: 'Anotações de Batimentos Cardíacos Clínicos (MIT-BIH Registro 119, 444 PVCs)', license: 'ODC-By-1.0 (Dados Abertos PhysioNet)' },
+                  noaa_oisst_v2_ltm: { domain: 'Clima e Oceanografia Física (Cubo Global SST NOAA OISST v2 [12, 180, 360])', license: 'Domínio Público Governo dos EUA (NOAA PSL)' },
+                  noaa_oisst_v2_lsmask: { domain: 'Máscara Continental Terra-Mar Global (NOAA OISST v2 Grade 1°, 31,76% Terra Seca)', license: 'Domínio Público Governo dos EUA (NOAA PSL)' },
+                  rosat_allsky_soft_xray: { domain: 'Astrofísica de Raios-X de Alta Energia (Mapa Celeste Max-Planck / NASA ROSAT)', license: 'BSD-3-Clause / Arquivo Astronômico Público' },
+                };
+                const ptProv = lang === 'pt' ? provPtMap[prov.id] : undefined;
+                return (
                 <div className="p-3 rounded-xl bg-zinc-900/50 border border-zinc-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-zinc-400">
                   <div className="space-y-0.5">
                     <div className="text-zinc-200 font-bold">
-                      {prov.domain} · <span className="text-emerald-300">{prov.license}</span>
+                      {ptProv ? ptProv.domain : prov.domain} · <span className="text-emerald-300">{ptProv ? ptProv.license : prov.license}</span>
                     </div>
                     <div className="text-zinc-400 font-sans text-[11px]">{prov.citation}</div>
                     <div className="text-[10px] text-zinc-500 break-all">
@@ -2871,7 +2895,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
-              )}
+                );
+              })()}
             </div>
           );
         })()}

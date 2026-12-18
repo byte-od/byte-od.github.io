@@ -214,7 +214,7 @@ export const PROJECTS_PT: ProjectData[] = [
     summary:
       'Arquitetura fundacional Pós-Transformer pura pré-treinada Tabula Rasa em NVIDIA A100-SXM4-40GB sem nenhum componente legado de Transformers (0 nn.Linear, 0 ReLU/SwiGLU, 0 Softmax/exp, 0 RMSNorm, 0 RoPE inteiro, 0 BPE fixo, 0 AdamW), acelerada 58,76x em CPU via ScarCodec C99/SIMD desacoplado.',
     details: [
-      'Reticulado Gosset E8 de 1,000 bpw + Cicatrizes Atômicas Ternárias {-1,0,+1}: Empacota 240 raízes mínimas de E8 + vácuo 0x00 + 15 âncoras Hadamard em 4 KB L1 (1,87 MiB vs 17,26 MiB Dense FP16 = 9,22x menor, choque PTQ 1,2e-7).',
+      'Reticulado Gosset E8 de 1,000 bpw + Cicatrizes Atômicas Ternárias {-1,0,+1}: Empacota 240 raízes mínimas de E8 + vácuo 0x00 + 15 âncoras Hadamard em 4 KB L1 (1,87 MiB vs 17,26 MiB FP16 Denso = 9,22x menor, choque PTQ 1,2e-7).',
       'EDO Simplética Reversível de Cayley-Woodbury + Scan Chunkwise WY: Atinge 306,87x de speedup no scan paralelo (25,09 ms vs 7.698,57 ms) e 11,65x menos VRAM de ativação na A100, além de 32,98% de economia adaptativa S1/S2.',
       'Barramento Central Kalman-Scar Causal de 1 Salto (129,0 KB, Δ = +0 B): Copia PINs inéditos de 3 dígitos com 100,0% (T=96, 160) e 75,0% fora da distribuição (T=512 = 32x o anel local R=16), onde o DenseByteTransformer FP16 marca 0,0%.',
       'Simplex Tsallis-1.5 Sem Softmax & Abstenção 0x00: Gera 98,25% de zeros exatos, 16/16 (100%) de abstenção por vácuo 0x00 fora do cone (0/16 Denso), alinhamento S_world PT/ES/FR <-> EN > 0,986 (0 Procrustes) e 86/96 em cartuchos .uscar Zero-SGD.',
@@ -238,7 +238,7 @@ export const PROJECTS_PT: ProjectData[] = [
       'Arquitetura fundacional Scar-Native completa pré-treinada 100% do zero (t = 0, zero pesos pré-treinados, zero nn.Linear) em NVIDIA A100 com substratos VQ4 compartilhados por estágio, Especialistas MoS Direcionais ReLU INT4, SCache Dual-Tier O(1), cartuchos mos-digest de 4 KB e token epistêmico nativo <abstain>.',
     details: [
       'Substratos Universais VQ4 Compartilhados por Estágio + Stage-Streaming Sequencial: Ancora grupos de camadas a bases D4-LUT256 VQ4-STE compartilhadas diferenciadas por cicatrizes de identidade INT4-STE e Especialistas MoS Direcionais ReLU Top-k (Shaders #23–#24, 0,000000 KL PTQ, PPL held-out 1,395 vs 1,583 Denso FP16).',
-      'Scan Paralelo Chunkwise WY Widrow-Hoff + SCache Dual-Tier O(1): Treina 12,63x mais rápido em Tensor Cores A100 combinando RoPE Sinks + Anel Deslizante + Micro-Pages por Surpresa + Widrow-Hoff W_scar em VRAM estritamente O(1) (Shaders #25–#26, 100,0% passkey até T = 567, Δ = +0 B).',
+      'Scan Paralelo Chunkwise WY Widrow-Hoff + SCache Dual-Tier O(1): Treina 12,63x mais rápido em Tensor Cores A100 combinando RoPE Sinks + Anel Deslizante + Micropáginas por Surpresa + Widrow-Hoff W_scar em VRAM estritamente O(1) (Shaders #25–#26, 100,0% passkey até T = 567, Δ = +0 B).',
       'Compilador mos-digest + Procrustes Ortogonal R_lang ∈ SO(D): Compila documentos Markdown em inglês para cartuchos .scarstore HTTP 206 alinhados a páginas de 4 KB (0 SGD no tronco) disparando em PT, EN, ES e FR.',
       'Limpeza LGPD 0x00 por Documento & <abstain> Nativo: Zera fisicamente todos os cartuchos de um documento em < 0,2 ms com Δlogits = 0,00000000 em tarefas não-relacionadas e emissão nativa de <abstain> (id=14) fora do cone.',
       'Escala para v6-Frontier (96L, d=8192) em 4,36 GiB MoS-LRU (0,91 GiB em streaming por estágio) contra ~205 GiB Denso+128K KV, com paridade cos > 0,99999 nos 26 compute shaders WebGPU WGSL 1.0.',
@@ -282,7 +282,7 @@ export const PROJECTS_PT: ProjectData[] = [
     badge: '✦ Fluxo OT 3D · 12 Shaders WGSL',
     category: 'spatial_physical',
     featured: true,
-    specs: '11,85M Params ScarNative · Shard 3,87 MiB · 1.024 Pts em 86,45 ms WebGPU',
+    specs: '11,85M Parâm. ScarNative · Shard 3,87 MiB · 1.024 Pts em 86,45 ms WebGPU',
     summary:
       'Gerador contínuo de nuvens de pontos 3D via Optimal-Transport Rectified Flow construído 100% com ScarNativeLinear (D4-LUT256 VQ4-STE, zero nn.Linear, zero catálogo pré-definido), condicionado diretamente em latentes invariantes a idioma P_⊥lang da Camada 23.',
     details: [
@@ -309,10 +309,10 @@ export const PROJECTS_PT: ProjectData[] = [
     summary:
       'Biblioteca nativa C11/SIMD, Apple Metal Zero-Copy e NVIDIA CUDA sem dependências externas publicada no Paper 1 (Zenodo DOI 10.5281/zenodo.25297999, commit eb455b7) sobre 25 arquivos públicos de física SHA-256 (1992–2026: JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a e Noto 2024).',
     details: [
-      '25 Arquivos Públicos de Física (16 Classic v2 + 9 Modern v3, 82,85 MB): ScarCodec VQ4 supera o ZFP 1.0.1 fixed-rate em RMSE em 7/8 Classic v2 (1,10x–2,76x) e 8/8 Modern v3 (1,40x–4,33x), atingindo 4,67x menor RMSE e 157,2x menor erro de pico em raios-X no eROSITA DR1 E8, 6,23x menor erro float64 no LIGO O4a e 0,000000 °C de sangramento continental (vs. 40,0 °C no NOAA v2.1 e 25,0–41,0 °C no NOAA v2).',
+      '25 Arquivos Públicos de Física (16 Clássicos v2 + 9 Modernos v3, 82,85 MB): ScarCodec VQ4 supera o ZFP 1.0.1 (taxa fixa) em RMSE em 7/8 Clássicos v2 (1,10x–2,76x) e 8/8 Modernos v3 (1,40x–4,33x), atingindo 4,67x menor RMSE e 157,2x menor erro de pico em raios-X no eROSITA DR1 E8, 6,23x menor erro float64 no LIGO O4a e 0,000000 °C de sangramento continental (vs. 40,0 °C no NOAA v2.1 e 25,0–41,0 °C no NOAA v2).',
       'Máscara NaN Nativa & Busca O(1) mmap em 0,334 µs: Preserva 100% dos NaNs em 4/4 arquivos FITS 2D brutos em um único container ScarBlockViewV6 onde o SPERR 0.8.5 aborta com SIGABRT em 5/5 arquivos com NaN bruto.',
-      'Throughput em GPU & Zarr v3: 141,9 GB/s na decodificação 2D residente em H100 (kernel L2-hot, sem PCIe), 44,3 GB/s em projeção espectral 3D na L4, SC2DSCAR v2/v3, SCARNDv1 e SZR6 v2 (14 dtypes Zarr v3).',
-      'Sismologia & Transparência de Escopo: Maior cosseno STA/LTA (0,99809, deslocamento -19 amostras vs. +5 SPERR) no Noto 2024 BHZ 40 Hz a ~8,55x, acompanhado de seção completa de Escopo e Limitações indicando onde SZ3, SPERR, ZFP variable-rate e C-Blosc2 seguem superiores.',
+      'Vazão em GPU & Zarr v3: 141,9 GB/s na decodificação 2D residente em H100 (kernel L2-hot, sem PCIe), 44,3 GB/s em projeção espectral 3D na L4, SC2DSCAR v2/v3, SCARNDv1 e SZR6 v2 (14 dtypes Zarr v3).',
+      'Sismologia & Transparência de Escopo: Maior cosseno STA/LTA (0,99809, deslocamento -19 amostras vs. +5 SPERR) no Noto 2024 BHZ 40 Hz a ~8,55x, acompanhado de seção completa de Escopo e Limitações indicando onde SZ3, SPERR, ZFP (taxa variável) e C-Blosc2 seguem superiores.',
     ],
     techStack: ['C11/SIMD', 'Apple Metal', 'NVIDIA CUDA', 'SC2DSCAR v2/v3', 'SZR6 Zarr v3', 'SCache O(1)'],
     githubUrl: 'https://github.com/byte-od/mixture-of-scars/tree/eb455b7/paper_latex/paper1_scientific_scarcodec/reproducibility',
