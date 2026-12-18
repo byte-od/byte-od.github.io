@@ -2,8 +2,8 @@
 > Comprehensive machine-readable specification of Scar-Cache / ScarCodec v7.1.0, Associative SCache O(1), and Mixture of Scars (MoS).
 > Paper 0 DOI: 10.5281/zenodo.25334547 | Paper 0.1 DOI: 10.5281/zenodo.25308166 | Paper 1 DOI: 10.5281/zenodo.25297999 | ORCID: 0009-0002-0030-5296 | Dashboard: https://byte-od.github.io/painel/ | Contact: reisfilho1116@gmail.com
 
-## 1. Sovereign Native Stack (`native/` — Zero Third-Party Dependencies · Apache-2.0)
-All active core algorithms reside in `native/` (`C11/SIMD`, `Apple Metal Zero-Copy`, `NVIDIA CUDA 80GB C++20/PTX`), linking exclusively against standard OS/GPU libraries with zero Python/PyTorch/NumPy runtime dependencies:
+## 1. Sovereign Native Stack (`native/` — Zero Third-Party Dependencies · Open-Core Apache-2.0)
+All active open-source core algorithms reside in `native/` (`C11/SIMD`, `Apple Metal Zero-Copy`, `NVIDIA CUDA 80GB C++20/PTX`) under **Apache-2.0**, linking exclusively against standard OS/GPU libraries with zero Python/PyTorch/NumPy runtime dependencies. Commercial industrial connectors (`IEC 61850`/`OPC-UA`/`SEG-Y`/`DICOM`/distributed cloud HTTP-Range), production security daemons (`eBPF`/`WAF`/`MCP`), RTOS/FPGA ports, and large-scale trained models are offered separately under Byte-OD commercial licensing:
 
 - **Bilateral `2^E`-Equilibrated Lattice-Shock Compression (`SC2DSCAR v2/v3`, `SCARNDv1`, `SZR6 v2`)**:
   - Lossless Sterbenz-Dekker `2^E` scaling spans 29+ orders of magnitude (`10^-21` gravitational-wave strain to `1.5e8` photon counts) with exact built-in validity/NaN bitmasks (`uint64` zero-bleed isolation).

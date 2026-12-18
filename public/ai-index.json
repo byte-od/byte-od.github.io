@@ -9,6 +9,7 @@
   "paper1_zenodo_doi": "https://doi.org/10.5281/zenodo.25297999",
   "historical_mos_doi": "https://doi.org/10.5281/zenodo.24172784",
   "code_license": "Apache-2.0",
+  "commercial_model": "Open-Core (Apache-2.0 scientific core & Zarr/HDF5/LibPressio plugins; Byte-OD commercial licensing for industrial connectors, production security daemons, embedded RTOS/FPGA ports, large-scale trained models & SLA)",
   "orcid": "https://orcid.org/0009-0002-0030-5296",
   "reproducibility_commit": "eb455b7",
   "description": "Independent research by Julio Cesar da Costa Reis Filho (Byte-OD): self-contained zero-dependency Apache-2.0 C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library — Paper 0 Unified Mathematical Operators (DOI 10.5281/zenodo.25334547), Paper 0.1 Constant-RAM O(1) Streaming Memory (DOI 10.5281/zenodo.25308166), and Paper 1 Scientific ScarCodec v7.1.0 (DOI 10.5281/zenodo.25297999 across 25 SHA-256 public physical archives), Mixture of Scars (MoS), PointScarFlow v1.0, and AURA / System One.",

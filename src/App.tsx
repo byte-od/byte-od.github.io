@@ -520,6 +520,15 @@ export default function App() {
                 : 'Independent researcher (Byte-OD) and creator of native ScarCodec v7.1.0 (C11/SIMD, Apple Metal Zero-Copy, NVIDIA CUDA), constant-memory O(1) SCache (Δbytes = 0), Mixture of Scars (MoS), PointScarFlow 3D, and AURA / System One. Paper 0 (DOI 10.5281/zenodo.25334547), Paper 0.1 (DOI 10.5281/zenodo.25308166), and Paper 1 (DOI 10.5281/zenodo.25297999) published on Zenodo (ORCID 0009-0002-0030-5296). Open to real-world data testing (observatories, climate, seismology, telemetry, HPC) and R&D collaborations.'}
             </p>
 
+            <div className="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800/90 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              <span className="font-mono font-bold text-[#adff2f] uppercase tracking-wider mr-2">
+                {lang === 'pt' ? 'Modelo Open-Core & Licenciamento Comercial:' : 'Open-Core & Commercial Licensing:'}
+              </span>
+              {lang === 'pt'
+                ? 'Núcleo científico, formatos abertos e plugins Zarr v3 / HDF5 / LibPressio são distribuídos sob Apache-2.0. Conectores industriais e regulados (energia IEC 61850/OPC-UA, óleo & gás SEG-Y, saúde DICOM, S3 Range distribuído), segurança comportamental em produção (eBPF/WAF/MCP), ports embarcados RTOS/FPGA, modelos treinados em escala e pacotes SLA estão disponíveis sob licenciamento comercial via Byte-OD.'
+                : 'The core scientific library, open container specs, and Zarr v3 / HDF5 / LibPressio plugins are released under Apache-2.0. Industrial and regulated connectors (IEC 61850/OPC-UA energy, SEG-Y seismic, DICOM, distributed cloud HTTP-Range), production behavioral security daemons (eBPF/WAF/MCP), embedded RTOS/FPGA ports, large-scale trained models, and SLA/compliance packages are available under commercial licensing via Byte-OD.'}
+            </div>
+
             <ContactPromptConsole
               lang={lang}
               onOpenTerminal={() => setIsTerminalOpen(true)}

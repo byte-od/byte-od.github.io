@@ -10,7 +10,7 @@ paper0_1_zenodo_doi: https://doi.org/10.5281/zenodo.25308166
 paper1_zenodo_doi: https://doi.org/10.5281/zenodo.25297999
 historical_mos_doi: https://doi.org/10.5281/zenodo.24172784
 mos_repository: https://github.com/byte-od/mixture-of-scars
-code_license: Apache-2.0
+code_license: Apache-2.0 (Open-Core: scientific core & Zarr/HDF5/LibPressio plugins open; industrial/enterprise connectors, production security daemons, RTOS/FPGA ports & large-scale trained weights licensed commercially via Byte-OD)
 reproducibility_commit_paper0: 9c35b04
 reproducibility_commit_paper0_1: 0a12018
 reproducibility_commit_paper1: eb455b7
