@@ -24,9 +24,9 @@
   "sections": [
     {
       "id": "painel",
-      "title": "Unified Research Dashboard v7.1.0, Papers 0 / 0.1 / 1 & 5-Paper Roadmap (/painel/)",
+      "title": "Unified Research Dashboard v7.1.0, Papers 0 / 0.1 / 1 & 10-Paper / 4-Frontier (A–D) Roadmap (/painel/)",
       "url": "https://byte-od.github.io/painel/",
-      "summary": "Consolidated interactive dashboard presenting Paper 0 (DOI 10.5281/zenodo.25334547, 8 unified C11 theorems), Paper 0.1 (DOI 10.5281/zenodo.25308166, 72.1 KiB Constant-RAM O(1) streaming across 14 public streams & T=10^7), Paper 1 (DOI 10.5281/zenodo.25297999, 25 SHA-256 public physical archives, 82.85 MB, 1992-2026), 47,214/0-failure verification gate, Scope & Limitations, and the 5-paper publication roadmap."
+      "summary": "Consolidated interactive dashboard presenting Paper 0 (DOI 10.5281/zenodo.25334547, 8 unified C11 theorems + v2 hardened), Paper 0.1 (DOI 10.5281/zenodo.25308166, 72.1 KiB Constant-RAM O(1) streaming across 14 public streams & T=10^7), Paper 1 (DOI 10.5281/zenodo.25297999, 25 SHA-256 public physical archives, 82.85 MB, 1992-2026), 47,214/0-failure verification gate, Scope & Limitations, and the 10-paper & 4-frontier (A–D) publication roadmap."
     },
     {
       "id": "physical-scar-lab",

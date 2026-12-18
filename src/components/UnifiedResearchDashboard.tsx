@@ -100,7 +100,7 @@ export const UnifiedResearchDashboard: React.FC<UnifiedResearchDashboardProps> =
     },
     {
       id: 'papers',
-      label: lang === 'pt' ? '4. Série de 5 Papers & Figuras' : '4. 5-Paper Series & Figures',
+      label: lang === 'pt' ? '4. Série de 10 Papers & Figuras' : '4. 10-Paper Series & Figures',
       icon: Layers,
     },
   ];
@@ -170,8 +170,8 @@ export const UnifiedResearchDashboard: React.FC<UnifiedResearchDashboardProps> =
 
         <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
           {lang === 'pt'
-            ? 'Benchmarks Reais (25 Arquivos), Série de 5 Papers & Roadmap Técnico'
-            : 'Real Benchmarks (25 Archives), 5-Paper Series & Technical Roadmap'}
+            ? 'Benchmarks Reais (25 Arquivos), Série de 10 Papers & 4 Fronteiras (A–D)'
+            : 'Real Benchmarks (25 Archives), 10-Paper Series & 4 Frontiers (A–D)'}
         </h2>
         <p className="text-sm text-zinc-400 max-w-4xl">
           {lang === 'pt'

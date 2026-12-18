@@ -79,8 +79,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       cta: lang === 'pt' ? 'Abrir painel' : 'Open dashboard',
       desc:
         lang === 'pt'
-          ? '25 arquivos reais (JWST, eROSITA, NOAA, Noto, LIGO), 5 Papers & Roadmap completo'
-          : '25 real archives (JWST, eROSITA, NOAA, Noto, LIGO), 5-Paper series & full roadmap',
+          ? '25 arquivos reais (JWST, eROSITA, NOAA, Noto, LIGO), 10 Papers & 4 Fronteiras (A–D)'
+          : '25 real archives (JWST, eROSITA, NOAA, Noto, LIGO), 10-Paper series & 4 Frontiers (A–D)',
       icon: Sparkles,
       accent: '#adff2f',
       glowBorder: 'border-[#adff2f]/60 hover:border-[#adff2f]',
@@ -117,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
     {
       href: '#painel',
-      label: lang === 'pt' ? 'Painel Consolidado & 5 Papers' : 'Consolidated Dashboard & 5 Papers',
+      label: lang === 'pt' ? 'Painel Consolidado & 10 Papers' : 'Consolidated Dashboard & 10 Papers',
       desc:
         lang === 'pt'
           ? '25 benchmarks vs ZFP/SZ3/SPERR/Blosc2, figuras do Paper 1 & Roadmap completo'

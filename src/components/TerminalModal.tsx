@@ -91,7 +91,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
   scarnative         - ScarNativeLM v6.0 (Tabula Rasa D4-LUT256 VQ4-STE, 26 Shaders WGSL & Dual-Tier O(1))
   pointscar          - PointScarFlow v1.0 (Fluxo 3D OT Contínuo em 12 Shaders WGSL, 86,45 ms)
   aura / s1          - AURA / System One (Origem do GradientScarMemory 34,8 KB & Batedores)
-  zenodo / papers    - Paper 1 DOI (10.5281/zenodo.25297999) + Série de 5 Papers + Preprints Históricos
+  zenodo / papers    - Paper 1 DOI (10.5281/zenodo.25297999) + Série de 10 Papers & 4 Fronteiras (A–D) + Preprints
   projects           - Listar os ${projects.length} pilares do Ecossistema Scar
   agent / llms       - Dossiê estruturado para agentes de IA (/llms.txt)
   contact            - Coordenadas diretas do autor (${portfolioInfo.name})
@@ -104,7 +104,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
   scarnative         - ScarNativeLM v6.0 (Tabula Rasa D4-LUT256 VQ4-STE, 26 WGSL Shaders & Dual-Tier O(1))
   pointscar          - PointScarFlow v1.0 (Continuous 3D OT Flow in 12 WGSL Shaders, 86.45 ms)
   aura / s1          - AURA / System One (Origin of 34.8 KB GradientScarMemory & Frontier Scouts)
-  zenodo / papers    - Paper 1 DOI (10.5281/zenodo.25297999) + 5-Paper Series + Historical Preprints
+  zenodo / papers    - Paper 1 DOI (10.5281/zenodo.25297999) + 10-Paper Series & 4 Frontiers (A–D) + Preprints
   projects           - List all ${projects.length} Scar Ecosystem pillars
   agent / llms       - Structured AI agent specification (/llms.txt)
   contact            - Direct author coordinates (${portfolioInfo.name})
@@ -217,35 +217,47 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
       newLogs.push({
         type: 'output',
         text: isPt
-          ? `[PUBLICAÇÕES CIENTÍFICAS ZENODO & SÉRIE DE 5 PAPERS]
-  Paper 0 (Publicado · 17/dez/2026 · v1.0.0):
+          ? `[PUBLICAÇÕES CIENTÍFICAS ZENODO & SÉRIE DE 10 PAPERS / 4 FRONTEIRAS (A–D)]
+  Paper 0 (v1 Publicado · 17/dez/2026 | v2 Blindado pronto em d516e12):
     DOI: 10.5281/zenodo.25334547 (https://doi.org/10.5281/zenodo.25334547)
-    Escopo: Operadores numéricos unificados em C11 (8 teoremas, 2^E 0-ULP, Zona Morta H8 225/240 + E8-MultiShell, Cayley-Woodbury 43,6x, Behrens-Scharf, Tsallis-1.5, CRC32 GF(2) 58,0x, Noble-8 √7-2, commit 9c35b04)
-  Paper 0.1 (Publicado · 16/dez/2026 · v1.0.0):
+    Escopo: Operadores numéricos unificados em C11 (8 teoremas, DAZ-CLZ 2^E 0-ULP, Zona Morta H8 225/240 + E8-MultiShell, C^5\\C^6 & ψ'_hard, Cayley-Woodbury 43,6x + bypass 10^4, Behrens-Scharf exato, Tsallis-1.5 Bregman+slack & Top-1 0,39052429, CRC32 F_2 L>=5 B, Noble-8 128-bit)
+  Paper 0.1 (Publicado · 16/dez/2026 · v1.0.0 | v2 Journal mapeado):
     DOI: 10.5281/zenodo.25308166 (https://doi.org/10.5281/zenodo.25308166)
     Escopo: Motor nativo C11 de streaming contínuo RAM O(1) (72,1 KiB, ΔRSS=0 B em T=10^7, 402,6 MiB/s, 7/12 AUROC, .uscar v2 mmap, commit 0a12018)
-  Paper 1 (Publicado · 16/dez/2026 · v4.0.0):
+  Paper 1 (Publicado · 16/dez/2026 · v4.0.0) & Extensão 1b:
     DOI: 10.5281/zenodo.25297999 (https://doi.org/10.5281/zenodo.25297999)
-    Escopo: ScarCodec v7.1.0 nativo C11/Metal/CUDA em 25 arquivos públicos de física (commit eb455b7)
+    Escopo: ScarCodec v7.1.0 nativo C11/Metal/CUDA em 25 arquivos públicos de física (commit eb455b7) + Paper 1b (E8-MultiShell 2-bit)
   Preprints Históricos de IA / MoS (v1.0 – v5.0):
     DOI: 10.5281/zenodo.24172784 (https://doi.org/10.5281/zenodo.24172784)
-  Próximos na Série (paper_latex/PAPER_ROADMAP.md):
-    Paper 2 (IA Pós-Backprop MoS + Titan 80GB) · Paper 3 (Cibersegurança Fail-Closed)
+  7 Trilhas Independentes em Evolução (paper_latex/PAPER_ROADMAP.md):
+    Paper 2a (IA Pós-Backprop MoS + SCache O(1), Waves 1–5 sm_80/89/120, Titan G4 96 GiB)
+    Paper 2b (Operadores E8-MultiShell + INT4-B64 em Qwen3-32B no Mac M2 Pro 16 GB)
+    Paper 3  (Cibersegurança Fail-Closed: Unlearning <1 ms Woodbury 0% colateral, AEAD off-FTL, DualPH, IDS Branch C, libFuzzer 100M+)
+    Paper 4  (Fronteira A: Integradores Simpléticos Cayley+Dekker 96.600x vs RK4 + BW16 + Noble-8 128-bit)
+    Paper 5  (Fronteira C: SCache Federado Comutativo & Unlearning Multi-Tenant Verificável)
+    Paper 6  (Fronteira B: Co-Design Unified-Memory Metal bytesNoCopy/ICB + CUDA Dekker-WMMA & SZR6 v3 4D)
+    Paper 7  (Fronteira D — 4ª Fronteira Teórica: Termodinâmica Bregman–Tsallis α∈(1,2] & Paisagens de Landau ψ_{τ,p}, p>=3)
   ORCID do Autor:     0009-0002-0030-5296`
-          : `[ZENODO SCIENTIFIC RELEASES & 5-PAPER SERIES]
-  Paper 0 (Published · Dec 17, 2026 · v1.0.0):
+          : `[ZENODO SCIENTIFIC RELEASES & 10-PAPER SERIES / 4 FRONTIERS (A–D)]
+  Paper 0 (v1 Published · Dec 17, 2026 | v2 Hardened ready at d516e12):
     DOI: 10.5281/zenodo.25334547 (https://doi.org/10.5281/zenodo.25334547)
-    Scope: Unified C11 finite-precision operators (8 theorems, 2^E 0-ULP, H8 225/240 Dead-Zone + E8-MultiShell, Cayley-Woodbury 43.6x, Behrens-Scharf, Tsallis-1.5, GF(2) CRC32 58.0x, Noble-8 √7-2, commit 9c35b04)
-  Paper 0.1 (Published · Dec 16, 2026 · v1.0.0):
+    Scope: Unified C11 finite-precision operators (8 theorems, DAZ-CLZ 2^E 0-ULP, H8 225/240 Dead-Zone + E8-MultiShell, C^5\\C^6 & ψ'_hard, Cayley-Woodbury 43.6x + 10^4 bypass, exact Behrens-Scharf, Tsallis-1.5 Bregman+slack & Top-1 0.39052429, F_2 CRC32 L>=5 B, 128-bit Noble-8)
+  Paper 0.1 (Published · Dec 16, 2026 · v1.0.0 | Journal v2 mapped):
     DOI: 10.5281/zenodo.25308166 (https://doi.org/10.5281/zenodo.25308166)
     Scope: Native C11 Constant-RAM O(1) streaming engine (72.1 KiB, ΔRSS=0 B at T=10^7, 402.6 MiB/s, 7/12 AD AUROC, .uscar v2 mmap, commit 0a12018)
-  Paper 1 (Published · Dec 16, 2026 · v4.0.0):
+  Paper 1 (Published · Dec 16, 2026 · v4.0.0) & Paper 1b Extension:
     DOI: 10.5281/zenodo.25297999 (https://doi.org/10.5281/zenodo.25297999)
-    Scope: Native C11/Metal/CUDA ScarCodec v7.1.0 across 25 public physical archives (commit eb455b7)
+    Scope: Native C11/Metal/CUDA ScarCodec v7.1.0 across 25 public physical archives (commit eb455b7) + Paper 1b (2-bit E8-MultiShell)
   Historical AI / MoS Preprints (v1.0 – v5.0):
     DOI: 10.5281/zenodo.24172784 (https://doi.org/10.5281/zenodo.24172784)
-  Upcoming Series (paper_latex/PAPER_ROADMAP.md):
-    Paper 2 (Post-Backprop AI MoS + Titan 80GB) · Paper 3 (Fail-Closed Cybersecurity)
+  7 Independent Evolving Tracks (paper_latex/PAPER_ROADMAP.md):
+    Paper 2a (Sovereign Post-Backprop AI MoS + O(1) SCache, Waves 1–5 sm_80/89/120, 96 GiB Blackwell G4)
+    Paper 2b (External Qwen3-32B Operators: E8-MultiShell + INT4-B64 on 16 GB Mac M2 Pro)
+    Paper 3  (Fail-Closed Cybersecurity: <1 ms Woodbury 0% collateral unlearning, off-FTL AEAD, DualPH, Branch C IDS, libFuzzer 100M+)
+    Paper 4  (Frontier A: Symplectic Cayley+Dekker Integrators 96,600x vs RK4 + BW16 + 128-bit Noble-8)
+    Paper 5  (Frontier C: Commutative Federated SCache & Verifiable Multi-Tenant Unlearning)
+    Paper 6  (Frontier B: Unified-Memory Co-Design Metal bytesNoCopy/ICB + CUDA Dekker-WMMA & 4D SZR6 v3)
+    Paper 7  (Frontier D — 4th Theoretical Frontier: Bregman–Tsallis α∈(1,2] Thermodynamics & Landau Potentials ψ_{τ,p}, p>=3)
   Author ORCID:       0009-0002-0030-5296`,
       });
     } else if (lower === 'projects' || lower === 'projetos') {

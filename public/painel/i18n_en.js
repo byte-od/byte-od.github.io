@@ -480,11 +480,11 @@ window.SCAR_PANEL_I18N_EN = {
     rm_done_paper1_zenodo: {
       categoryLabel: "Scientific Publication · Paper 1 (Zenodo)",
       badge: "Published · Dec 16 (v4.0.0)",
-      title: "Paper 1 Published on Zenodo (DOI 10.5281/zenodo.25297999) + Reproducibility Suite + 5-Paper Roadmap",
+      title: "Paper 1 Published on Zenodo (DOI 10.5281/zenodo.25297999) + Reproducibility Suite + Launch of Editorial Series",
       plain: "Paper 1 published on Zenodo focusing 100% on scientific array compression & physics (15 pages, 53 verified references, 4 main + 4 supplementary vector figures) with a self-contained macOS/Linux reproducibility suite audited across 3 independent rounds.",
       sectors: "Zenodo · arXiv (cs.DC / astro-ph.IM) · ACM TOMS / SC / IEEE TPDS",
       proof: "DOI 10.5281/zenodo.25297999, commit eb455b7, 3 independent review rounds (Reproducibility + Hostile + Senior Editor), 25/25 SHA-256",
-      whyFit: "Establishes public scientific priority with a permanent DOI and full Scope & Limitations candor, launching the 5-paper independent publication series (0, 0.1, 1, 2, 3).",
+      whyFit: "Establishes public scientific priority with a permanent DOI and full Scope & Limitations candor, launching the initial 5-paper series (now expanded to 10 independent tracks & 4 theoretical frontiers A–D).",
       mathUsed: "SC2DSCAR v2/v3, SCARNDv1, SZR6 v2, O(1) ScarBlockViewV6, ZERO_MASK/POPCNT_NANMASK, Behrens–Scharf + Branch C, O(1) SCache.",
       caveat: "Next impact steps: arXiv submission + formal peer review (JOSS / Astronomy & Computing / ACM TOMS) and LibPressio / HDF5 / Zarr v3 plugins."
     },
@@ -854,12 +854,12 @@ window.SCAR_PANEL_I18N_EN = {
     rm_sci_paper: {
       categoryLabel: "AI, Science & Industry",
       badge: "H1 · 0–6m",
-      title: "Formal Peer Review & 5-Paper Series (Papers 0, 0.1 & 1 Published; 2 & 3 Next)",
-      plain: "Paper 0 (DOI 10.5281/zenodo.25334547), Paper 0.1 (DOI 10.5281/zenodo.25308166), and Paper 1 (DOI 10.5281/zenodo.25297999) are published on Zenodo. Next: advance Paper 2 (Sovereign AI MoS + 80GB Titan) and Paper 3 (Fail-Closed Cybersecurity).",
-      sectors: "arXiv, JOSS, ACM TOMS, SIAM SISC, IEEE TIT, VLDB, ICML/NeurIPS, IEEE S&P",
-      proof: "Paper 0 (25334547) + Paper 0.1 (25308166) + Paper 1 (25297999) published + mandatory 3-role independent audit per paper",
-      whyFit: "With Paper 1 audited and reproducible in 1 command (make reproduce), the modular series isolates theory, streaming, physics, AI, and security without scope creep.",
-      mathUsed: "All 8 Physics Lab solutions certified in v7.1.0 + 5-Paper Roadmap in paper_latex/PAPER_ROADMAP.md.",
+      title: "10-Paper Editorial Series (0, 0.1, 1/1b, 2a, 2b, 3, 4, 5, 6, 7) & 4 Theoretical Frontiers (A–D)",
+      plain: "Papers 0 (10.5281/zenodo.25334547, evolving to v2), 0.1 (10.5281/zenodo.25308166), and 1 (10.5281/zenodo.25297999) are published on Zenodo with 3/3 CLEAN_ZERO_BUGS. Post-mathematical exploration (13 specialists, 25/25 C11 micro-experiments), the roadmap expanded to 10 non-overlapping tracks: 0 (v2), 0.1 (+v2), 1/1b, 2a (Wave 5 Titan AI), 2b (Qwen3-32B), 3 (Woodbury/AEAD/DualPH Cybersecurity), and 4 independent frontiers: Frontier A / Paper 4 (Symplectic Integrators), Frontier C / Paper 5 (Federated SCache), Frontier B / Paper 6 (Unified-Memory Hardware & 4D), and Frontier D / Paper 7 (4th Theoretical Frontier, 2-tier: concrete (α=1.5, p=3) case in Paper 0 v2 + bpb_eps/PPMI-1.5 bridge in Paper 2a; general Bregman–Tsallis (α ∈ (1,2], p ≥ 3) & Landau potential theory reserved for Paper 7).",
+      sectors: "arXiv, SIAM J. Sci. Comput., IEEE TIT, JMLR, ACM TOMS, VLDB, ICML/NeurIPS, MLSys, IEEE S&P, ACM CCS, ISCA/ASPLOS",
+      proof: "3 papers published on Zenodo + 25/25 isolated C11 micro-experiments + mandatory blind pre/post 3-role audit per release",
+      whyFit: "Clean separation of 2a/2b and all 4 frontiers (A–D) prevents claim overlap and multiplies scientific impact while staying 100% inside the sovereign native/ codebase.",
+      mathUsed: "Unified Scar Operator + 10-track Roadmap (Frontiers A–D) in paper_latex/PAPER_ROADMAP.md and completed Wave 5 in native/ROADMAP.md.",
       caveat: "Limitation: peer reviewers will also expect Linux x86/CUDA server benchmarks (already run on L4 and A100, including matched cuZFP/nvCOMP) and standard LIGO bandpass comparison."
     },
     rm_ai_scale_h1: {

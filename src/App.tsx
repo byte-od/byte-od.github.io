@@ -193,7 +193,7 @@ export default function App() {
               className="px-5 py-2.5 bg-[#adff2f] hover:bg-lime-300 text-black text-xs font-mono font-extrabold rounded-lg transition-all flex items-center gap-2 shadow-[0_0_24px_rgba(173,255,47,0.3)] cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
-              <span>{lang === 'pt' ? 'Painel Consolidado & 5 Papers' : 'Consolidated Dashboard & 5 Papers'}</span>
+              <span>{lang === 'pt' ? 'Painel Consolidado & 10 Papers' : 'Consolidated Dashboard & 10 Papers'}</span>
             </a>
 
             <a
@@ -282,7 +282,7 @@ export default function App() {
             <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               <div className="space-y-3 max-w-3xl">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[#adff2f]/15 text-[#adff2f] border border-[#adff2f]/40 shadow-xs">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg leading-snug text-[11px] font-mono font-bold bg-[#adff2f]/15 text-[#adff2f] border border-[#adff2f]/40 shadow-xs">
                     <Sparkles className="w-3.5 h-3.5 animate-pulse" />
                     {lang === 'pt'
                       ? 'PUBLICADO (DEZ/2026) · PAPER 1 SCARCODEC v7.1.0 · ZENODO v4.0.0'
@@ -382,7 +382,7 @@ export default function App() {
                   rel="noopener noreferrer"
                   className="px-5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-900 text-zinc-400 hover:text-white font-mono text-[11px] border border-zinc-800 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <span>{lang === 'pt' ? 'Roadmap dos 5 Papers' : '5-Paper Roadmap'}</span>
+                  <span>{lang === 'pt' ? 'Roadmap dos 10 Papers (A–D)' : '10-Paper Roadmap (A–D)'}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
@@ -390,7 +390,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* CHAPTER 01: CONSOLIDATED SCAR-CACHE DASHBOARD (25 BENCHMARKS, 5 PAPERS & ROADMAP) */}
+        {/* CHAPTER 01: CONSOLIDATED SCAR-CACHE DASHBOARD (25 BENCHMARKS, 10 PAPERS & 4 FRONTIERS) */}
         <UnifiedResearchDashboard lang={lang} />
 
         {/* CHAPTER 02: DOMAIN-INDEPENDENT PHYSICAL SCAR LAB (Browser Workbench) */}

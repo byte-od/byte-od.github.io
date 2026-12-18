@@ -52,7 +52,7 @@ All active core algorithms reside in `native/` (`C11/SIMD`, `Apple Metal Zero-Co
   6. **Tsallis-1.5 Simplex & Fenchel-Young (`2.22e-16`), `GF(2)` CRC32 (`58.0x` at 16 MiB), and Zero-Gaussian Frames / Noble-8 QMC**: Exposes `alpha_3 = 2*alpha_0 - 1` (`224/256` empty 2D bins) and proves its `sqrt(7)-2` Besicovitch fix (`0/256` empty bins).
 
 ## 3. Unified Dashboard & Interactive Physical Scar Lab on `byte-od.github.io`
-1. **Unified Research Dashboard (`/painel/` & `/#painel`)**: Interactive 4-tab dossier (All 25 Benchmarks, Plain-Language Guide, Full Technical Roadmap, 5-Paper Series & Paper 1 Figures).
+1. **Unified Research Dashboard (`/painel/` & `/#painel`)**: Interactive 4-tab dossier (All 25 Benchmarks, Plain-Language Guide, Full Technical Roadmap, 10-Paper & 4-Frontier (A–D) Series & Paper 1 Figures).
 2. **Physical Scar Lab (`#physical-scar-lab`)**: Client-side TypeScript scientific compression workbench on verbatim observational slices.
 3. **PointScarFlow v1.0**: `11.85M`-parameter (`3.87 MiB`) continuous 3D Optimal-Transport Rectified Flow (`12` WGSL shaders, `86.45 ms` on Apple M2).
 4. **AURA / System One (`#aura-origin`)**: Embodied Deep RL origin of `34.8 KB` `GradientScarMemory` (`SCache`), Frontier Ghost-Jump Scouts, and `0.23 ms` bare-CPU `UniversalS1Agent`.

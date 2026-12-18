@@ -51,12 +51,17 @@ Scar-Cache is a self-contained, zero-third-party-dependency native C11/SIMD, App
   - Algebraic **H8 Outer-Shell Dead-Zone Theorem** (`225/240` minimal `E8` rays unreachable by `H8` at any radius) + 0-ULP 2-bit dyadic `E8-MultiShell` (`240/240` cones, `+0.77` to `+2.54 dB` SQNR); `C^5` rational ternary surrogate (`L_tau = (2^(4/3)/3)*tau^(-2/3)`).
   - Symplectic Cayley-Woodbury Schur reduction (`43.6x` faster at `D=256, r=16`, `3.49e-7` reversal across `128` layers in `O(1)` memory); ridge-convex Behrens-Scharf bound & blind Branch C (`||P_C||_2 = 1`); exact Tsallis-1.5 Fenchel-Young (`2.22e-16`); `GF(2)` incremental CRC32 (`58.0x` faster at 16 MiB); and zero-Gaussian harmonic frames + Noble-8 QMC 2D audit (`alpha_3 = 2*alpha_0 - 1` -> exact `sqrt(7)-2` Besicovitch fix).
 
-### 4. Five-Paper Publication Series Roadmap
-- **Paper 0 (Published — `10.5281/zenodo.25334547`)**: Unified Numerical Operators for Finite-Precision Geometry (8 theorems, closed-form proofs, single-command C11 verification suite).
-- **Paper 0.1 (Published — `10.5281/zenodo.25308166`)**: Constant-RAM `O(1)` Continuous Streaming Memory (`ScarPhysicalSCacheO1`, `.uscar v2` `mmap`, `delta_bytes = 0`).
-- **Paper 1 (Published — `10.5281/zenodo.25297999`)**: Scientific Physical Array Compression (`ScarCodec v7.1.0`, 25 public archives, 1992–2026).
-- **Paper 2 (Planned)**: Sovereign Post-Backprop AI Architecture (`Mixture of Scars`, `UVV(8,16)`, reversible Cayley-Woodbury, `Riemannian Muon`, `.sfield.scar v9`).
-- **Paper 3 (Planned)**: High-Speed Streaming Cybersecurity & Epistemic Anomaly Detection via `SCache O(1)` + `.uscar v2`.
+### 4. Ten-Paper Publication Series & 4 Theoretical Frontiers (A–D)
+- **Paper 0 (Published v1 `10.5281/zenodo.25334547` · v2 Hardened ready at `d516e12`)**: Unified Numerical Operators for Finite-Precision Geometry (8 theorems, DAZ-CLZ, `H8` Dead-Zone + `E8-MultiShell`, `C^5\C^6` & `psi'_hard`, Cayley `10^4` bypass, exact Behrens-Scharf, Tsallis-1.5 Bregman+slack & Top-1 `0.39052429`, `F_2` CRC32 `L>=5 B`, 128-bit Noble-8).
+- **Paper 0.1 (Published v1 `10.5281/zenodo.25308166` · Journal v2 mapped)**: Constant-RAM `O(1)` Continuous Streaming Memory (`ScarPhysicalSCacheO1`, `72.1 KiB`, `delta_bytes = 0` at `T=10^7`, `.uscar v2` `mmap`).
+- **Paper 1 (Published `10.5281/zenodo.25297999`) & Paper 1b Extension**: Scientific Physical Array Compression (`ScarCodec v7.1.0`, 25 public archives 1992–2026) + 2-bit `E8-MultiShell` extension.
+- **Paper 2a (In Progress — Waves 1–5 certified `sm_80/89/120`, 96 GiB Blackwell G4)**: Sovereign Post-Backprop AI (`Mixture of Scars`, `UVV(8,16)`, reversible Cayley-Woodbury, `Riemannian Muon`, `.sfield.scar v9`).
+- **Paper 2b (Planned)**: External `Qwen3-32B` Operators Study (`E8-MultiShell + INT4-B64 + COL_SPIKE_FP16` on 16 GB Mac M2 Pro vs `llama.cpp`).
+- **Paper 3 (Planned)**: Fail-Closed Cybersecurity & `< 1 ms` Unlearning (`W_fast` Woodbury `0.00%` collateral, off-FTL `ChaCha20-Poly1305 AEAD`, `DualPH` `0%` FP, `Branch C` IDS, `libFuzzer 100M+`).
+- **Paper 4 (Frontier A — Planned)**: Symplectic & Crystallographic Integrators (`Cayley-Woodbury + 2-Slice Dekker` `96,600x` vs RK4 over 10k steps, `BW16`, 128-bit Noble-8).
+- **Paper 5 (Frontier C — Planned)**: Commutative Federated `SCache` & Verifiable Multi-Tenant Unlearning (`Woodbury + GGM + AEAD + DualPH`).
+- **Paper 6 (Frontier B — Planned)**: Unified-Memory Hardware Co-Design (`Apple Metal bytesNoCopy/ICB` + `CUDA Dekker-WMMA`) & `SZR6 v3` 4D PDEs.
+- **Paper 7 (Frontier D — 4th Theoretical Frontier, 2-Tier)**: General `alpha in (1,2]` Bregman-Tsallis thermodynamics & Landau potential landscapes `psi_{tau,p}` (`p >= 3`), separated cleanly from the concrete `(alpha=1.5, p=3)` case in Paper 0 v2.
 
 ### 5. Mixture of Scars (MoS), SCache O(1) & Physical Scar Lab
 - **72.7B Single-GPU Execution**: Streams all 80 layers of `Qwen2.5-72B` on a single 16 GB GPU with peak VRAM `<= 2.40 GB`; constant `SCache O(1)` replaces linear `O(T)` KV Cache with `delta_bytes = 0`.

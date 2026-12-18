@@ -25,6 +25,7 @@
       --sc-error: #dc2626;
       --sc-chart-2: #0284c7;
       --sc-chart-3: #7c3aed;
+      --sc-chart-4: #0f766e;
       --sc-chart-5: #c026d3;
       --sc-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
       color-scheme: light dark;
@@ -48,6 +49,7 @@
         --sc-error: #f87171;
         --sc-chart-2: #38bdf8;
         --sc-chart-3: #a78bfa;
+        --sc-chart-4: #2dd4bf;
         --sc-chart-5: #e879f9;
         --sc-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
       }
@@ -71,6 +73,7 @@
       --sc-error: #f87171;
       --sc-chart-2: #38bdf8;
       --sc-chart-3: #c4b5fd;
+      --sc-chart-4: #2dd4bf;
       --sc-chart-5: #e879f9;
       --sc-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
       color-scheme: dark;
@@ -325,6 +328,7 @@
     .bg-\[var\(--primary\)\] { background-color: var(--primary, var(--sc-primary)); }
     .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground, var(--sc-primary-fg)); }
     .text-\[var\(--chart-3\)\] { color: var(--chart-3, var(--sc-chart-3)); }
+    .text-\[var\(--chart-4\)\] { color: var(--chart-4, var(--sc-chart-4)); }
     .text-\[var\(--chart-5\)\] { color: var(--chart-5, var(--sc-chart-5)); }
     .hover\:opacity-80:hover { opacity: 0.8; }
     .hover\:opacity-85:hover { opacity: 0.85; }
@@ -434,7 +438,7 @@
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div class="space-y-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="hdrBadgeMain" class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-done">v7.1.0 Publicado &middot; Papers 0, 0.1 &amp; 1 no Zenodo &middot; 0 Depend&ecirc;ncias Externas</span>
+            <span id="hdrBadgeMain" class="text-xs font-semibold px-2.5 py-0.5 rounded-lg leading-snug badge-done">v7.1.0 Publicado &middot; Papers 0, 0.1 &amp; 1 no Zenodo &middot; 0 Depend&ecirc;ncias Externas</span>
             <span id="headerSubBadge" class="text-xs text-[var(--muted-foreground)]">C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA &middot; Commit eb455b7</span>
           </div>
           <h1 id="hdrTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
@@ -462,7 +466,7 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
         <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3">
           <div id="kpi1Label" class="text-xs text-[var(--muted-foreground)]">Paper 1 &amp; Stack Nativa</div>
-          <div class="text-xl font-bold tabular-nums mt-0.5">v7.1.0 &middot; 5 Papers</div>
+          <div class="text-xl font-bold tabular-nums mt-0.5">v7.1.0 &middot; 10 Papers</div>
           <div id="kpi1Sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">Paper 1 no Zenodo (v4.0.0) &middot; 8 F&iacute;sicas + v3 + IA</div>
         </div>
         <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3">
@@ -499,7 +503,7 @@
       </button>
       <button id="tab-papers" type="button" role="tab" aria-selected="false" aria-controls="panel-papers" data-tab="papers"
         class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition">
-        <span id="tabLbl4">4. S&eacute;rie de 5 Papers &amp; Figuras</span>
+        <span id="tabLbl4">4. S&eacute;rie de 10 Papers &amp; Figuras</span>
       </button>
     </nav>
 
@@ -571,7 +575,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
           <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-win">Onde o ScarCodec &amp; SCache se destacam hoje</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-lg leading-snug badge-win">Onde o ScarCodec &amp; SCache se destacam hoje</span>
           </div>
           <h2 class="text-base font-bold">Quando escolher esta arquitetura?</h2>
           <ul class="space-y-2.5 text-sm text-[var(--foreground)]">
@@ -600,7 +604,7 @@
 
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
           <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-market">Transpar&ecirc;ncia Cient&iacute;fica</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-lg leading-snug badge-market">Transpar&ecirc;ncia Cient&iacute;fica</span>
           </div>
           <h2 class="text-base font-bold">Onde o Top-1 do mercado vence hoje?</h2>
           <ul class="space-y-2.5 text-sm text-[var(--foreground)]">
@@ -668,7 +672,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-win">Where ScarCodec &amp; SCache Excel Today</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-lg leading-snug badge-win">Where ScarCodec &amp; SCache Excel Today</span>
             </div>
             <h2 class="text-base font-bold">When should you choose this architecture?</h2>
             <ul class="space-y-2.5 text-sm text-[var(--foreground)]">
@@ -697,7 +701,7 @@
 
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-market">Scientific Candor</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-lg leading-snug badge-market">Scientific Candor</span>
             </div>
             <h2 class="text-base font-bold">Where do market leaders win today?</h2>
             <ul class="space-y-2.5 text-sm text-[var(--foreground)]">
@@ -864,13 +868,13 @@
       </p>
     </section>
 
-    <!-- TAB 4: SÉRIE DE 5 PAPERS & FIGURAS DO PAPER 1 -->
+    <!-- TAB 4: SÉRIE DE 10 PAPERS & 4 FRONTEIRAS (A–D) + FIGURAS DO PAPER 1 -->
     <section id="panel-papers" role="tabpanel" aria-labelledby="tab-papers" class="hidden space-y-5">
       <!-- Destaque Paper 1 Publicado -->
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="p4Badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-done">PUBLICADO &middot; 16/dez/2026 &middot; v4.0.0 &middot; Auditado</span>
+            <span id="p4Badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-lg leading-snug badge-done">PUBLICADO &middot; 16/dez/2026 &middot; v4.0.0 &middot; Auditado</span>
             <span class="text-xs font-mono text-[var(--muted-foreground)]">DOI: 10.5281/zenodo.25297999 &middot; Commit eb455b7</span>
           </div>
           <div class="flex flex-wrap gap-2 text-xs font-mono">
@@ -892,12 +896,12 @@
         </p>
       </div>
 
-      <!-- Roadmap Oficial dos 5 Papers -->
+      <!-- Roadmap Oficial das 10 Trilhas & 4 Fronteiras (A-D) -->
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 id="p4SeriesTitle" class="text-base sm:text-lg font-bold text-[var(--foreground)]">S&eacute;rie Oficial de 5 Publica&ccedil;&otilde;es Independentes (paper_latex/PAPER_ROADMAP.md)</h2>
-            <p id="p4SeriesSub" class="text-xs text-[var(--muted-foreground)] mt-0.5">Cada paper tem escopo isolado (zero sobreposi&ccedil;&atilde;o), su&iacute;te pr&oacute;pria de reprodu&ccedil;&atilde;o e auditoria independente em 3 pap&eacute;is.</p>
+            <h2 id="p4SeriesTitle" class="text-base sm:text-lg font-bold text-[var(--foreground)]">S&eacute;rie Oficial de 10 Trilhas Independentes &amp; 4 Fronteiras A&ndash;D (paper_latex/PAPER_ROADMAP.md)</h2>
+            <p id="p4SeriesSub" class="text-xs text-[var(--muted-foreground)] mt-0.5">3 papers publicados no Zenodo + 7 trilhas em evolu&ccedil;&atilde;o (escopo isolado, zero sobreposi&ccedil;&atilde;o e auditoria cega em 3 pap&eacute;is).</p>
           </div>
           <a id="p4RoadmapLink" href="https://github.com/byte-od/mixture-of-scars/blob/main/paper_latex/PAPER_ROADMAP.md" target="_blank" rel="noopener noreferrer"
             class="text-xs font-mono text-[var(--chart-2)] hover:opacity-80">Ver PAPER_ROADMAP.md no GitHub &rarr;</a>
@@ -906,11 +910,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           <div class="rounded-lg border-2 border-[var(--success)] bg-[var(--content)] p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-mono font-bold text-[var(--success)]">PAPER 0</span>
-              <span id="p4c0Badge" class="text-xs font-semibold px-2 py-0.5 rounded-full badge-done">PUBLICADO &middot; Zenodo</span>
+              <span class="text-xs font-mono font-bold text-[var(--success)]">PAPER 0 (v2)</span>
+              <span id="p4c0Badge" class="text-xs font-semibold px-2 py-0.5 rounded-lg leading-snug badge-done">v1 PUBLICADO &middot; v2 Pronto</span>
             </div>
-            <h3 id="p4c0Title" class="text-sm font-bold">Operadores Num&eacute;ricos Unificados em Precis&atilde;o Finita</h3>
-            <p id="p4c0Desc" class="text-xs text-[var(--muted-foreground)]">8 teoremas formais e su&iacute;te C11: 2^E 0-ULP + uint64 ldexp (120.225 casos), Teorema da Zona Morta H8 (225/240) + E8-MultiShell (+0,77 a +2,54 dB), surrogate C5, Cayley&ndash;Woodbury (43,6&times;), Behrens&ndash;Scharf convexo + Branch C, Tsallis-1.5 (2,22e-16), CRC32 GF(2) (58,0&times;) e auditoria Noble-8 (&radic;7&minus;2, commit 9c35b04).</p>
+            <h3 id="p4c0Title" class="text-sm font-bold">Fundamentos Matem&aacute;ticos &amp; Operadores Unificados</h3>
+            <p id="p4c0Desc" class="text-xs text-[var(--muted-foreground)]">8 teoremas verificados: 2^E + CLZ DAZ-imune, Gosset E8 + Zona Morta H8 / E8-MultiShell embarcado, C5\C6 tern&aacute;rio &amp; &psi;'_hard, Cayley&ndash;Woodbury bypass 10^4, Behrens&ndash;Scharf exato, Tsallis-1.5 Bregman+folga &amp; Top-1 (0,3905), F2 CRC32 (L&ge;5 B) e Noble-8 128-bit.</p>
             <div class="text-xs font-mono">
               <a href="https://doi.org/10.5281/zenodo.25334547" target="_blank" rel="noopener noreferrer" class="text-[var(--chart-2)] font-semibold">DOI 10.5281/zenodo.25334547 &rarr;</a>
             </div>
@@ -919,10 +923,10 @@
           <div class="rounded-lg border-2 border-[var(--success)] bg-[var(--content)] p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-mono font-bold text-[var(--success)]">PAPER 0.1</span>
-              <span id="p4c01Badge" class="text-xs font-semibold px-2 py-0.5 rounded-full badge-done">PUBLICADO &middot; Zenodo</span>
+              <span id="p4c01Badge" class="text-xs font-semibold px-2 py-0.5 rounded-lg leading-snug badge-done">PUBLICADO &middot; Zenodo</span>
             </div>
-            <h3 id="p4c01Title" class="text-sm font-bold">Mem&oacute;ria Cont&iacute;nua em RAM Constante O(1) + Spillover .uscar v2</h3>
-            <p id="p4c01Desc" class="text-xs text-[var(--muted-foreground)]">ScarPhysicalSCacheO1 (72,1 KiB, &Delta;RSS = 0 B em T = 10^7, 402,6 MiB/s), Roda Dupla Biortogonal + Tsallis-1.5, 7/12 AUROC causal em 14 streams p&uacute;blicos, spillover .uscar v2 mmap (18/18 recuperadas 0,0000 &rarr; 1,0000) e wipe RAM 0x00 sub-ms (commit 0a12018).</p>
+            <h3 id="p4c01Title" class="text-sm font-bold">Mem&oacute;ria Cont&iacute;nua em RAM Constante O(1) + Transbordo .uscar v2</h3>
+            <p id="p4c01Desc" class="text-xs text-[var(--muted-foreground)]">ScarPhysicalSCacheO1 (72,1 KiB, &Delta;RSS = 0 B em T = 10^7, 402,6 MiB/s), Roda Dupla Biortogonal + Tsallis-1.5, 7/12 AUROC causal em 14 fluxos p&uacute;blicos, transbordo .uscar v2 mmap (18/18 recuperadas 0,0000 &rarr; 1,0000) e apagamento RAM 0x00 em 49 &micro;s.</p>
             <div class="text-xs font-mono">
               <a href="https://doi.org/10.5281/zenodo.25308166" target="_blank" rel="noopener noreferrer" class="text-[var(--chart-2)] font-semibold">DOI 10.5281/zenodo.25308166 &rarr;</a>
             </div>
@@ -930,11 +934,11 @@
 
           <div class="rounded-lg border-2 border-[var(--success)] bg-[var(--content)] p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-mono font-bold text-[var(--success)]">PAPER 1</span>
-              <span id="p4c1Badge" class="text-xs font-semibold px-2 py-0.5 rounded-full badge-done">PUBLICADO &middot; Zenodo</span>
+              <span class="text-xs font-mono font-bold text-[var(--success)]">PAPER 1 / 1b</span>
+              <span id="p4c1Badge" class="text-xs font-semibold px-2 py-0.5 rounded-lg leading-snug badge-done">PUBLICADO &middot; Zenodo</span>
             </div>
             <h3 id="p4c1Title" class="text-sm font-bold">Codec Cient&iacute;fico / F&iacute;sica (ScarCodec)</h3>
-            <p id="p4c1Desc" class="text-xs text-[var(--muted-foreground)]">SC2DSCAR v2/v3, SCARNDv1 3D, SZR6 v2 (Zarr v3 14 dtypes), ScarBlockViewV6 O(1) mmap, ZERO_MASK/POPCNT_NANMASK e Behrens&ndash;Scharf LIGO em 25 arquivos p&uacute;blicos reais (1992&ndash;2026).</p>
+            <p id="p4c1Desc" class="text-xs text-[var(--muted-foreground)]">SC2DSCAR v2/v3, SCARNDv1 3D, SZR6 v2 (Zarr v3 14 dtypes), ScarBlockViewV6 O(1) mmap, ZERO_MASK/POPCNT_NANMASK e Behrens&ndash;Scharf LIGO em 25 arquivos p&uacute;blicos reais (1992&ndash;2026) + extens&atilde;o 1b.</p>
             <div class="text-xs font-mono">
               <a href="https://doi.org/10.5281/zenodo.25297999" target="_blank" rel="noopener noreferrer" class="text-[var(--chart-2)] font-semibold">DOI 10.5281/zenodo.25297999 &rarr;</a>
             </div>
@@ -942,22 +946,32 @@
 
           <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-mono font-bold text-[var(--chart-3)]">PAPER 2</span>
-              <span id="p4c2Badge" class="text-xs font-semibold px-2 py-0.5 rounded-full badge-later">Escala GPU 80GB</span>
+              <span class="text-xs font-mono font-bold text-[var(--chart-3)]">PAPER 2a &amp; 2b</span>
+              <span id="p4c2Badge" class="text-xs font-semibold px-2 py-0.5 rounded-lg leading-snug badge-next">Wave 5 &middot; G4 96 GiB</span>
             </div>
-            <h3 id="p4c2Title" class="text-sm font-bold">Arquitetura de IA Soberana P&oacute;s-Backprop (MoS + SCache)</h3>
-            <p id="p4c2Desc" class="text-xs text-[var(--muted-foreground)]">UTF-8 ByteShock + F2 CSR, UVV(8,16), Riemannian Muon, ATLS (Lean &rarr; Titan), GoldenSlice, Frontier Scouts, PointScarFlow 3D + sub-trilha pr&aacute;tica PoC Qwen3-32B em E8-MultiShell (Apple Silicon 16 GB).</p>
-            <div id="p4c2Targets" class="text-xs font-mono text-[var(--muted-foreground)]">Alvos: cs.LG / cs.AI &middot; ICML / NeurIPS / MLSys</div>
+            <h3 id="p4c2Title" class="text-sm font-bold">IA Soberana P&oacute;s-Backprop (2a) &amp; Estudo Qwen3-32B (2b)</h3>
+            <p id="p4c2Desc" class="text-xs text-[var(--muted-foreground)]">Separa&ccedil;&atilde;o estrita: 2a treina MoS + SCache O(1) do zero em CUDA (Wave 5, bpb_eps/PPMI-1.5); 2b valida operadores E8-MultiShell + INT4-B64 no checkpoint externo Qwen3-32B (Mac M2 Pro vs. llama.cpp).</p>
+            <div id="p4c2Targets" class="text-xs font-mono text-[var(--muted-foreground)]">Alvos: ICML / NeurIPS / ICLR (2a) &middot; MLSys (2b)</div>
           </div>
 
           <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-mono font-bold text-[var(--chart-5)]">PAPER 3</span>
-              <span id="p4c3Badge" class="text-xs font-semibold px-2 py-0.5 rounded-full badge-later">Fuzzing &amp; IDS</span>
+              <span id="p4c3Badge" class="text-xs font-semibold px-2 py-0.5 rounded-lg leading-snug badge-later">Woodbury &middot; AEAD &middot; IDS</span>
             </div>
-            <h3 id="p4c3Title" class="text-sm font-bold">Ciberseguran&ccedil;a Fail-Closed, Unlearning &lt; 1 ms &amp; Defesa O(1)</h3>
-            <p id="p4c3Desc" class="text-xs text-[var(--muted-foreground)]">Unlearning verific&aacute;vel (.uscar v2 0x00 + crypto-shredding AEAD/MIA), detec&ccedil;&atilde;o de intrus&atilde;o em RAM constante (SCache + Branch C anti-jamming + absten&ccedil;&atilde;o 0x00) e parsers/containers mmap Zero-Dep auditados sob fuzzing.</p>
+            <h3 id="p4c3Title" class="text-sm font-bold">Ciberseguran&ccedil;a Fail-Closed, Desaprendizado &lt; 1 ms &amp; Defesa O(1)</h3>
+            <p id="p4c3Desc" class="text-xs text-[var(--muted-foreground)]">Desaprendizado comutativo zero-colateral (W_fast Woodbury + ChaCha20-Poly1305 AEAD off-FTL), guarda DualPH anti-Boiling-Frog (0% FP), Branch C em IDS e parsers mmap sob libFuzzer 100M+.</p>
             <div id="p4c3Targets" class="text-xs font-mono text-[var(--muted-foreground)]">Alvos: cs.CR &middot; IEEE S&amp;P / USENIX Security / CCS</div>
+          </div>
+
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold text-[var(--chart-4)]">PAPERS 4&ndash;7</span>
+              <span id="p4c47Badge" class="text-xs font-semibold px-2 py-0.5 rounded-lg leading-snug badge-later">4 Fronteiras A&ndash;D</span>
+            </div>
+            <h3 id="p4c47Title" class="text-sm font-bold">4 Fronteiras Te&oacute;ricas &amp; Sist&ecirc;micas (A&ndash;D)</h3>
+            <p id="p4c47Desc" class="text-xs text-[var(--muted-foreground)]">A (Paper 4): Integradores Simpl&eacute;ticos Cayley+Dekker (96.600&times; vs RK4); B (Paper 6): Hardware Unified-Memory &amp; SZR6 v3 4D; C (Paper 5): SCache Federado Comutativo; D (Paper 7, 4&ordf; Fronteira Te&oacute;rica em 2 n&iacute;veis): caso (&alpha;=1,5, p=3) no Paper 0 v2 + bpb_eps/PPMI-1.5 no Paper 2a; teoria geral (&alpha; &isin; (1,2], p &ge; 3) Bregman&ndash;Tsallis &amp; potenciais de Landau reservada ao Paper 7.</p>
+            <div id="p4c47Targets" class="text-xs font-mono text-[var(--muted-foreground)]">Alvos: SIAM SISC / ACM CCS / ISCA / IEEE TIT</div>
           </div>
         </div>
       </div>
@@ -1427,11 +1441,11 @@
         categoryLabel: "Publicação Científica · Paper 1 (Zenodo)",
         badge: "Publicado · 16/dez (v4.0.0)",
         badgeClass: "badge-done",
-        title: "Paper 1 Publicado no Zenodo (DOI 10.5281/zenodo.25297999) + Suíte Reprodutível + Roadmap de 5 Papers",
+        title: "Paper 1 Publicado no Zenodo (DOI 10.5281/zenodo.25297999) + Suíte Reprodutível + Início da Série Editorial",
         plain: "Paper 1 publicado no Zenodo focado 100% no codec científico e física (15 páginas, 53 referências 1:1, 4 figuras vetoriais + 4 suplementares) com suíte autocontida que reproduz todos os números em macOS e Linux, auditado em 3 rodadas independentes.",
         sectors: "Zenodo · arXiv (cs.DC / astro-ph.IM) · ACM TOMS / SC / IEEE TPDS",
         proof: "DOI 10.5281/zenodo.25297999, commit eb455b7, 3 rodadas independentes (Reprodutibilidade + Hostil + Editor), 25/25 SHA-256",
-        whyFit: "Estabelece prioridade pública com DOI permanente e transparência total (seção Scope & Limitations), abrindo a série de 5 papers independentes (0, 0.1, 1, 2, 3).",
+        whyFit: "Estabelece prioridade pública com DOI permanente e transparência total (seção Escopo e Limitações), inaugurando a série inicial de 5 papers independentes (hoje expandida para 10 trilhas e 4 fronteiras A–D).",
         mathUsed: "SC2DSCAR v2/v3, SCARNDv1, SZR6 v2, ScarBlockViewV6 O(1), ZERO_MASK/POPCNT_NANMASK, Behrens–Scharf + Branch C, SCache O(1).",
         caveat: "Próximos passos de impacto: submissão arXiv + peer-review formal (JOSS / Astronomy & Computing / ACM TOMS) e conectores LibPressio / HDF5 / Zarr v3."
       },
@@ -1951,12 +1965,12 @@
         categoryLabel: "IA, Ciência & Indústria",
         badge: "H1 · 0–6m",
         badgeClass: "badge-next",
-        title: "Revisão por Pares Formal & Série de 5 Papers (Papers 0, 0.1 & 1 publicados; 2 e 3 no horizonte)",
-        plain: "Paper 0 (DOI 10.5281/zenodo.25334547), Paper 0.1 (DOI 10.5281/zenodo.25308166) e Paper 1 (DOI 10.5281/zenodo.25297999) já publicados no Zenodo. Próxima etapa: avançar no Paper 2 (IA Soberana MoS + Titan 80GB) e no Paper 3 (Cibersegurança Fail-Closed).",
-        sectors: "arXiv, JOSS, ACM TOMS, SIAM SISC, IEEE TIT, VLDB, ICML/NeurIPS, IEEE S&P",
-        proof: "Paper 0 (25334547) + Paper 0.1 (25308166) + Paper 1 (25297999) publicados + revisão independente em 3 papéis por paper",
-        whyFit: "Com o Paper 1 já auditado e reproduzível em 1 comando (make reproduce), a série modular separa teoria, streaming, física, IA e segurança sem sobrecarga de escopo.",
-        mathUsed: "Todas as 8 soluções do Physics Lab certificadas em v7.1.0 + Roadmap de 5 Papers em paper_latex/PAPER_ROADMAP.md.",
+        title: "Série Editorial de 10 Papers (0, 0.1, 1/1b, 2a, 2b, 3, 4, 5, 6, 7) & 4 Fronteiras Teóricas (A–D)",
+        plain: "Papers 0 (10.5281/zenodo.25334547, evoluindo para v2), 0.1 (10.5281/zenodo.25308166) e 1 (10.5281/zenodo.25297999) já publicados no Zenodo com 3/3 CLEAN_ZERO_BUGS. Pós-exploração matemática (13 agentes, 25/25 micro-experimentos C11), o roadmap expandiu para 10 trilhas sem sobreposição: 0 (v2), 0.1 (+v2), 1/1b, 2a (IA Titan Wave 5), 2b (Qwen3-32B), 3 (Cibersegurança Woodbury/AEAD/DualPH) e 4 fronteiras independentes: Fronteira A / Paper 4 (Integradores Simpléticos), Fronteira C / Paper 5 (SCache Federado), Fronteira B / Paper 6 (Hardware Unified-Memory & 4D) e Fronteira D / Paper 7 (4ª Fronteira Teórica em 2 níveis: caso concreto (α=1,5, p=3) em Paper 0 v2 + ponte empírica bpb_eps/PPMI-1.5 em Paper 2a; teoria geral Bregman–Tsallis (α ∈ (1,2], p ≥ 3) e potenciais de Landau reservada ao Paper 7).",
+        sectors: "arXiv, SIAM J. Sci. Comput., IEEE TIT, JMLR, ACM TOMS, VLDB, ICML/NeurIPS, MLSys, IEEE S&P, ACM CCS, ISCA/ASPLOS",
+        proof: "3 papers publicados no Zenodo + 25/25 micro-experimentos C11 isolados + revisão cega pré/pós em 3 papéis por entrega",
+        whyFit: "A separação limpa de 2a/2b e das 4 fronteiras (A–D) evita sobreposição de reivindicações e multiplica o impacto científico sem sair da base soberana native/.",
+        mathUsed: "Operador Cicatriz Unificado + Roadmap de 10 trilhas (Fronteiras A–D) em paper_latex/PAPER_ROADMAP.md e Wave 5 concluída em native/ROADMAP.md.",
         caveat: "Limitação: revisores exigirão também testes em servidores Linux x86/CUDA (já validados em L4 e A100, inclusive pareado contra cuZFP/nvCOMP) e comparação com passa-banda padrão do LIGO."
       },
       {
@@ -2789,7 +2803,7 @@
     function winnerBadgeHtml(item) {
       const v = benchView(item);
       const cls = item.winnerKey === "win" ? "badge-win" : (item.winnerKey === "split" ? "badge-split" : "badge-market");
-      return `<span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full ${cls}">${escapeHtml(v.winnerLabel)}</span>`;
+      return `<span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-lg leading-snug ${cls}">${escapeHtml(v.winnerLabel)}</span>`;
     }
 
     function syncChromeForMode() {
@@ -3152,7 +3166,7 @@
               <div class="flex items-start gap-2">
                 <span class="text-[var(--muted-foreground)] font-mono mt-0.5 select-none" aria-hidden="true">${arrow}</span>
                 <div class="space-y-1.5">
-                  <div><span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full ${bCls}">${escapeHtml(v.badge)}</span></div>
+                  <div><span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-lg leading-snug ${bCls}">${escapeHtml(v.badge)}</span></div>
                   <div><span class="inline-block text-xs px-2 py-0.5 rounded-md badge-cat">${escapeHtml(v.categoryLabel)}</span></div>
                 </div>
               </div>
@@ -3177,7 +3191,7 @@
             <div class="p-3.5 space-y-2 cursor-pointer" tabindex="0" role="button" aria-expanded="${isOpen}" data-rm-toggle-id="${escapeHtml(r.id)}">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex flex-wrap gap-1.5">
-                  <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full ${bCls}">${escapeHtml(v.badge)}</span>
+                  <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-lg leading-snug ${bCls}">${escapeHtml(v.badge)}</span>
                   <span class="inline-block text-xs px-2 py-0.5 rounded-md badge-cat">${escapeHtml(v.categoryLabel)}</span>
                 </div>
                 <span class="text-[var(--muted-foreground)] font-mono shrink-0" aria-hidden="true">${arrow}</span>
@@ -3511,7 +3525,7 @@
       setText("tabLbl1", "1. Tabela Consolidada & Benchmarks", "1. Consolidated Benchmarks");
       setText("tabLbl2", "2. Resumo Rápido para Leigos", "2. Plain-Language Guide");
       setText("tabLbl3", "3. Roadmap Completo & Negativos", "3. Full Roadmap & Limits");
-      setText("tabLbl4", "4. Série de 5 Papers & Figuras", "4. 5-Paper Series & Figures");
+      setText("tabLbl4", "4. Série de 10 Papers & Figuras", "4. 10-Paper Series & Figures");
 
       // Tabs 1 & 3 chrome controls & mini-KPIs
       setText("benchFilterLabel", "Filtrar por veredito:", "Filter by verdict:");
@@ -3534,7 +3548,7 @@
       setText("thRmCol4", "Onde Entra / Produtos", "Where It Fits / Targets");
       setText("thRmCol5", "Prova de Aceite ou Alternativa", "Acceptance Proof or Alternative");
 
-      // Tab 4: 100% bilingual Paper 1 Showcase, 5-Paper Roadmap & 4 Figures
+      // Tab 4: 100% bilingual Paper 1 Showcase, 10-Paper / 4-Frontier Roadmap & 4 Figures
       setText("p4Badge", "PUBLICADO · 16/dez/2026 · v4.0.0 · Auditado", "PUBLISHED · Dec 16, 2026 · v4.0.0 · Audited");
       setText("p4ZenodoBtn", "Ler Preprint no Zenodo →", "Read Preprint on Zenodo →");
       setText("p4SuiteBtn", "Suíte Reprodutível (GitHub)", "Reproducibility Suite (GitHub)");
@@ -3542,44 +3556,51 @@
         "Auditado em 3 rodadas independentes (Reprodutibilidade SC/TOMS, Parecerista Científico Hostil e Editor Sênior) sobre 25 arquivos públicos SHA-256 (82,85 MB): NASA JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2/v2.1, EarthScope 2024 Noto, IRIS Tohoku, LIGO O1/GWTC-3/O4a, Spitzer, Bolocam, ROSAT, FCRAO, PhysioNet EEG, MIT-BIH 119 e NASA Shuttle.",
         "Audited across 3 independent review passes over 25 SHA-256-verified public archives (82.85 MB): NASA JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2/v2.1, EarthScope 2024 Noto, IRIS Tohoku, LIGO O1/GWTC-3/O4a, Spitzer, Bolocam, ROSAT, FCRAO, PhysioNet EEG, MIT-BIH 119, and NASA Shuttle.");
       setText("p4SeriesTitle",
-        "Série Oficial de 5 Publicações Independentes (paper_latex/PAPER_ROADMAP.md)",
-        "Official 5-Paper Independent Publication Series (paper_latex/PAPER_ROADMAP.md)");
+        "Série Oficial de 10 Trilhas Independentes & 4 Fronteiras A–D (paper_latex/PAPER_ROADMAP.md)",
+        "Official 10-Paper Independent Series & 4 Theoretical Frontiers A–D (paper_latex/PAPER_ROADMAP.md)");
       setText("p4SeriesSub",
-        "Cada paper tem escopo isolado (zero sobreposição), suíte própria de reprodução e auditoria independente em 3 papéis.",
-        "Each paper has an isolated scientific scope (zero overlap), its own single-commit reproducibility suite, and a mandatory 3-role independent audit.");
+        "3 papers publicados no Zenodo + 7 trilhas em evolução (escopo isolado, zero sobreposição e auditoria cega em 3 papéis).",
+        "3 papers published on Zenodo + 7 evolving tracks (strictly isolated scopes, zero overlap, and mandatory blind 3-role audit).");
       setText("p4RoadmapLink", "Ver PAPER_ROADMAP.md no GitHub →", "View PAPER_ROADMAP.md on GitHub →");
 
-      setText("p4c0Badge", "PUBLICADO · Zenodo", "PUBLISHED · Zenodo");
-      setText("p4c0Title", "Operadores Numéricos Unificados em Precisão Finita", "Unified Numerical Operators for Finite-Precision Geometry");
+      setText("p4c0Badge", "v1 PUBLICADO · v2 Pronto", "v1 PUBLISHED · v2 Ready");
+      setText("p4c0Title", "Fundamentos Matemáticos & Operadores Unificados", "Unified Numerical Operators for Finite-Precision Geometry");
       setText("p4c0Desc",
-        "8 teoremas formais e suíte C11: 2^E 0-ULP + uint64 ldexp (120.225 casos), Teorema da Zona Morta H8 (225/240) + E8-MultiShell (+0,77 a +2,54 dB), substituto racional C5, Cayley–Woodbury (43,6×), Behrens–Scharf convexo + Branch C, Tsallis-1.5 (2,22e-16), CRC32 GF(2) (58,0×) e auditoria Noble-8 (√7−2, commit 9c35b04).",
-        "8 formal theorems & C11 suite: 2^E 0-ULP + uint64 ldexp (120,225 cases), H8 Dead-Zone Theorem (225/240) + E8-MultiShell (+0.77 to +2.54 dB), C5 surrogate, Cayley–Woodbury (43.6×), convex Behrens–Scharf + Branch C, Tsallis-1.5 (2.22e-16), GF(2) CRC32 (58.0×), and Noble-8 audit (√7−2, commit 9c35b04).");
+        "8 teoremas verificados: 2^E + CLZ DAZ-imune, Gosset E8 + Zona Morta H8 / E8-MultiShell embarcado, C5\\C6 ternário & ψ'_hard, Cayley–Woodbury bypass 10^4, Behrens–Scharf exato, Tsallis-1.5 Bregman+folga & Top-1 (0,3905), F2 CRC32 (L≥5 B) e Noble-8 128-bit.",
+        "8 verified theorems: 2^E + DAZ-immune CLZ, Gosset E8 + H8 Dead-Zone / embedded E8-MultiShell, C5\\C6 ternary & ψ'_hard, Cayley–Woodbury 10^4 bypass, exact Behrens–Scharf, Tsallis-1.5 Bregman+slack & Top-1 (0.3905), F2 CRC32 (L≥5 B), and 128-bit Noble-8.");
 
       setText("p4c01Badge", "PUBLICADO · Zenodo", "PUBLISHED · Zenodo");
       setText("p4c01Title", "Memória Contínua em RAM Constante O(1) + Transbordo .uscar v2", "Constant-RAM O(1) Continuous Streaming Memory + .uscar v2");
       setText("p4c01Desc",
-        "ScarPhysicalSCacheO1 (72,1 KiB, ΔRSS = 0 B em T = 10^7, 402,6 MiB/s), Roda Dupla Biortogonal + Tsallis-1.5, 7/12 AUROC causal em 14 fluxos públicos, transbordo .uscar v2 mmap (18/18 recuperadas 0,0000 → 1,0000) e apagamento RAM 0x00 sub-ms (commit 0a12018).",
-        "ScarPhysicalSCacheO1 (72.1 KiB, ΔRSS = 0 B at T = 10^7, 402.6 MiB/s), Biorthogonal Dual Gram + Tsallis-1.5, 7/12 causal AD AUROC across 14 public streams, .uscar v2 mmap spillover (18/18 recovered 0.0000 → 1.0000), and sub-ms RAM 0x00 wipe (commit 0a12018).");
+        "ScarPhysicalSCacheO1 (72,1 KiB, ΔRSS = 0 B em T = 10^7, 402,6 MiB/s), Roda Dupla Biortogonal + Tsallis-1.5, 7/12 AUROC causal em 14 fluxos públicos, transbordo .uscar v2 mmap (18/18 recuperadas 0,0000 → 1,0000) e apagamento RAM 0x00 em 49 µs.",
+        "ScarPhysicalSCacheO1 (72.1 KiB, ΔRSS = 0 B at T = 10^7, 402.6 MiB/s), Biorthogonal Dual Gram + Tsallis-1.5, 7/12 causal AD AUROC across 14 public streams, .uscar v2 mmap spillover (18/18 recovered 0.0000 → 1.0000), and 49 µs RAM 0x00 wipe.");
 
       setText("p4c1Badge", "PUBLICADO · Zenodo", "PUBLISHED · Zenodo");
       setText("p4c1Title", "Codec Científico / Física (ScarCodec)", "Scientific Array Compression / Physics (ScarCodec)");
       setText("p4c1Desc",
-        "SC2DSCAR v2/v3, SCARNDv1 3D, SZR6 v2 (Zarr v3 14 dtypes), ScarBlockViewV6 O(1) mmap, ZERO_MASK/POPCNT_NANMASK e Behrens–Scharf LIGO em 25 arquivos públicos reais (1992–2026).",
-        "SC2DSCAR v2/v3, 3D SCARNDv1, SZR6 v2 (14-dtype Zarr v3), O(1) mmap ScarBlockViewV6, ZERO_MASK/POPCNT_NANMASK, and Behrens–Scharf LIGO conditioning across 25 public physical archives (1992–2026).");
+        "SC2DSCAR v2/v3, SCARNDv1 3D, SZR6 v2 (Zarr v3 14 dtypes), ScarBlockViewV6 O(1) mmap, ZERO_MASK/POPCNT_NANMASK e Behrens–Scharf LIGO em 25 arquivos públicos reais (1992–2026) + extensão 1b.",
+        "SC2DSCAR v2/v3, 3D SCARNDv1, SZR6 v2 (14-dtype Zarr v3), O(1) mmap ScarBlockViewV6, ZERO_MASK/POPCNT_NANMASK, and Behrens–Scharf LIGO conditioning across 25 public physical archives (1992–2026) + 1b extension.");
 
-      setText("p4c2Badge", "Escala GPU 80GB", "80GB GPU Scale");
-      setText("p4c2Title", "Arquitetura de IA Soberana Pós-Backprop (MoS + SCache)", "Post-Backprop Sovereign AI Architecture (MoS + O(1) SCache)");
+      setText("p4c2Badge", "Wave 5 · G4 96 GiB", "Wave 5 · 96 GiB G4");
+      setText("p4c2Title", "IA Soberana Pós-Backprop (2a) & Estudo Qwen3-32B (2b)", "Sovereign Post-Backprop AI (2a) & Qwen3-32B Study (2b)");
       setText("p4c2Desc",
-        "UTF-8 ByteShock + F2 CSR, UVV(8,16), Riemannian Muon, ATLS (Lean → Titan), GoldenSlice, Frontier Scouts, PointScarFlow 3D + sub-trilha prática PoC Qwen3-32B em E8-MultiShell (Apple Silicon 16 GB).",
-        "UTF-8 ByteShock + F2 CSR, UVV(8,16), Riemannian Muon, ATLS (Lean → Titan), GoldenSlice, Frontier Scouts, PointScarFlow 3D + practical Qwen3-32B E8-MultiShell PoC track (Apple Silicon 16 GB).");
-      setText("p4c2Targets", "Alvos: cs.LG / cs.AI · ICML / NeurIPS / MLSys", "Targets: cs.LG / cs.AI · ICML / NeurIPS / MLSys");
+        "Separação estrita: 2a treina MoS + SCache O(1) do zero em CUDA (Wave 5, bpb_eps/PPMI-1.5); 2b valida operadores E8-MultiShell + INT4-B64 no checkpoint externo Qwen3-32B (Mac M2 Pro vs. llama.cpp).",
+        "Strict split: 2a trains MoS + O(1) SCache from scratch on CUDA (Wave 5, bpb_eps/PPMI-1.5); 2b validates E8-MultiShell + INT4-B64 operators on external Qwen3-32B weights (Mac M2 Pro vs. llama.cpp).");
+      setText("p4c2Targets", "Alvos: ICML / NeurIPS / ICLR (2a) · MLSys (2b)", "Targets: ICML / NeurIPS / ICLR (2a) · MLSys (2b)");
 
-      setText("p4c3Badge", "Fuzzing & IDS", "Fuzzing & IDS");
+      setText("p4c3Badge", "Woodbury · AEAD · IDS", "Woodbury · AEAD · IDS");
       setText("p4c3Title", "Cibersegurança Fail-Closed, Desaprendizado < 1 ms & Defesa O(1)", "Fail-Closed Cybersecurity, < 1 ms Unlearning & O(1) Streaming Defense");
       setText("p4c3Desc",
-        "Desaprendizado verificável (.uscar v2 0x00 + crypto-shredding AEAD/MIA), detecção de intrusão em RAM constante (SCache + Branch C anti-jamming + abstenção 0x00) e parsers/containers mmap sem dependências auditados sob fuzzing.",
-        "Verifiable unlearning (.uscar v2 0x00 + AEAD crypto-shredding / MIA), constant-RAM intrusion detection (SCache + Branch C anti-jamming + 0x00 abstention), and fuzz-hardened zero-dependency mmap parsers.");
+        "Desaprendizado comutativo zero-colateral (W_fast Woodbury + ChaCha20-Poly1305 AEAD off-FTL), guarda DualPH anti-Boiling-Frog (0% FP), Branch C em IDS e parsers mmap sob libFuzzer 100M+.",
+        "Zero-collateral commutative unlearning (Woodbury W_fast + off-FTL ChaCha20-Poly1305 AEAD), DualPH anti-Boiling-Frog guard (0% FP), Branch C IDS, and mmap parsers under 100M+ libFuzzer runs.");
       setText("p4c3Targets", "Alvos: cs.CR · IEEE S&P / USENIX Security / CCS", "Targets: cs.CR · IEEE S&P / USENIX Security / CCS");
+
+      setText("p4c47Badge", "4 Fronteiras A–D", "4 Frontiers A–D");
+      setText("p4c47Title", "4 Fronteiras Teóricas & Sistêmicas (A–D)", "4 Theoretical & Systems Frontiers (A–D)");
+      setText("p4c47Desc",
+        "A (Paper 4): Integradores Simpléticos Cayley+Dekker (96.600× vs RK4); B (Paper 6): Hardware Unified-Memory & SZR6 v3 4D; C (Paper 5): SCache Federado Comutativo; D (Paper 7, 4ª Fronteira Teórica em 2 níveis): caso (α=1,5, p=3) no Paper 0 v2 + bpb_eps/PPMI-1.5 no Paper 2a; teoria geral (α ∈ (1,2], p ≥ 3) Bregman–Tsallis & potenciais de Landau reservada ao Paper 7.",
+        "A (Paper 4): Symplectic Cayley+Dekker Integrators (96,600× vs RK4); B (Paper 6): Unified-Memory Hardware & 4D SZR6 v3; C (Paper 5): Commutative Federated SCache; D (Paper 7, 4th Theoretical Frontier, 2-tier): concrete (α=1.5, p=3) case in Paper 0 v2 + bpb_eps/PPMI-1.5 in Paper 2a; general (α ∈ (1,2], p ≥ 3) Bregman–Tsallis & Landau potential theory reserved for Paper 7.");
+      setText("p4c47Targets", "Alvos: SIAM SISC / ACM CCS / ISCA / IEEE TIT", "Targets: SIAM SISC / ACM CCS / ISCA / IEEE TIT");
 
       setText("p4MainTitle",
         "Paper 1: Compressão Científica Autocontida com Acesso O(1) em Tiras, Isolamento Nativo de Máscaras e Pré-Condicionamento Oblíquo em 25 Arquivos Públicos de Física (1992–2026)",
