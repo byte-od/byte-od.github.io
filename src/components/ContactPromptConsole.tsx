@@ -29,8 +29,8 @@ export const ContactPromptConsole: React.FC<ContactPromptConsoleProps> = ({
       label: lang === 'pt' ? '🧬 Testes em Dados Reais / Paper 1 ScarCodec' : '🧬 Real-Data Evaluation / Paper 1 ScarCodec',
       text:
         lang === 'pt'
-          ? 'Olá Julio, li o Paper 1 no Zenodo (DOI 10.5281/zenodo.25297999) sobre o ScarCodec v7.1.0 (C11/Metal/CUDA) e gostaria de testar o codec ou o SCache O(1) em nossos dados científicos.'
-          : 'Hello Julio, I reviewed Paper 1 on Zenodo (DOI 10.5281/zenodo.25297999) on ScarCodec v7.1.0 (C11/Metal/CUDA) and would like to evaluate the codec or O(1) SCache on our scientific datasets.',
+          ? 'Olá Julio, li o Paper 1 no Zenodo (DOI 10.5281/zenodo.25297999) e a Release v7.2.1 do ScarCodec (C11/Metal/CUDA) e gostaria de testar o codec ou o SCache O(1) em nossos dados científicos.'
+          : 'Hello Julio, I reviewed Paper 1 on Zenodo (DOI 10.5281/zenodo.25297999) and ScarCodec Release v7.2.1 (C11/Metal/CUDA) and would like to evaluate the codec or O(1) SCache on our scientific datasets.',
     },
     {
       label: lang === 'pt' ? '⚡ Implantação ScarCodec & SCache O(1) (C11 / GPU)' : '⚡ ScarCodec & O(1) SCache Deployment (C11 / GPU)',
@@ -202,8 +202,8 @@ export const ContactPromptConsole: React.FC<ContactPromptConsoleProps> = ({
             }}
             placeholder={
               lang === 'pt'
-                ? 'Ex: Olá Julio, gostaríamos de testar o ScarCodec v7.1.0 / SCache O(1) em nossos dados...'
-                : 'E.g., Hi Julio, we would like to test ScarCodec v7.1.0 / O(1) SCache on our datasets...'
+                ? 'Ex: Olá Julio, gostaríamos de testar o ScarCodec v7.2.1 / SCache O(1) em nossos dados...'
+                : 'E.g., Hi Julio, we would like to test ScarCodec v7.2.1 / O(1) SCache on our datasets...'
             }
             className="w-full p-3.5 bg-zinc-950 border border-zinc-800 focus:border-[#adff2f]/70 rounded-xl text-xs sm:text-sm text-zinc-100 placeholder-zinc-600 focus:outline-hidden transition-all resize-y font-mono leading-relaxed"
           />

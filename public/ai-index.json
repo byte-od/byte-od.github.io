@@ -1,8 +1,12 @@
 {
-  "version": "7.1.0",
-  "name": "Scar-Cache, ScarCodec v7.1.0 & Scar Architecture — Julio Cesar Reis Filho (Byte-OD)",
+  "version": "7.2.1",
+  "name": "Scar-Cache, ScarCodec v7.2.1 & Scar Architecture — Julio Cesar Reis Filho (Byte-OD)",
   "url": "https://byte-od.github.io/",
   "dashboard_url": "https://byte-od.github.io/painel/",
+  "latest_release_url": "https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1",
+  "quickstart_en": "https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.md",
+  "quickstart_pt": "https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.pt.md",
+  "software_archive_doi_v7_2_0": "https://doi.org/10.5281/zenodo.25393860",
   "zenodo_doi": "https://doi.org/10.5281/zenodo.25297999",
   "paper0_zenodo_doi": "https://doi.org/10.5281/zenodo.25334547",
   "paper0_1_zenodo_doi": "https://doi.org/10.5281/zenodo.25308166",
@@ -11,8 +15,8 @@
   "code_license": "Apache-2.0",
   "commercial_model": "Open-Core (Apache-2.0 scientific core & Zarr/HDF5/LibPressio plugins; Byte-OD commercial licensing for industrial connectors, production security daemons, embedded RTOS/FPGA ports, large-scale trained models & SLA)",
   "orcid": "https://orcid.org/0009-0002-0030-5296",
-  "reproducibility_commit": "eb455b7",
-  "description": "Independent research by Julio Cesar da Costa Reis Filho (Byte-OD): self-contained zero-dependency Apache-2.0 C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library — Paper 0 Unified Mathematical Operators (DOI 10.5281/zenodo.25334547), Paper 0.1 Constant-RAM O(1) Streaming Memory (DOI 10.5281/zenodo.25308166), and Paper 1 Scientific ScarCodec v7.1.0 (DOI 10.5281/zenodo.25297999 across 25 SHA-256 public physical archives), Mixture of Scars (MoS), PointScarFlow v1.0, and AURA / System One.",
+  "reproducibility_commit_paper1": "eb455b7",
+  "description": "Independent research by Julio Cesar da Costa Reis Filho (Byte-OD): self-contained zero-dependency Apache-2.0 C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library — Release v7.2.1 (.fits/.nc/.npy scar-cli bench-file, CMake install/pkg-config, 60s EN/PT Quickstart, 21/21 adversarial gates / 47,393 assertions), Paper 0 Unified Mathematical Operators (DOI 10.5281/zenodo.25334547), Paper 0.1 Constant-RAM O(1) Streaming Memory (DOI 10.5281/zenodo.25308166), and Paper 1 Scientific ScarCodec (DOI 10.5281/zenodo.25297999 across 25 SHA-256 public physical archives), Mixture of Scars (MoS), PointScarFlow v1.0, and AURA / System One.",
   "author": {
     "name": "Julio Cesar da Costa Reis Filho",
     "alias": "Byte-OD",
@@ -25,14 +29,14 @@
   "sections": [
     {
       "id": "painel",
-      "title": "Unified Research Dashboard v7.1.0, Papers 0 / 0.1 / 1 & 10-Paper / 4-Frontier (A–D) Roadmap (/painel/)",
+      "title": "Unified Research Dashboard v7.2.1, Papers 0 / 0.1 / 1 & 10-Paper / 4-Frontier (A–D) Roadmap (/painel/)",
       "url": "https://byte-od.github.io/painel/",
-      "summary": "Consolidated interactive dashboard presenting Paper 0 (DOI 10.5281/zenodo.25334547, 8 unified C11 theorems + v2 hardened), Paper 0.1 (DOI 10.5281/zenodo.25308166, 72.1 KiB Constant-RAM O(1) streaming across 14 public streams & T=10^7), Paper 1 (DOI 10.5281/zenodo.25297999, 25 SHA-256 public physical archives, 82.85 MB, 1992-2026), 47,214/0-failure verification gate, Scope & Limitations, and the 10-paper & 4-frontier (A–D) publication roadmap."
+      "summary": "Consolidated interactive dashboard presenting Release v7.2.1 (scar-cli bench-file, .npy v1/v2/v3, CMake install/pkg-config, 21/21 adversarial gates / 47,393 assertions), Paper 0 (DOI 10.5281/zenodo.25334547, 8 unified C11 theorems + v2 hardened), Paper 0.1 (DOI 10.5281/zenodo.25308166, 72.1 KiB Constant-RAM O(1) streaming across 14 public streams & T=10^7), Paper 1 (DOI 10.5281/zenodo.25297999, 25 SHA-256 public physical archives, 82.85 MB, 1992-2026), Scope & Limitations, and the 10-paper & 4-frontier (A–D) publication roadmap."
     },
     {
       "id": "physical-scar-lab",
       "title": "Physical Scar Lab — Live Browser Scientific Compression Workbench",
-      "summary": "Interactive browser workbench complementing Paper 1 (ScarCodec v7.1.0 native C11/Metal/CUDA): executes Gosset E8 (1.0 bpw), VQ4-Scar (2.0 bpw), and L_inf Dekker splitting live on observational slices."
+      "summary": "Interactive browser workbench complementing Paper 1 and ScarCodec v7.2.1 (native C11/Metal/CUDA): executes Gosset E8 (1.0 bpw), VQ4-Scar (2.0 bpw), and L_inf Dekker splitting live on observational slices."
     },
     {
       "id": "aura-origin",

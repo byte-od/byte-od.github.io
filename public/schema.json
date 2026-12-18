@@ -11,6 +11,10 @@
         "https://github.com/byte-od",
         "https://github.com/byte-od/mixture-of-scars",
         "https://github.com/byte-od/system_one",
+        "https://doi.org/10.5281/zenodo.25393860",
+        "https://doi.org/10.5281/zenodo.25334547",
+        "https://doi.org/10.5281/zenodo.25308166",
+        "https://doi.org/10.5281/zenodo.25297999",
         "https://doi.org/10.5281/zenodo.24172784",
         "https://linkedin.com/in/juliocrfilho"
       ]
@@ -19,7 +23,7 @@
       "@type": "WebPage",
       "name": "Julio Cesar Reis Filho | Mixture of Scars (MoS) & SCache O(1)",
       "url": "https://byte-od.github.io/",
-      "description": "Official research dashboard (/painel/) and interactive Physical Scar Lab of the Scar Architecture Ecosystem: ScarCodec v7.1.0 (Paper 1 DOI 10.5281/zenodo.25297999), O(1) SCache, MoS, PointScarFlow v1.0, and AURA / System One."
+      "description": "Official research dashboard (/painel/) and interactive Physical Scar Lab of the Scar Architecture Ecosystem: ScarCodec v7.2.1 (Release v7.2.1, scar-cli bench-file, pkg-config, Paper 1 DOI 10.5281/zenodo.25297999, Software Archive v7.2.0 DOI 10.5281/zenodo.25393860), O(1) SCache, MoS, PointScarFlow v1.0, and AURA / System One."
     },
     {
       "@type": "FAQPage",

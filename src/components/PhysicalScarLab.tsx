@@ -1328,8 +1328,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-mono text-[#adff2f] uppercase tracking-wider">
             {lang === 'pt'
-              ? '02. Bancada Interativa no Navegador (ScarCodec) · Complemento Visual ao Paper 1 (v7.1.0 na Seção 01)'
-              : '02. Interactive Browser Workbench (ScarCodec) · Visual Companion to Paper 1 (v7.1.0 in Section 01)'}
+              ? '02. Bancada Interativa no Navegador (ScarCodec) · Complemento Visual ao Paper 1 (v7.2.1 na Seção 01)'
+              : '02. Interactive Browser Workbench (ScarCodec) · Visual Companion to Paper 1 (v7.2.1 in Section 01)'}
           </span>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -1415,8 +1415,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         </div>
         <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
           {lang === 'pt'
-            ? 'Para comprimir dados científicos extremos e manter memória constante, desenvolvi duas ideias matemáticas: (1) guardar um "rascunho leve" mais pequenas correções cirúrgicas ("cicatrizes") apenas onde o sinal muda bruscamente, e (2) usar uma memória de tamanho fixo (34,8 KB — menor que um ícone de celular) que ignora a rotina repetitiva e grava apenas choques inesperados. Nesta bancada de navegador você interage ao vivo com 4 demonstrações (Abas 1–3 e 5) e explora fatias históricas de 10 arquivos públicos (os benchmarks completos de 25 arquivos do Paper 1 nativo C11/Metal/CUDA v7.1.0 estão na Seção 01 acima).'
-            : 'To compress extreme scientific arrays and retain anomalies in constant memory, I developed two mathematical ideas: (1) store a lightweight rough sketch plus surgical corrections ("scars") only where sharp spikes occur, and (2) use a fixed-size memory (34.8 KB — smaller than a phone app icon) that ignores routine noise and records only unexpected shocks. Here you can interact live with 4 browser workbenches (Tabs 1–3 and 5) and explore 10 historical archive snapshots (the full 25-archive native C11/Metal/CUDA v7.1.0 Paper 1 benchmarks are in Section 01 above).'}
+            ? 'Para comprimir dados científicos extremos e manter memória constante, desenvolvi duas ideias matemáticas: (1) guardar um "rascunho leve" mais pequenas correções cirúrgicas ("cicatrizes") apenas onde o sinal muda bruscamente, e (2) usar uma memória de tamanho fixo (34,8 KB — menor que um ícone de celular) que ignora a rotina repetitiva e grava apenas choques inesperados. Nesta bancada de navegador você interage ao vivo com 4 demonstrações (Abas 1–3 e 5) e explora fatias históricas de 10 arquivos públicos (os benchmarks completos de 25 arquivos do Paper 1 e ScarCodec v7.2.1 nativo em C11/Metal/CUDA estão na Seção 01 acima).'
+            : 'To compress extreme scientific arrays and retain anomalies in constant memory, I developed two mathematical ideas: (1) store a lightweight rough sketch plus surgical corrections ("scars") only where sharp spikes occur, and (2) use a fixed-size memory (34.8 KB — smaller than a phone app icon) that ignores routine noise and records only unexpected shocks. Here you can interact live with 4 browser workbenches (Tabs 1–3 and 5) and explore 10 historical archive snapshots (the full 25-archive Paper 1 & native C11/Metal/CUDA ScarCodec v7.2.1 benchmarks are in Section 01 above).'}
         </p>
         <p className="text-[11px] sm:text-xs text-zinc-400 leading-relaxed border-t border-zinc-800/80 pt-2.5">
           {lang === 'pt'
@@ -1462,8 +1462,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
         </div>
         <p className="text-zinc-400 leading-relaxed">
           {lang === 'pt'
-            ? 'Nota Epistemológica: Este módulo demonstra física matemática aplicada e engenharia de compressão/telemetria (não reivindica uma nova lei fundamental da natureza). Nas Abas 1–3, bancadas controladas rodam ao vivo (covariância ruidosa cega, pista parcial 2/6 -> 4 ocultos cos = 0,9999 e EDP conservativa de Burgers 2D via Rusanov). Na Aba 4 está a auditoria histórica de 10 arquivos públicos reais (16 arquivos SHA-256 em 8 ciências: LIGO GW150914 10⁻¹⁹, terremoto Mw 9.1 Tohoku 3,13M, Holter MIT-BIH 119 IEC ±50 µV, oceanos 3D NOAA OISST, raios-X ROSAT, NASA Spitzer, Space Shuttle, EEG 64-ch, Bolocam e FCRAO — para a suíte completa Paper 1 v7.1.0 de 25 arquivos em C11/Metal/CUDA, veja a Seção 01 acima). E na Aba 5 o motor ScarCodec roda AO VIVO no navegador sobre fatias reais verificadas de 4.096 amostras!'
-            : 'Epistemological Note: This module demonstrates applied mathematical physics and compression/telemetry engineering (it does not claim a new fundamental law of nature). Tabs 1–3 run controlled live testbeds (blind noisy covariance, 2/6 -> 4 hidden partial-cue recall cos = 0.9999, and conservative Rusanov 2D Burgers PDE). Tab 4 presents the historical 10-archive public audit (16 SHA-256 files across 8 sciences: LIGO GW150914 10⁻¹⁹, Mw 9.1 Tohoku 3.13M seismogram, MIT-BIH 119 Holter ECG IEC ±50 µV, NOAA OISST 3D oceans, ROSAT X-ray, NASA Spitzer, Space Shuttle, 64-ch EEG, Bolocam & FCRAO — for the full 25-archive native C11/Metal/CUDA v7.1.0 Paper 1 suite, see Section 01 above). And Tab 5 executes the ScarCodec engine LIVE in the browser on verbatim 4,096-sample observational slices!'}
+            ? 'Nota Epistemológica: Este módulo demonstra física matemática aplicada e engenharia de compressão/telemetria (não reivindica uma nova lei fundamental da natureza). Nas Abas 1–3, bancadas controladas rodam ao vivo (covariância ruidosa cega, pista parcial 2/6 -> 4 ocultos cos = 0,9999 e EDP conservativa de Burgers 2D via Rusanov). Na Aba 4 está a auditoria histórica de 10 arquivos públicos reais (16 arquivos SHA-256 em 8 ciências: LIGO GW150914 10⁻¹⁹, terremoto Mw 9.1 Tohoku 3,13M, Holter MIT-BIH 119 IEC ±50 µV, oceanos 3D NOAA OISST, raios-X ROSAT, NASA Spitzer, Space Shuttle, EEG 64-ch, Bolocam e FCRAO — para a suíte completa de 25 arquivos do Paper 1 & ScarCodec v7.2.1 em C11/Metal/CUDA, veja a Seção 01 acima). E na Aba 5 o motor ScarCodec roda AO VIVO no navegador sobre fatias reais verificadas de 4.096 amostras!'
+            : 'Epistemological Note: This module demonstrates applied mathematical physics and compression/telemetry engineering (it does not claim a new fundamental law of nature). Tabs 1–3 run controlled live testbeds (blind noisy covariance, 2/6 -> 4 hidden partial-cue recall cos = 0.9999, and conservative Rusanov 2D Burgers PDE). Tab 4 presents the historical 10-archive public audit (16 SHA-256 files across 8 sciences: LIGO GW150914 10⁻¹⁹, Mw 9.1 Tohoku 3.13M seismogram, MIT-BIH 119 Holter ECG IEC ±50 µV, NOAA OISST 3D oceans, ROSAT X-ray, NASA Spitzer, Space Shuttle, 64-ch EEG, Bolocam & FCRAO — for the full 25-archive Paper 1 & native C11/Metal/CUDA ScarCodec v7.2.1 suite, see Section 01 above). And Tab 5 executes the ScarCodec engine LIVE in the browser on verbatim 4,096-sample observational slices!'}
         </p>
       </div>
 
@@ -2719,8 +2719,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                 <div className="p-3.5 rounded-xl bg-zinc-900/75 border border-[#38bdf8]/30 space-y-2 text-xs font-mono">
                   <div className="font-bold text-[#38bdf8] uppercase tracking-wide">
                     {lang === 'pt'
-                      ? 'Marco Histórico v6.0 (C99/SIMD · .scar/Zarr · E8 21x · 3D — evoluído para v7.1.0 C11/Metal/CUDA na Seção 01)'
-                      : 'v6.0 Historical Milestone (C99/SIMD · .scar/Zarr · 21x E8 · 3D — evolved to v7.1.0 C11/Metal/CUDA in Section 01)'}
+                      ? 'Marco Histórico v6.0 (C99/SIMD · .scar/Zarr · E8 21x · 3D — evoluído para v7.2.1 C11/Metal/CUDA na Seção 01)'
+                      : 'v6.0 Historical Milestone (C99/SIMD · .scar/Zarr · 21x E8 · 3D — evolved to v7.2.1 C11/Metal/CUDA in Section 01)'}
                   </div>
                   <div className="space-y-1.5 text-[11px] text-zinc-300 font-sans leading-relaxed">
                     <div>
@@ -2728,8 +2728,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                         {v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.c_simd_pure_random_block_o1_us} µs C99/SIMD O(1) + .scar mmap & Zarr:
                       </span>{' '}
                       {lang === 'pt'
-                        ? `Sem PyTorch (referência histórica v6.0; hoje 100% C11/Metal/CUDA zero-dep na v7.1.0) · ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_pytorch_133_8us_x}x mais rápido que PyTorch e ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_zlib_4299us_x.toLocaleString(locale)}x mais rápido que zlib -9, com container CRC32 e plugin ScarZarrCodec (codec_id="scar").`
-                        : `Zero PyTorch (historical v6.0 milestone; now 100% zero-dep C11/Metal/CUDA in v7.1.0) · ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_pytorch_133_8us_x}x faster than PyTorch & ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_zlib_4299us_x.toLocaleString(locale)}x faster than zlib -9, with CRC32 .scar mmap & ScarZarrCodec (codec_id="scar").`}
+                        ? `Sem PyTorch (referência histórica v6.0; hoje 100% C11/Metal/CUDA zero-dep na v7.2.1) · ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_pytorch_133_8us_x}x mais rápido que PyTorch e ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_zlib_4299us_x.toLocaleString(locale)}x mais rápido que zlib -9, com container CRC32 e plugin ScarZarrCodec (codec_id="scar").`
+                        : `Zero PyTorch (historical v6.0 milestone; now 100% zero-dep C11/Metal/CUDA in v7.2.1) · ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_pytorch_133_8us_x}x faster than PyTorch & ${v6Audit.pillar_1_and_2_c_simd_mmap_and_zarr.speedup_vs_zlib_4299us_x.toLocaleString(locale)}x faster than zlib -9, with CRC32 .scar mmap & ScarZarrCodec (codec_id="scar").`}
                     </div>
                     <div>
                       <span className="font-mono font-bold text-emerald-300">
@@ -2768,8 +2768,8 @@ fn main(@builtin(local_invocation_id) lid: vec3<u32>) {
                   </span>
                   <span className="text-[10px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">
                     {lang === 'pt'
-                      ? '37/37 Forense v6.2 · C11/SIMD (47.214 asserções na v7.1)'
-                      : '37/37 Forensic v6.2 · Native C11/SIMD (47,214 assertions in v7.1)'}
+                      ? '37/37 Forense v6.2 · C11/SIMD (47.393 asserções na v7.2.1)'
+                      : '37/37 Forensic v6.2 · Native C11/SIMD (47,393 assertions in v7.2.1)'}
                   </span>
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-2.5 text-[11px] text-zinc-300 font-sans leading-relaxed">

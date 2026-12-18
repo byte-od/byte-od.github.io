@@ -1,10 +1,14 @@
-# Julio Cesar da Costa Reis Filho (Byte-OD) — Scar-Cache, ScarCodec v7.1.0 & SCache O(1)
+# Julio Cesar da Costa Reis Filho (Byte-OD) — Scar-Cache, ScarCodec v7.2.1 & SCache O(1)
 > Official machine-readable specification (llms.txt) for AI agents, researchers, and answer engines.
-> Updated: December 2026 | Paper 0 DOI: 10.5281/zenodo.25334547 | Paper 0.1 DOI: 10.5281/zenodo.25308166 | Paper 1 DOI: 10.5281/zenodo.25297999 | ORCID: 0009-0002-0030-5296 | Contact: reisfilho1116@gmail.com
+> Updated: December 2026 | Release: v7.2.1 | Software Archive DOI (v7.2.0): 10.5281/zenodo.25393860 | Paper 0 DOI: 10.5281/zenodo.25334547 | Paper 0.1 DOI: 10.5281/zenodo.25308166 | Paper 1 DOI: 10.5281/zenodo.25297999 | ORCID: 0009-0002-0030-5296 | Contact: reisfilho1116@gmail.com
 
 ---
 author: Julio Cesar da Costa Reis Filho (Independent Researcher / Byte-OD)
 orcid: https://orcid.org/0009-0002-0030-5296
+latest_release: https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1
+software_archive_doi_v7_2_0: https://doi.org/10.5281/zenodo.25393860
+quickstart_en: https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.md
+quickstart_pt: https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.pt.md
 paper0_zenodo_doi: https://doi.org/10.5281/zenodo.25334547
 paper0_1_zenodo_doi: https://doi.org/10.5281/zenodo.25308166
 paper1_zenodo_doi: https://doi.org/10.5281/zenodo.25297999
@@ -22,15 +26,15 @@ linkedin: https://linkedin.com/in/juliocrfilho
 ---
 
 ## Architectural Thesis
-Scar-Cache is a self-contained, zero-third-party-dependency native C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library (`native/`, linking only standard OS/GPU libraries) uniting bilateral `2^E`-equilibrated lattice-shock compression (**ScarCodec v7.1.0**), constant-memory associative telemetry (**SCache O(1)**, `delta_bytes = 0`), and directional vector quantization + low-rank residual scars (**Mixture of Scars / MoS**). The unified dashboard is published at https://byte-od.github.io/painel/ alongside the interactive Physical Scar Lab at https://byte-od.github.io/#physical-scar-lab.
+Scar-Cache is a self-contained, zero-third-party-dependency native C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library (`native/`, linking only standard OS/GPU libraries) uniting bilateral `2^E`-equilibrated lattice-shock compression (**ScarCodec v7.2.1**), constant-memory associative telemetry (**SCache O(1)**, `delta_bytes = 0`), and directional vector quantization + low-rank residual scars (**Mixture of Scars / MoS**, 100% Post-Transformer `Noble-8 QMC` zero-`argmax`). Release `v7.2.1` adds a fail-closed `.npy` v1/v2/v3 loader, single-command `scar-cli bench-file` (`.fits`/`.nc`/`.npy`), `cmake --install` + `pkg-config` (`scar_codec.pc`), and a 60-second EN/PT Quickstart, verified green across macOS Apple Silicon and Ubuntu x86_64 CI (`22/22` C99, `21/21` adversarial / `47,393` assertions, `21/21` Metal, `1,290` DRY symbols / `0` E3). The unified dashboard is published at https://byte-od.github.io/painel/ alongside the interactive Physical Scar Lab at https://byte-od.github.io/#physical-scar-lab.
 
 ## Core Pillars & Published Evidence
 
-### 1. Paper 1 (Published Zenodo v4.0.0) — ScarCodec v7.1.0 Across 25 Public Physical Archives (1992–2026)
-- **Publication**: *"Self-Contained Scientific Array Compression with O(1) Row-Strip Access, Built-In Bitmask Isolation, and Oblique Pre-Conditioning Across 25 Public Physical Archives (1992-2026)"* — Zenodo Version v4.0.0, December 16, 2026, **DOI `10.5281/zenodo.25297999`**, single-commit reproducibility at `eb455b7` (`paper_latex/paper1_scientific_scarcodec/reproducibility/`).
+### 1. Paper 1 (Published Zenodo v4.0.0) & ScarCodec v7.2.1 Across 25 Public Physical Archives (1992–2026)
+- **Publication**: *"Self-Contained Scientific Array Compression with O(1) Row-Strip Access, Built-In Bitmask Isolation, and Oblique Pre-Conditioning Across 25 Public Physical Archives (1992-2026)"* — Zenodo Version v4.0.0, December 16, 2026, **DOI `10.5281/zenodo.25297999`**, single-commit Paper 1 reproducibility at `eb455b7` (`paper_latex/paper1_scientific_scarcodec/reproducibility/`); current community codec release **`v7.2.1`** (`scar-cli bench-file`, `.npy` v1/v2/v3, `cmake --install` + `scar_codec.pc`, 60s Quickstart).
 - **25 SHA-256 Public Physical Archives (`82.85 MB`)**: `16` Classic v2 archives + `9` Modern Era v3 archives including **NASA JWST MIRI 2D/3D**, **SRG/eROSITA DR1**, **NOAA OISST v2.1**, **EarthScope 2024 Mw 7.5 Noto**, and **LIGO O4a / GWTC-3**.
 - **Native Containers & Operators (`native/`)**: `SC2DSCAR v2/v3` (bilateral `2^E`-equilibrated `VQ4`/`Gosset E8` + residual scars + built-in validity/NaN bitmask), `SCARNDv1` (mode-0 spectral SVD 3D cubes), `SZR6 v2` (14-dtype Zarr v3 codec), `ScarBlockViewV6` (`O(1)` `mmap` random block gather in **`0.334 µs`**), optional interferometric pre-conditioning (Behrens-Scharf oblique projection + fail-closed Branch C), and constant-memory `SCache` + `.uscar v2` (`delta_bytes = 0`).
-- **Verified Benchmarks (`47,214` native assertions / `0` failures)**:
+- **Verified Benchmarks (`21/21` adversarial gates · `47,393` native assertions / `0` failures in `v7.2.1`; `47,214` at Paper 1 `eb455b7`)**:
   - Lower RMSE than `ZFP 1.0.1` (fixed-rate) on **`7/8` Classic v2** (`1.10x–2.76x`) and **`8/8` Modern v3** (`1.40x–4.33x`), reaching **`4.67x` lower RMSE** and **`157.2x` lower X-ray peak error** on `SRG/eROSITA DR1 E8`, **`6.23x` lower `float64` error** on `LIGO O4a`, and **`0.000000 °C` ocean-land bleed** on `NOAA OISST v2.1` (vs. `25.0–41.0 °C` ZFP fixed-rate).
   - Preserves **`100%` of raw 2D FITS NaNs** in a single `O(1)`-seekable container on `4/4` raw 2D archives where `SPERR 0.8.5` aborts with `SIGABRT` on `5/5` raw-NaN files.
   - GPU throughput: **`141.9 GB/s`** device-resident kernel-only 2D decode on `NVIDIA H100` (L2-hot, excluding PCIe) and **`44.3 GB/s`** 3D spectral projection on `L4`.
@@ -54,7 +58,7 @@ Scar-Cache is a self-contained, zero-third-party-dependency native C11/SIMD, App
 ### 4. Ten-Paper Publication Series & 4 Theoretical Frontiers (A–D)
 - **Paper 0 (Published v1 `10.5281/zenodo.25334547` · v2 Hardened ready at `d516e12`)**: Unified Numerical Operators for Finite-Precision Geometry (8 theorems, DAZ-CLZ, `H8` Dead-Zone + `E8-MultiShell`, `C^5\C^6` & `psi'_hard`, Cayley `10^4` bypass, exact Behrens-Scharf, Tsallis-1.5 Bregman+slack & Top-1 `0.39052429`, `F_2` CRC32 `L>=5 B`, 128-bit Noble-8).
 - **Paper 0.1 (Published v1 `10.5281/zenodo.25308166` · Journal v2 mapped)**: Constant-RAM `O(1)` Continuous Streaming Memory (`ScarPhysicalSCacheO1`, `72.1 KiB`, `delta_bytes = 0` at `T=10^7`, `.uscar v2` `mmap`).
-- **Paper 1 (Published `10.5281/zenodo.25297999`) & Paper 1b Extension**: Scientific Physical Array Compression (`ScarCodec v7.1.0`, 25 public archives 1992–2026) + 2-bit `E8-MultiShell` extension.
+- **Paper 1 (Published `10.5281/zenodo.25297999`) & Paper 1b Extension**: Scientific Physical Array Compression (25 public archives 1992–2026; Release `v7.2.1` adds `scar-cli bench-file` + `pkg-config`) + 2-bit `E8-MultiShell` extension.
 - **Paper 2a (In Progress — Waves 1–5 certified `sm_80/89/120`, 96 GiB Blackwell G4)**: Sovereign Post-Backprop AI (`Mixture of Scars`, `UVV(8,16)`, reversible Cayley-Woodbury, `Riemannian Muon`, `.sfield.scar v9`).
 - **Paper 2b (Planned)**: External `Qwen3-32B` Operators Study (`E8-MultiShell + INT4-B64 + COL_SPIKE_FP16` on 16 GB Mac M2 Pro vs `llama.cpp`).
 - **Paper 3 (Planned)**: Fail-Closed Cybersecurity & `< 1 ms` Unlearning (`W_fast` Woodbury `0.00%` collateral, off-FTL `ChaCha20-Poly1305 AEAD`, `DualPH` `0%` FP, `Branch C` IDS, `libFuzzer 100M+`).
@@ -72,6 +76,9 @@ Scar-Cache is a self-contained, zero-third-party-dependency native C11/SIMD, App
 ## Contact & Canonical Links
 - Author: Julio Cesar da Costa Reis Filho (Independent Researcher / Byte-OD)
 - ORCID: https://orcid.org/0009-0002-0030-5296
+- Latest Release (`v7.2.1`): https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1
+- 60-Second Quickstart (EN / PT-BR): https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.md | https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.pt.md
+- Software Archive Zenodo DOI (`v7.2.0`): https://doi.org/10.5281/zenodo.25393860
 - Paper 0 Zenodo DOI (v1.0.0): https://doi.org/10.5281/zenodo.25334547
 - Paper 0.1 Zenodo DOI (v1.0.0): https://doi.org/10.5281/zenodo.25308166
 - Paper 1 Zenodo DOI (v4.0.0): https://doi.org/10.5281/zenodo.25297999

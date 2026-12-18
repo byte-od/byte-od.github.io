@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScarCodec &amp; Mixture of Scars v7.1.0 — Paper 1, Benchmarks (25 Arquivos) &amp; Roadmap</title>
+  <title>ScarCodec &amp; Mixture of Scars v7.2.1 — Paper 1, Benchmarks (25 Arquivos) &amp; Roadmap</title>
   <style>
     /* Fallback tokens privados (--sc-*): nunca sobrescrevem tokens do host Antigravity.
        No Antigravity, var(--token, var(--sc-*)) herda automaticamente o tema ao vivo (claro/escuro);
@@ -412,9 +412,17 @@
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--chart-2)] font-semibold hover:opacity-90">
           Paper 1 &middot; DOI 10.5281/zenodo.25297999
         </a>
-        <a href="https://github.com/byte-od/mixture-of-scars/tree/eb455b7" target="_blank" rel="noopener noreferrer"
+        <a href="https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--primary)] font-semibold hover:opacity-90">
+          Release v7.2.1 (Apache-2.0)
+        </a>
+        <a id="topQuickstartBtn" href="https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.pt.md" target="_blank" rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-90">
-          GitHub (Apache-2.0 &middot; eb455b7)
+          Guia R&aacute;pido 60s (bench-file)
+        </a>
+        <a id="topSoftwareDoiBtn" href="https://doi.org/10.5281/zenodo.25393860" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:opacity-90">
+          DOI de Software (v7.2.0)
         </a>
         <a href="https://orcid.org/0009-0002-0030-5296" target="_blank" rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:opacity-90">
@@ -438,8 +446,8 @@
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div class="space-y-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="hdrBadgeMain" class="text-xs font-semibold px-2.5 py-0.5 rounded-lg leading-snug badge-done">v7.1.0 Publicado &middot; Papers 0, 0.1 &amp; 1 no Zenodo &middot; 0 Depend&ecirc;ncias Externas</span>
-            <span id="headerSubBadge" class="text-xs text-[var(--muted-foreground)]">C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA &middot; Commit eb455b7</span>
+            <span id="hdrBadgeMain" class="text-xs font-semibold px-2.5 py-0.5 rounded-lg leading-snug badge-done">v7.2.1 Publicado &middot; Papers 0, 0.1 &amp; 1 no Zenodo &middot; 0 Depend&ecirc;ncias Externas</span>
+            <span id="headerSubBadge" class="text-xs text-[var(--muted-foreground)]">C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA &middot; Release v7.2.1 (Paper 1: eb455b7)</span>
           </div>
           <h1 id="hdrTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
             ScarCodec &amp; Mixture of Scars &mdash; Consolidado, 25 Benchmarks Reais &amp; Roadmap
@@ -466,7 +474,7 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
         <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3">
           <div id="kpi1Label" class="text-xs text-[var(--muted-foreground)]">Paper 1 &amp; Stack Nativa</div>
-          <div class="text-xl font-bold tabular-nums mt-0.5">v7.1.0 &middot; 10 Papers</div>
+          <div class="text-xl font-bold tabular-nums mt-0.5">v7.2.1 &middot; 10 Papers</div>
           <div id="kpi1Sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">Paper 1 no Zenodo (v4.0.0) &middot; 8 F&iacute;sicas + v3 + IA</div>
         </div>
         <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3">
@@ -476,8 +484,8 @@
         </div>
         <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3">
           <div id="kpi3Label" class="text-xs text-[var(--muted-foreground)]">Gates Adversariais (HEAD)</div>
-          <div id="kpi3Val" class="text-xl font-bold tabular-nums mt-0.5">47.214 / 0 falhas</div>
-          <div id="kpiStressSub" class="text-xs text-[var(--muted-foreground)] mt-0.5">20/20 gates &middot; 1.018 checks &middot; ASan+UBSan</div>
+          <div id="kpi3Val" class="text-xl font-bold tabular-nums mt-0.5">47.393 / 0 falhas</div>
+          <div id="kpiStressSub" class="text-xs text-[var(--muted-foreground)] mt-0.5">21/21 gates &middot; 1.290 DRY &middot; CI macOS+Linux</div>
         </div>
         <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3">
           <div id="kpi4Label" class="text-xs text-[var(--muted-foreground)]">Placar nos Benchmarks</div>
@@ -786,7 +794,7 @@
         </div>
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5">
           <div id="rmKpi4Label" class="text-xs text-[var(--muted-foreground)]">Base Pronta Hoje</div>
-          <div id="rmKpi4Val" class="text-xl font-bold tabular-nums mt-0.5 text-[var(--success)]">v7.1.0 Publicado</div>
+          <div id="rmKpi4Val" class="text-xl font-bold tabular-nums mt-0.5 text-[var(--success)]">v7.2.1 Publicado</div>
           <div id="rmKpi4Sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">C11 &middot; Metal &middot; CUDA &middot; Papers 0, 0.1 &amp; 1</div>
         </div>
       </div>
@@ -1524,7 +1532,7 @@
         proof: "Zero releitura redundante de TA (de 20×–256× para 1×), s_yacc ativo em vocabulários > 65k (rows_per_tile=594 no lm_head), 1 MTLCommandBuffer/tok Zero-Sync e banda sustentada ~140–150 GB/s no M2 Pro",
         whyFit: "Beneficia simultaneamente o motor Titan em Apple Metal (quando O e r_s crescem) e o runner da PoC Qwen3-32B (com fusão QKV e GateUp+SwiGLU cortando 449 -> 257 GEMMs/token).",
         mathUsed: "Pré-estágio 1-TG (x_eq -> z_scar + x_rot em half4), encode_metal_oblique_proj_into (Zero-Sync), SCAR_MSL_E8_LUT_H4_STRIDE = 3u, FMA half4 por octade com promoção FP32 por bloco-64.",
-        caveat: "Manter compatibilidade 0-regressão (cos = 1,0000000) com os 20/20 gates de test_metal_phase1 no motor soberano MoS."
+        caveat: "Manter compatibilidade 0-regressão (cos = 1,0000000) com os 21/21 gates de test_metal_phase1 no motor soberano MoS."
       },
       {
         id: "rm_h1_metal_mmap_windows",
@@ -2823,13 +2831,13 @@
       document.getElementById("headerSubBadge").textContent = isEn
         ? (simpleMode
             ? "Measured on Apple Silicon & NVIDIA GPUs · 0 third-party libraries"
-            : "C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA · Commit eb455b7")
+            : "C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA · Release v7.2.1 (Paper 1: eb455b7)")
         : (simpleMode
             ? "Testado em Mac e placa NVIDIA · 0 bibliotecas de terceiros"
-            : "C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA · Commit eb455b7");
+            : "C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA · Release v7.2.1 (Paper 1: eb455b7)");
       document.getElementById("kpiStressSub").textContent = isEn
-        ? (simpleMode ? "Automated stress tests with 0 failures" : "20/20 gates · 1,018 checks · ASan+UBSan")
-        : (simpleMode ? "Testes automáticos de estresse sem erro" : "20/20 gates · 1.018 checks · ASan+UBSan");
+        ? (simpleMode ? "Automated stress tests with 0 failures" : "21/21 gates · 1,290 DRY · macOS+Linux CI")
+        : (simpleMode ? "Testes automáticos de estresse sem erro" : "21/21 gates · 1.290 DRY · CI macOS+Linux");
       document.getElementById("thBenchCol1").textContent = isEn ? "Consolidated Operator" : "Solução Consolidada";
       document.getElementById("thBenchCol2").textContent = isEn ? "What It Does" : "O que faz (em português simples)";
       document.getElementById("thBenchCol3").textContent = isEn
@@ -3503,8 +3511,16 @@
       setText("themeLabel", isDark ? "Escuro" : "Claro", isDark ? "Dark" : "Light");
 
       setText("hdrBadgeMain",
-        "v7.1.0 Publicado · Papers 0, 0.1 & 1 no Zenodo · 0 Dependências Externas",
-        "v7.1.0 Published · Papers 0, 0.1 & 1 on Zenodo · 0 Third-Party Dependencies");
+        "v7.2.1 Publicado · Papers 0, 0.1 & 1 no Zenodo · 0 Dependências Externas",
+        "v7.2.1 Published · Papers 0, 0.1 & 1 on Zenodo · 0 Third-Party Dependencies");
+      const qsEl = document.getElementById("topQuickstartBtn");
+      if (qsEl) {
+        qsEl.textContent = isEn ? "60s Quickstart (bench-file)" : "Guia Rápido 60s (bench-file)";
+        qsEl.setAttribute("href", isEn
+          ? "https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.md"
+          : "https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.pt.md");
+      }
+      setText("topSoftwareDoiBtn", "DOI de Software (v7.2.0)", "Software DOI (v7.2.0)");
       setText("hdrTitle",
         "ScarCodec & Mixture of Scars — Consolidado, 25 Benchmarks Reais & Roadmap",
         "ScarCodec & Mixture of Scars — Consolidated Benchmarks (25 Archives) & Roadmap");
@@ -3518,7 +3534,7 @@
       setText("kpi2Val", "25 / 25 arquivos", "25 / 25 archives");
       setText("kpi2Sub", "16 v2 + 9 Modern v3: JWST, eROSITA, O4a, Noto (82,85 MB)", "16 v2 + 9 Modern v3: JWST, eROSITA, O4a, Noto (82.85 MB)");
       setText("kpi3Label", "Gates Adversariais (HEAD)", "Adversarial Gates (HEAD)");
-      setText("kpi3Val", "47.214 / 0 falhas", "47,214 / 0 failures");
+      setText("kpi3Val", "47.393 / 0 falhas", "47,393 / 0 failures");
       setText("kpi4Label", "Placar nos Benchmarks", "Benchmark Scoreboard");
       setText("kpi4Sub", "Calculado ao vivo · Real vs. Sintético (Estresse/Controle)", "Live count · Real vs. Synthetic (Stress/Control)");
 
@@ -3539,7 +3555,7 @@
       setText("rmKpi3Label", "Negativos / Onde NÃO Usar", "Limits / Where NOT to Use");
       setText("rmKpi3Sub", "Limites honestos + o que usar no lugar", "Explicit boundaries + what to use instead");
       setText("rmKpi4Label", "Base Pronta Hoje", "Ready Foundation Today");
-      setText("rmKpi4Val", "v7.1.0 Publicado", "v7.1.0 Published");
+      setText("rmKpi4Val", "v7.2.1 Publicado", "v7.2.1 Published");
       setText("rmHorizonLabel", "Horizonte / Veredito:", "Horizon / Verdict:");
       setText("rmLayerLabel", "Camada:", "Layer:");
       setText("thRmCol1", "Horizonte & Camada", "Horizon & Layer");

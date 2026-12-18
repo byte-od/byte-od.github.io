@@ -1,6 +1,6 @@
 # Julio Cesar da Costa Reis Filho (Byte-OD) — Complete Scar-Cache & Scar Architecture Technical Dossier (llms-full.txt)
-> Comprehensive machine-readable specification of Scar-Cache / ScarCodec v7.1.0, Associative SCache O(1), and Mixture of Scars (MoS).
-> Paper 0 DOI: 10.5281/zenodo.25334547 | Paper 0.1 DOI: 10.5281/zenodo.25308166 | Paper 1 DOI: 10.5281/zenodo.25297999 | ORCID: 0009-0002-0030-5296 | Dashboard: https://byte-od.github.io/painel/ | Contact: reisfilho1116@gmail.com
+> Comprehensive machine-readable specification of Scar-Cache / ScarCodec v7.2.1, Associative SCache O(1), and Mixture of Scars (MoS).
+> Release: v7.2.1 | Software Archive DOI (v7.2.0): 10.5281/zenodo.25393860 | Paper 0 DOI: 10.5281/zenodo.25334547 | Paper 0.1 DOI: 10.5281/zenodo.25308166 | Paper 1 DOI: 10.5281/zenodo.25297999 | ORCID: 0009-0002-0030-5296 | Dashboard: https://byte-od.github.io/painel/ | Contact: reisfilho1116@gmail.com
 
 ## 1. Sovereign Native Stack (`native/` — Zero Third-Party Dependencies · Open-Core Apache-2.0)
 All active open-source core algorithms reside in `native/` (`C11/SIMD`, `Apple Metal Zero-Copy`, `NVIDIA CUDA 80GB C++20/PTX`) under **Apache-2.0**, linking exclusively against standard OS/GPU libraries with zero Python/PyTorch/NumPy runtime dependencies. Commercial industrial connectors (`IEC 61850`/`OPC-UA`/`SEG-Y`/`DICOM`/distributed cloud HTTP-Range), production security daemons (`eBPF`/`WAF`/`MCP`), RTOS/FPGA ports, and large-scale trained models are offered separately under Byte-OD commercial licensing:
@@ -13,15 +13,17 @@ All active open-source core algorithms reside in `native/` (`C11/SIMD`, `Apple M
   - Behrens-Scharf oblique projector `P_biorth` paired with fail-closed `Branch C` preserves target waveforms under narrowband detector lines and broadband jamming.
 - **Constant-Memory Associative `SCache O(1)` & `.uscar v2`**:
   - Fixed pre-allocated arena (`delta_bytes = 0` as sequence horizon `T -> infinity`) combining `Chunkwise WY` scans, dual biorthogonal poles, and modular `mmap` `.uscar v2` cartridges with `< 1 ms` surgical `0x00` erasure.
+- **Community Codec Packaging & CLI (`v7.2.1`)**:
+  - Zero-dependency fail-closed `.npy` v1/v2/v3 loader (`12` LE/BE dtypes, 1D–4D, Law-7 `0-ULP` `<f4`), magic-byte auto-detection (`FITS`, `NetCDF-3`, `.npy`; fail-closed on HDF5/NetCDF-4/CDF-5), single-command `scar-cli bench-file` (compression, CRC32, FP64 RMSE/Rel-RMSE/L_inf/SNR, `NaN`/zero-bleed, O(1) gather latency), `cmake --install` + `pkg-config` (`scar_codec.pc`, 9 self-contained public headers), and 60s EN/PT Quickstart (`docs/QUICKSTART_CODEC.md` / `docs/QUICKSTART_CODEC.pt.md`).
 - **Post-Backprop Geodesic AI Primitives (Paper 2 Track)**:
-  - Reversible symplectic Cayley-Woodbury flow (`O(1)` activations), `UVV(8,16)` Vernier Voronoi zero-shadow updates, `Riemannian Muon`, `Tsallis-1.5` (`Entmax-1.5` zero-Softmax), and `0x00` epistemic vacuum abstention.
+  - Reversible symplectic Cayley-Woodbury flow (`O(1)` activations), `UVV(8,16)` Vernier Voronoi zero-shadow updates, `Riemannian Muon`, `Tsallis-1.5` (`Entmax-1.5` zero-Softmax), 100% Post-Transformer `Noble-8 QMC` 128-bit readout (zero greedy `argmax`), expanded `SCache`/`.uscar v2` persistence in `.sfield.scar v9`, and `0x00` epistemic vacuum abstention.
 
 ## 2. Published Paper 1 — Verified Benchmarks Across 25 Public Physical Archives (1992–2026)
 - **Title**: *"Self-Contained Scientific Array Compression with O(1) Row-Strip Access, Built-In Bitmask Isolation, and Oblique Pre-Conditioning Across 25 Public Physical Archives (1992-2026)"*
 - **Zenodo Release**: Version `v4.0.0` (December 16, 2026) — **DOI `https://doi.org/10.5281/zenodo.25297999`**
 - **Single-Commit Reproducibility**: `https://github.com/byte-od/mixture-of-scars` at commit `eb455b7` (`paper_latex/paper1_scientific_scarcodec/reproducibility/`).
 - **Corpus**: `25` SHA-256-verified public physical archives (`82.85 MB` raw binary): `16` Classic v2 archives + `9` Modern Era v3 archives (NASA **JWST MIRI** 2D/3D, **SRG/eROSITA DR1**, **NOAA OISST v2.1**, **EarthScope 2024 Mw 7.5 Noto**, **LIGO O4a / GWTC-3**).
-- **Audit Gate**: `47,214` native assertions / `0` failures across C11/SIMD, Apple Metal, and NVIDIA CUDA targets.
+- **Audit Gate**: `21/21` scientific adversarial gates (**`47,393` native assertions / `0` failures** in `v7.2.1`; `47,214` at Paper 1 `eb455b7`), `22/22` C99 gates, `21/21` Apple Metal gates, CUDA `sm_80/89/120` Law-6 verification, and `1,290` DRY catalog symbols (`0` E3 debt), green across macOS Apple Silicon and Ubuntu x86_64 CI.
 - **Key Head-to-Head Findings**:
   1. **vs. `ZFP 1.0.1` (fixed-rate)**: ScarCodec VQ4 achieves lower RMSE on `7/8` Classic v2 (`1.10x–2.76x`) and `8/8` Modern v3 datasets (`1.40x–4.33x`), reaching `4.67x` lower RMSE and `157.2x` lower X-ray peak error on `SRG/eROSITA DR1 E8`, `6.23x` lower `float64` `LIGO O4a` error, and `0.000000 °C` land bleed on `NOAA OISST v2.1` (vs. `25.0–41.0 °C`).
   2. **Raw FITS NaN Preservation**: Preserves `100%` of raw 2D FITS `NaN` masks inside a single `O(1)`-seekable container on `4/4` raw 2D archives where `SPERR 0.8.5` aborts with `SIGABRT` on `5/5` raw-NaN files.
@@ -60,6 +62,9 @@ All active open-source core algorithms reside in `native/` (`C11/SIMD`, `Apple M
 ## 4. Author & Canonical Links
 - Author: Julio Cesar da Costa Reis Filho (Independent Researcher / Byte-OD)
 - ORCID: https://orcid.org/0009-0002-0030-5296
+- Latest Release (`v7.2.1`): https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1
+- 60-Second Quickstart (EN / PT-BR): https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.md | https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.pt.md
+- Software Archive Zenodo DOI (`v7.2.0`): https://doi.org/10.5281/zenodo.25393860
 - Paper 0 Zenodo DOI (v1.0.0): https://doi.org/10.5281/zenodo.25334547
 - Paper 0.1 Zenodo DOI (v1.0.0): https://doi.org/10.5281/zenodo.25308166
 - Paper 1 Zenodo DOI (v4.0.0): https://doi.org/10.5281/zenodo.25297999

@@ -31,9 +31,9 @@ export interface PortfolioInfo {
 
 export const PORTFOLIO_INFO_EN: PortfolioInfo = {
   name: 'Julio Cesar da Costa Reis Filho',
-  title: 'Independent Researcher — Scar-Cache, ScarCodec v7.1.0 & SCache O(1)',
+  title: 'Independent Researcher — Scar-Cache, ScarCodec v7.2.1 & SCache O(1)',
   subtitle:
-    'Independent researcher (Byte-OD, ORCID 0009-0002-0030-5296) creating Scar-Cache / ScarCodec v7.1.0 (zero-dependency native C11/SIMD, Apple Metal & CUDA, Paper 1 Zenodo DOI 10.5281/zenodo.25297999 across 25 public archives), Associative SCache O(1), Mixture of Scars (MoS), PointScarFlow v1.0, and AURA / System One.',
+    'Independent researcher (Byte-OD, ORCID 0009-0002-0030-5296) creating Scar-Cache / ScarCodec v7.2.1 (zero-dependency native C11/SIMD, Apple Metal & CUDA with .fits/.nc/.npy bench-file & pkg-config, Paper 1 Zenodo DOI 10.5281/zenodo.25297999 across 25 public archives, Software Archive v7.2.0 DOI 10.5281/zenodo.25393860), Associative SCache O(1), Mixture of Scars (MoS), PointScarFlow v1.0, and AURA / System One.',
   email: 'reisfilho1116@gmail.com',
   location: 'Global / Remote',
   github: 'https://github.com/byte-od',
@@ -46,9 +46,9 @@ export const PORTFOLIO_INFO_EN: PortfolioInfo = {
 
 export const PORTFOLIO_INFO_PT: PortfolioInfo = {
   name: 'Julio Cesar da Costa Reis Filho',
-  title: 'Pesquisador Independente — Scar-Cache, ScarCodec v7.1.0 & SCache O(1)',
+  title: 'Pesquisador Independente — Scar-Cache, ScarCodec v7.2.1 & SCache O(1)',
   subtitle:
-    'Pesquisador independente (Byte-OD, ORCID 0009-0002-0030-5296) criando o Scar-Cache / ScarCodec v7.1.0 (biblioteca nativa C11/SIMD, Apple Metal e CUDA sem dependências externas, Paper 1 Zenodo DOI 10.5281/zenodo.25297999 em 25 arquivos públicos), SCache Associativo O(1), Mixture of Scars (MoS), PointScarFlow v1.0 e AURA / System One.',
+    'Pesquisador independente (Byte-OD, ORCID 0009-0002-0030-5296) criando o Scar-Cache / ScarCodec v7.2.1 (biblioteca nativa C11/SIMD, Apple Metal e CUDA sem dependências externas com bench-file .fits/.nc/.npy e pkg-config, Paper 1 Zenodo DOI 10.5281/zenodo.25297999 em 25 arquivos públicos, Arquivo de Software v7.2.0 DOI 10.5281/zenodo.25393860), SCache Associativo O(1), Mixture of Scars (MoS), PointScarFlow v1.0 e AURA / System One.',
   email: 'reisfilho1116@gmail.com',
   location: 'Global / Remoto',
   github: 'https://github.com/byte-od',
@@ -157,13 +157,13 @@ export const PROJECTS_EN: ProjectData[] = [
   },
   {
     id: 'scarcodec-v6',
-    title: 'ScarCodec v7.1.0 & Paper 1 — Native C11/Metal/CUDA Scientific Compression (25 Archives)',
-    badge: '📡 Paper 1 Zenodo v4.0.0 · 25 Archives · 0.334 µs O(1)',
+    title: 'ScarCodec v7.2.1 & Paper 1 — Native C11/Metal/CUDA Scientific Compression (25 Archives)',
+    badge: '📡 Release v7.2.1 · Paper 1 Zenodo v4.0.0 · 0.334 µs O(1)',
     category: 'spatial_physical',
     featured: true,
-    specs: '25 SHA-256 Archives (82.85 MB) · 141.9 GB/s H100 · 0.000 °C Bleed · 47,214 Assertions',
+    specs: '25 SHA-256 Archives (82.85 MB) · 141.9 GB/s H100 · 0.000 °C Bleed · 47,393 Assertions',
     summary:
-      'Self-contained, zero-third-party-dependency native C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library published in Paper 1 (Zenodo DOI 10.5281/zenodo.25297999, commit eb455b7) across 25 SHA-256 public physical archives (1992–2026: JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a, Noto 2024).',
+      'Self-contained, zero-third-party-dependency native C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library (Release v7.2.1: .npy v1/v2/v3 loader, scar-cli bench-file, CMake install/pkg-config & 60s Quickstart) published in Paper 1 (Zenodo DOI 10.5281/zenodo.25297999, commit eb455b7) across 25 SHA-256 public physical archives (1992–2026: JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a, Noto 2024).',
     details: [
       '25 Public Physical Archives (16 Classic v2 + 9 Modern v3, 82.85 MB): ScarCodec VQ4 achieves lower RMSE than ZFP 1.0.1 fixed-rate on 7/8 Classic v2 (1.10x–2.76x) and 8/8 Modern v3 datasets (1.40x–4.33x), reaching 4.67x lower RMSE and 157.2x lower X-ray peak error on eROSITA DR1 E8, 6.23x lower float64 LIGO O4a error, and 0.000000 °C land bleed (vs. 40.0 °C on NOAA v2.1 and 25.0–41.0 °C on NOAA v2).',
       'Built-In NaN Bitmask & 0.334 µs O(1) mmap Seek: Preserves 100% of raw 2D FITS NaNs in a single O(1)-seekable ScarBlockViewV6 container on 4/4 raw 2D archives where SPERR 0.8.5 aborts with SIGABRT on 5/5 raw-NaN files.',
@@ -301,13 +301,13 @@ export const PROJECTS_PT: ProjectData[] = [
   },
   {
     id: 'scarcodec-v6',
-    title: 'ScarCodec v7.1.0 & Paper 1 — Compressão Científica Nativa C11/Metal/CUDA (25 Arquivos)',
-    badge: '📡 Paper 1 Zenodo v4.0.0 · 25 Arquivos · 0,334 µs O(1)',
+    title: 'ScarCodec v7.2.1 & Paper 1 — Compressão Científica Nativa C11/Metal/CUDA (25 Arquivos)',
+    badge: '📡 Release v7.2.1 · Paper 1 Zenodo v4.0.0 · 0,334 µs O(1)',
     category: 'spatial_physical',
     featured: true,
-    specs: '25 Arquivos SHA-256 (82,85 MB) · 141,9 GB/s H100 · 0,000 °C Sangramento · 47.214 Asserções',
+    specs: '25 Arquivos SHA-256 (82,85 MB) · 141,9 GB/s H100 · 0,000 °C Sangramento · 47.393 Asserções',
     summary:
-      'Biblioteca nativa C11/SIMD, Apple Metal Zero-Copy e NVIDIA CUDA sem dependências externas publicada no Paper 1 (Zenodo DOI 10.5281/zenodo.25297999, commit eb455b7) sobre 25 arquivos públicos de física SHA-256 (1992–2026: JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a e Noto 2024).',
+      'Biblioteca nativa C11/SIMD, Apple Metal Zero-Copy e NVIDIA CUDA sem dependências externas (Release v7.2.1: carregador .npy v1/v2/v3, scar-cli bench-file, CMake install/pkg-config e Guia Rápido de 60s) publicada no Paper 1 (Zenodo DOI 10.5281/zenodo.25297999, commit eb455b7) sobre 25 arquivos públicos de física SHA-256 (1992–2026: JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a e Noto 2024).',
     details: [
       '25 Arquivos Públicos de Física (16 Clássicos v2 + 9 Modernos v3, 82,85 MB): ScarCodec VQ4 supera o ZFP 1.0.1 (taxa fixa) em RMSE em 7/8 Clássicos v2 (1,10x–2,76x) e 8/8 Modernos v3 (1,40x–4,33x), atingindo 4,67x menor RMSE e 157,2x menor erro de pico em raios-X no eROSITA DR1 E8, 6,23x menor erro float64 no LIGO O4a e 0,000000 °C de sangramento continental (vs. 40,0 °C no NOAA v2.1 e 25,0–41,0 °C no NOAA v2).',
       'Máscara NaN Nativa & Busca O(1) mmap em 0,334 µs: Preserva 100% dos NaNs em 4/4 arquivos FITS 2D brutos em um único container ScarBlockViewV6 onde o SPERR 0.8.5 aborta com SIGABRT em 5/5 arquivos com NaN bruto.',

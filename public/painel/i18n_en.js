@@ -541,7 +541,7 @@ window.SCAR_PANEL_I18N_EN = {
       proof: "Zero redundant TA re-reads (from 20×–256× down to 1×), active s_yacc for vocab > 65k (rows_per_tile=594 on lm_head), 1 Zero-Sync MTLCommandBuffer/tok, and ~140–150 GB/s sustained bandwidth on M2 Pro",
       whyFit: "Simultaneously speeds up the sovereign Titan engine on Apple Metal (as O and r_s grow) and the Qwen3-32B PoC runner (with QKV + GateUp/SwiGLU fusion cutting 449 -> 257 GEMMs/token).",
       mathUsed: "1-TG pre-stage (x_eq -> z_scar + x_rot in half4), Zero-Sync encode_metal_oblique_proj_into, SCAR_MSL_E8_LUT_H4_STRIDE = 3u, octad half4 FMA with Block-64 FP32 promotion.",
-      caveat: "Must preserve 0-regression parity (cos = 1.0000000) across all 20/20 test_metal_phase1 gates on the sovereign MoS engine."
+      caveat: "Must preserve 0-regression parity (cos = 1.0000000) across all 21/21 test_metal_phase1 gates on the sovereign MoS engine."
     },
     rm_h1_metal_mmap_windows: {
       categoryLabel: "Hardware & Silicon",

@@ -74,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const featuredHighlights = [
     {
       href: '#painel',
-      label: lang === 'pt' ? 'Painel v7.1 & Paper 1' : 'Dashboard v7.1 & Paper 1',
+      label: lang === 'pt' ? 'Painel v7.2 & Paper 1' : 'Dashboard v7.2 & Paper 1',
       badge: 'ZENODO DOI',
       cta: lang === 'pt' ? 'Abrir painel' : 'Open dashboard',
       desc:
@@ -110,8 +110,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       label: lang === 'pt' ? 'Visão Geral & Paper 1' : 'Overview & Paper 1',
       desc:
         lang === 'pt'
-          ? 'ScarCodec v7.1.0 (C11/Metal/CUDA), DOI 10.5281/zenodo.25297999 & 25 arquivos'
-          : 'ScarCodec v7.1.0 (C11/Metal/CUDA), DOI 10.5281/zenodo.25297999 & 25 archives',
+          ? 'ScarCodec v7.2.1 (C11/Metal/CUDA), bench-file .fits/.nc/.npy & 25 arquivos'
+          : 'ScarCodec v7.2.1 (C11/Metal/CUDA), .fits/.nc/.npy bench-file & 25 archives',
       icon: Compass,
       tag: '00',
     },
@@ -150,8 +150,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       label: lang === 'pt' ? 'Ecossistema & Publicações' : 'Scar Ecosystem & Publications',
       desc:
         lang === 'pt'
-          ? 'ScarCodec v7.1, SCache O(1), MoS, PointScarFlow & System One'
-          : 'ScarCodec v7.1, O(1) SCache, MoS, PointScarFlow & System One',
+          ? 'ScarCodec v7.2.1, SCache O(1), MoS, PointScarFlow & System One'
+          : 'ScarCodec v7.2.1, O(1) SCache, MoS, PointScarFlow & System One',
       icon: GitBranch,
       tag: '04',
     },
@@ -232,7 +232,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </span>
                   </span>
                   <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest">
-                    SCAR-CACHE v7.1
+                    SCAR-CACHE v7.2.1
                   </span>
                 </div>
 
@@ -349,7 +349,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               href="#painel"
               className="px-2.5 py-1 rounded text-[#adff2f] font-semibold hover:bg-zinc-800 transition-colors"
             >
-              {lang === 'pt' ? 'Painel v7.1' : 'Dashboard v7.1'}
+              {lang === 'pt' ? 'Painel v7.2' : 'Dashboard v7.2'}
             </a>
             <a
               href={`${import.meta.env.BASE_URL}painel/?lang=${lang}`}

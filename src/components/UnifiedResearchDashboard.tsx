@@ -114,8 +114,8 @@ export const UnifiedResearchDashboard: React.FC<UnifiedResearchDashboardProps> =
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>
               {lang === 'pt'
-                ? '01. Painel Consolidado Scar-Cache · v7.1.0 · Papers 0, 0.1 & 1 Publicados no Zenodo'
-                : '01. Consolidated Scar-Cache Dashboard · v7.1.0 · Papers 0, 0.1 & 1 Published on Zenodo'}
+                ? '01. Painel Consolidado Scar-Cache · v7.2.1 · Papers 0, 0.1 & 1 Publicados no Zenodo'
+                : '01. Consolidated Scar-Cache Dashboard · v7.2.1 · Papers 0, 0.1 & 1 Published on Zenodo'}
             </span>
           </span>
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
@@ -147,13 +147,22 @@ export const UnifiedResearchDashboard: React.FC<UnifiedResearchDashboardProps> =
               <span>Paper 1 · 10.5281/zenodo.25297999</span>
             </a>
             <a
+              href="https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-300 hover:underline inline-flex items-center gap-1"
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>Release v7.2.1</span>
+            </a>
+            <a
               href="https://github.com/byte-od/mixture-of-scars/tree/eb455b7"
               target="_blank"
               rel="noopener noreferrer"
               className="text-zinc-400 hover:text-white inline-flex items-center gap-1"
             >
               <Github className="w-3.5 h-3.5" />
-              <span>eb455b7</span>
+              <span>Paper 1 · eb455b7</span>
             </a>
             <a
               href={`${fullPageUrl}?tab=${activeTab}&lang=${lang}`}
@@ -251,8 +260,8 @@ export const UnifiedResearchDashboard: React.FC<UnifiedResearchDashboardProps> =
         {!isLoaded && (
           <div className="px-6 py-10 text-center font-mono text-xs text-zinc-400">
             {lang === 'pt'
-              ? 'Carregando painel consolidado Scar-Cache v7.1.0...'
-              : 'Loading consolidated Scar-Cache v7.1.0 dashboard...'}
+              ? 'Carregando painel consolidado Scar-Cache v7.2.1...'
+              : 'Loading consolidated Scar-Cache v7.2.1 dashboard...'}
           </div>
         )}
         <iframe
@@ -260,8 +269,8 @@ export const UnifiedResearchDashboard: React.FC<UnifiedResearchDashboardProps> =
           src={initialSrcRef.current}
           title={
             lang === 'pt'
-              ? 'Painel Consolidado ScarCodec & Mixture of Scars v7.1.0'
-              : 'Consolidated ScarCodec & Mixture of Scars v7.1.0 Dashboard'
+              ? 'Painel Consolidado ScarCodec & Mixture of Scars v7.2.1'
+              : 'Consolidated ScarCodec & Mixture of Scars v7.2.1 Dashboard'
           }
           onLoad={() => {
             setIsLoaded(true);

@@ -100,14 +100,14 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'scarcodec-and-aura',
-    categoryEn: 'Paper 1 · ScarCodec v7.1.0 & SCache O(1)',
-    categoryPt: 'Paper 1 · ScarCodec v7.1.0 & SCache O(1)',
-    questionEn: 'How does ScarCodec v7.1.0 perform across the 25 public physical archives in Paper 1 (DOI 10.5281/zenodo.25297999)?',
-    questionPt: 'Como o ScarCodec v7.1.0 se sai nos 25 arquivos públicos de física do Paper 1 (DOI 10.5281/zenodo.25297999)?',
+    categoryEn: 'Paper 1 · ScarCodec v7.2.1 & SCache O(1)',
+    categoryPt: 'Paper 1 · ScarCodec v7.2.1 & SCache O(1)',
+    questionEn: 'How does ScarCodec v7.2.1 perform across the 25 public physical archives in Paper 1 (DOI 10.5281/zenodo.25297999)?',
+    questionPt: 'Como o ScarCodec v7.2.1 se sai nos 25 arquivos públicos de física do Paper 1 (DOI 10.5281/zenodo.25297999)?',
     directAnswerEn:
-      'Published on Zenodo as v4.0.0 (DOI 10.5281/zenodo.25297999, commit eb455b7), ScarCodec v7.1.0 is a zero-third-party-dependency native C11/SIMD, Apple Metal, and NVIDIA CUDA library validated across 25 SHA-256 public physical archives (82.85 MB, 1992–2026) with 47,214 native assertions and 0 failures.',
+      'Published on Zenodo as Paper 1 v4.0.0 (DOI 10.5281/zenodo.25297999, commit eb455b7) and shipped in Community Release v7.2.1 (with .npy v1/v2/v3 loader, scar-cli bench-file, CMake install/pkg-config & 60s Quickstart), ScarCodec is a zero-third-party-dependency native C11/SIMD, Apple Metal, and NVIDIA CUDA library validated across 25 SHA-256 public physical archives (82.85 MB, 1992–2026) with 21/21 adversarial gates / 47,393 native assertions and 0 failures.',
     directAnswerPt:
-      'Publicado no Zenodo como v4.0.0 (DOI 10.5281/zenodo.25297999, commit eb455b7), o ScarCodec v7.1.0 é uma biblioteca nativa em C11/SIMD, Apple Metal e NVIDIA CUDA sem dependências externas, validada em 25 arquivos públicos de física SHA-256 (82,85 MB, 1992–2026) com 47.214 asserções nativas e 0 falhas.',
+      'Publicado no Zenodo como Paper 1 v4.0.0 (DOI 10.5281/zenodo.25297999, commit eb455b7) e entregue na Release v7.2.1 (com carregador .npy v1/v2/v3, scar-cli bench-file, CMake install/pkg-config e Guia Rápido de 60s), o ScarCodec é uma biblioteca nativa em C11/SIMD, Apple Metal e NVIDIA CUDA sem dependências externas, validada em 25 arquivos públicos de física SHA-256 (82,85 MB, 1992–2026) com 21/21 gates adversariais / 47.393 asserções nativas e 0 falhas.',
     detailsEn: [
       '25 Public Archives (16 Classic v2 + 9 Modern v3): ScarCodec VQ4 achieves lower RMSE than ZFP 1.0.1 fixed-rate on 7/8 Classic v2 (1.10x–2.76x) and 8/8 Modern v3 datasets (1.40x–4.33x), reaching 4.67x lower RMSE and 157.2x lower X-ray peak error on SRG/eROSITA DR1 E8, 6.23x lower float64 LIGO O4a error, and 0.000000 °C land bleed (vs. 40.0 °C on NOAA v2.1 and 25.0–41.0 °C on NOAA v2).',
       'Built-In NaN Bitmask & 0.334 µs O(1) mmap Seek: Preserves 100% of raw 2D FITS NaNs in a single O(1)-seekable ScarBlockViewV6 container on 4/4 raw 2D archives where SPERR 0.8.5 aborts with SIGABRT on 5/5 raw-NaN files.',
@@ -126,12 +126,15 @@ const FAQ_ITEMS: FaqItem[] = [
     questionEn: 'Who created Scar-Cache and the Scar Architecture Ecosystem, and how can labs get in touch?',
     questionPt: 'Quem criou o Scar-Cache e o Ecossistema Scar, e como entrar em contato?',
     directAnswerEn:
-      'The entire Scar-Cache / ScarCodec v7.1.0 and Scar Architecture Ecosystem (SCache O(1), MoS, PointScarFlow v1.0, and AURA / System One) is independently authored by Julio Cesar da Costa Reis Filho (Byte-OD, ORCID 0009-0002-0030-5296, Paper 1 Zenodo DOI 10.5281/zenodo.25297999). Reach out directly at reisfilho1116@gmail.com.',
+      'The entire Scar-Cache / ScarCodec v7.2.1 and Scar Architecture Ecosystem (SCache O(1), MoS, PointScarFlow v1.0, and AURA / System One) is independently authored by Julio Cesar da Costa Reis Filho (Byte-OD, ORCID 0009-0002-0030-5296, Paper 1 Zenodo DOI 10.5281/zenodo.25297999, Software Archive v7.2.0 DOI 10.5281/zenodo.25393860). Reach out directly at reisfilho1116@gmail.com.',
     directAnswerPt:
-      'Todo o ecossistema Scar-Cache / ScarCodec v7.1.0 e Arquitetura de Cicatrizes (SCache O(1), MoS, PointScarFlow v1.0 e AURA / System One) é desenvolvido de forma independente por Julio Cesar da Costa Reis Filho (Byte-OD, ORCID 0009-0002-0030-5296, Paper 1 Zenodo DOI 10.5281/zenodo.25297999). Contato direto em reisfilho1116@gmail.com.',
+      'Todo o ecossistema Scar-Cache / ScarCodec v7.2.1 e Arquitetura de Cicatrizes (SCache O(1), MoS, PointScarFlow v1.0 e AURA / System One) é desenvolvido de forma independente por Julio Cesar da Costa Reis Filho (Byte-OD, ORCID 0009-0002-0030-5296, Paper 1 Zenodo DOI 10.5281/zenodo.25297999, Arquivo de Software v7.2.0 DOI 10.5281/zenodo.25393860). Contato direto em reisfilho1116@gmail.com.',
     detailsEn: [
       'Direct Email: reisfilho1116@gmail.com',
       'ORCID: https://orcid.org/0009-0002-0030-5296',
+      'Latest Release (v7.2.1): https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1',
+      '60-Second Quickstart (EN): https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.md',
+      'Software Archive Zenodo DOI (v7.2.0): https://doi.org/10.5281/zenodo.25393860',
       'Paper 1 Zenodo DOI (v4.0.0): https://doi.org/10.5281/zenodo.25297999',
       'Unified Research Dashboard: https://byte-od.github.io/painel/',
       'Canonical Open-Source Repository: https://github.com/byte-od/mixture-of-scars',
@@ -140,6 +143,9 @@ const FAQ_ITEMS: FaqItem[] = [
     detailsPt: [
       'E-mail Direto: reisfilho1116@gmail.com',
       'ORCID: https://orcid.org/0009-0002-0030-5296',
+      'Release Atual (v7.2.1): https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1',
+      'Guia Rápido de 60s (PT-BR): https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.pt.md',
+      'Arquivo de Software Zenodo DOI (v7.2.0): https://doi.org/10.5281/zenodo.25393860',
       'Paper 1 Zenodo DOI (v4.0.0): https://doi.org/10.5281/zenodo.25297999',
       'Painel Científico Unificado: https://byte-od.github.io/painel/',
       'Repositório Canônico de Código Aberto: https://github.com/byte-od/mixture-of-scars',
@@ -208,8 +214,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ lang }) => {
           <Sparkles className="w-3.5 h-3.5 text-[#38bdf8]" />
           <span>
             {lang === 'pt'
-              ? 'C11/Metal/CUDA Nativo (47.214 asserções) & Lab Físico'
-              : 'Native C11/Metal/CUDA (47,214 Assertions) & Physical Lab'}
+              ? 'C11/Metal/CUDA Nativo (21/21 gates · 47.393 asserções) & Lab Físico'
+              : 'Native C11/Metal/CUDA (21/21 gates · 47,393 Assertions) & Physical Lab'}
           </span>
         </div>
       </div>
@@ -296,8 +302,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ lang }) => {
           </div>
           <p className="text-xs text-zinc-400">
             {lang === 'pt'
-              ? 'Agentes de IA podem ingerir a especificação completa do ScarCodec v7.1.0, MoS e SCache O(1) via /llms.txt e /llms-full.txt.'
-              : 'AI agents can ingest the complete ScarCodec v7.1.0, MoS, and O(1) SCache specification via /llms.txt and /llms-full.txt.'}
+              ? 'Agentes de IA podem ingerir a especificação completa do ScarCodec v7.2.1, MoS e SCache O(1) via /llms.txt e /llms-full.txt.'
+              : 'AI agents can ingest the complete ScarCodec v7.2.1, MoS, and O(1) SCache specification via /llms.txt and /llms-full.txt.'}
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">

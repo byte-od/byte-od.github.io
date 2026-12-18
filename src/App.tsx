@@ -75,9 +75,27 @@ export default function App() {
           <div className="flex items-center gap-2.5 text-xs font-mono text-zinc-400 mb-6 flex-wrap">
             <span className="text-[#adff2f] font-bold">
               {lang === 'pt'
-                ? 'SCAR-CACHE · SCARCODEC v7.1.0 & SCACHE O(1) · 100% NATIVO C11 / METAL / CUDA'
-                : 'SCAR-CACHE · SCARCODEC v7.1.0 & O(1) SCACHE · 100% NATIVE C11 / METAL / CUDA'}
+                ? 'SCAR-CACHE · SCARCODEC v7.2.1 & SCACHE O(1) · 100% NATIVO C11 / METAL / CUDA'
+                : 'SCAR-CACHE · SCARCODEC v7.2.1 & O(1) SCACHE · 100% NATIVE C11 / METAL / CUDA'}
             </span>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-300 hover:underline font-semibold"
+            >
+              Release v7.2.1
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://doi.org/10.5281/zenodo.25393860"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-300 hover:text-white hover:underline"
+            >
+              {lang === 'pt' ? 'DOI de Software (v7.2.0)' : 'Software DOI (v7.2.0)'}
+            </a>
             <span aria-hidden="true">·</span>
             <a
               href="https://doi.org/10.5281/zenodo.25334547"
@@ -142,7 +160,7 @@ export default function App() {
             </p>
           </div>
 
-          {/* 4 Verified Native Scar-Cache Proof Metrics (Paper 1 eb455b7) */}
+          {/* 4 Verified Native Scar-Cache Proof Metrics (Paper 1 eb455b7 + Release v7.2.1) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-6 border-y border-zinc-800/80 my-8">
             <div>
               <div className="text-3xl font-bold font-mono text-[#adff2f] tabular-nums">
@@ -176,12 +194,12 @@ export default function App() {
             </div>
             <div>
               <div className="text-3xl font-bold font-mono text-[#c4b5fd] tabular-nums">
-                {lang === 'pt' ? '25 / 47,2k' : '25 / 47.2k'}
+                {lang === 'pt' ? '25 / 47,4k' : '25 / 47.4k'}
               </div>
               <div className="text-xs text-zinc-400 mt-1">
                 {lang === 'pt'
-                  ? 'Arquivos SHA-256 (82,85 MB) · 47.214 asserções (0 falhas)'
-                  : 'SHA-256 Archives (82.85 MB) · 47,214 Assertions (0 fails)'}
+                  ? 'Arquivos SHA-256 (82,85 MB) · 21/21 gates · 47.393 asserções (0 falhas)'
+                  : 'SHA-256 Archives (82.85 MB) · 21/21 gates · 47,393 Assertions (0 fails)'}
               </div>
             </div>
           </div>
@@ -204,6 +222,20 @@ export default function App() {
             >
               <ExternalLink className="w-4 h-4" />
               <span>{lang === 'pt' ? 'Abrir /painel/ em Tela Cheia' : 'Open /painel/ Full Screen'}</span>
+            </a>
+
+            <a
+              href={
+                lang === 'pt'
+                  ? 'https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.pt.md'
+                  : 'https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.md'
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-amber-300 text-xs font-mono font-bold rounded-lg border border-amber-300/50 hover:border-amber-300 transition-all flex items-center gap-2 cursor-pointer"
+            >
+              <Terminal className="w-4 h-4" />
+              <span>{lang === 'pt' ? 'Testar em 60s (Guia Rápido v7.2.1)' : 'Try in 60s (Quickstart v7.2.1)'}</span>
             </a>
 
             <a
@@ -275,7 +307,7 @@ export default function App() {
             </a>
           </div>
 
-          {/* Flagship Paper 1 Published & Scar-Cache v7.1.0 Card */}
+          {/* Flagship Paper 1 Published & Scar-Cache v7.2.1 Card */}
           <div className="relative mt-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-zinc-900/95 via-zinc-950 to-black border-2 border-[#adff2f]/70 shadow-[0_0_40px_rgba(173,255,47,0.14)] overflow-hidden">
             <div className="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 bg-[#adff2f]/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -285,8 +317,8 @@ export default function App() {
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg leading-snug text-[11px] font-mono font-bold bg-[#adff2f]/15 text-[#adff2f] border border-[#adff2f]/40 shadow-xs">
                     <Sparkles className="w-3.5 h-3.5 animate-pulse" />
                     {lang === 'pt'
-                      ? 'PUBLICADO (DEZ/2026) · PAPER 1 SCARCODEC v7.1.0 · ZENODO v4.0.0'
-                      : 'PUBLISHED (DEC 2026) · PAPER 1 SCARCODEC v7.1.0 · ZENODO v4.0.0'}
+                      ? 'RELEASE v7.2.1 · PAPER 1 PUBLICADO (ZENODO v4.0.0) · CI VERDE macOS + LINUX'
+                      : 'RELEASE v7.2.1 · PAPER 1 PUBLISHED (ZENODO v4.0.0) · macOS + LINUX CI GREEN'}
                   </span>
                   <a
                     href="https://doi.org/10.5281/zenodo.25297999"
@@ -296,6 +328,15 @@ export default function App() {
                   >
                     <FileText className="w-3 h-3" />
                     <span>DOI 10.5281/zenodo.25297999</span>
+                  </a>
+                  <a
+                    href="https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-mono text-amber-300 hover:underline bg-zinc-900 px-2.5 py-1 rounded border border-zinc-800"
+                  >
+                    <Terminal className="w-3 h-3" />
+                    <span>scar-cli bench-file (.fits/.nc/.npy) · pkg-config</span>
                   </a>
                 </div>
 
@@ -357,13 +398,27 @@ export default function App() {
                 </a>
 
                 <a
-                  href="https://github.com/byte-od/mixture-of-scars"
+                  href={
+                    lang === 'pt'
+                      ? 'https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.pt.md'
+                      : 'https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.md'
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-amber-300 font-mono text-xs font-bold border border-amber-300/40 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Terminal className="w-3.5 h-3.5" />
+                  <span>{lang === 'pt' ? 'Testar nos Seus Dados (60s)' : 'Test on Your Data (60s)'}</span>
+                </a>
+
+                <a
+                  href="https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-[#38bdf8] font-mono text-xs font-bold border border-[#38bdf8]/40 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Github className="w-3.5 h-3.5" />
-                  <span>{lang === 'pt' ? 'Código & Reprodutibilidade' : 'Code & Reproducibility'}</span>
+                  <span>{lang === 'pt' ? 'Release v7.2.1 & Código' : 'Release v7.2.1 & Code'}</span>
                 </a>
 
                 <a
@@ -516,8 +571,8 @@ export default function App() {
             </h2>
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
               {lang === 'pt'
-                ? 'Pesquisador independente (Byte-OD) e criador da arquitetura nativa ScarCodec v7.1.0 (C11/SIMD, Apple Metal Zero-Copy, NVIDIA CUDA), SCache Associativo O(1) (Δbytes = 0), Mixture of Scars (MoS), PointScarFlow 3D e AURA / System One. Paper 0 (DOI 10.5281/zenodo.25334547), Paper 0.1 (DOI 10.5281/zenodo.25308166) e Paper 1 (DOI 10.5281/zenodo.25297999) publicados no Zenodo (ORCID 0009-0002-0030-5296). Aberto a testes em dados reais de observatórios, clima, sismologia, telemetria, HPC e colaborações de P&D.'
-                : 'Independent researcher (Byte-OD) and creator of native ScarCodec v7.1.0 (C11/SIMD, Apple Metal Zero-Copy, NVIDIA CUDA), constant-memory O(1) SCache (Δbytes = 0), Mixture of Scars (MoS), PointScarFlow 3D, and AURA / System One. Paper 0 (DOI 10.5281/zenodo.25334547), Paper 0.1 (DOI 10.5281/zenodo.25308166), and Paper 1 (DOI 10.5281/zenodo.25297999) published on Zenodo (ORCID 0009-0002-0030-5296). Open to real-world data testing (observatories, climate, seismology, telemetry, HPC) and R&D collaborations.'}
+                ? 'Pesquisador independente (Byte-OD) e criador da arquitetura nativa ScarCodec v7.2.1 (C11/SIMD, Apple Metal Zero-Copy, NVIDIA CUDA), SCache Associativo O(1) (Δbytes = 0), Mixture of Scars (MoS, 100% Pós-Transformer Noble-8 QMC), PointScarFlow 3D e AURA / System One. Paper 0 (DOI 10.5281/zenodo.25334547), Paper 0.1 (DOI 10.5281/zenodo.25308166), Paper 1 (DOI 10.5281/zenodo.25297999) e Arquivo de Software v7.2.0 (DOI 10.5281/zenodo.25393860) publicados no Zenodo (ORCID 0009-0002-0030-5296). Aberto a testes em dados reais de observatórios, clima, sismologia, telemetria, raio-X/TC, HPC e colaborações de P&D.'
+                : 'Independent researcher (Byte-OD) and creator of native ScarCodec v7.2.1 (C11/SIMD, Apple Metal Zero-Copy, NVIDIA CUDA), constant-memory O(1) SCache (Δbytes = 0), Mixture of Scars (MoS, 100% Post-Transformer Noble-8 QMC), PointScarFlow 3D, and AURA / System One. Paper 0 (DOI 10.5281/zenodo.25334547), Paper 0.1 (DOI 10.5281/zenodo.25308166), Paper 1 (DOI 10.5281/zenodo.25297999), and Software Archive v7.2.0 (DOI 10.5281/zenodo.25393860) published on Zenodo (ORCID 0009-0002-0030-5296). Open to real-world data testing (observatories, climate, seismology, telemetry, X-ray/CT, HPC) and R&D collaborations.'}
             </p>
 
             <div className="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800/90 text-xs sm:text-sm text-zinc-300 leading-relaxed">
@@ -600,7 +655,35 @@ export default function App() {
               rel="noopener noreferrer"
               className="hover:text-[#adff2f] transition-colors"
             >
-              {lang === 'pt' ? 'Painel v7.1' : 'Dashboard v7.1'}
+              {lang === 'pt' ? 'Painel v7.2' : 'Dashboard v7.2'}
+            </a>
+            <a
+              href="https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-amber-300 transition-colors"
+            >
+              Release v7.2.1
+            </a>
+            <a
+              href={
+                lang === 'pt'
+                  ? 'https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.pt.md'
+                  : 'https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.md'
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#38bdf8] transition-colors"
+            >
+              {lang === 'pt' ? 'Guia 60s' : '60s Quickstart'}
+            </a>
+            <a
+              href="https://doi.org/10.5281/zenodo.25393860"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              {lang === 'pt' ? 'DOI de Software (v7.2.0)' : 'Software DOI (v7.2.0)'}
             </a>
             <a
               href="https://doi.org/10.5281/zenodo.25334547"

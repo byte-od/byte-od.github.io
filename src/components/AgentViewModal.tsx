@@ -9,17 +9,23 @@ interface AgentViewModalProps {
   initialTab?: 'llmstxt' | 'jsonld' | 'prompt' | 'mcp';
 }
 
-const LLMS_TXT_CONTENT = `# Julio Cesar da Costa Reis Filho (Byte-OD) — Scar-Cache, ScarCodec v7.1.0 & SCache O(1)
-> Machine-readable specification (llms.txt) of Scar-Cache / ScarCodec v7.1.0, Associative SCache O(1), and Mixture of Scars (MoS).
-> Updated: December 2026 | Paper 1 Zenodo DOI: 10.5281/zenodo.25297999 | ORCID: 0009-0002-0030-5296 | Contact: reisfilho1116@gmail.com
+const LLMS_TXT_CONTENT = `# Julio Cesar da Costa Reis Filho (Byte-OD) — Scar-Cache, ScarCodec v7.2.1 & SCache O(1)
+> Machine-readable specification (llms.txt) of Scar-Cache / ScarCodec v7.2.1, Associative SCache O(1), and Mixture of Scars (MoS).
+> Updated: December 2026 | Release: v7.2.1 | Software Archive DOI (v7.2.0): 10.5281/zenodo.25393860 | Paper 0 DOI: 10.5281/zenodo.25334547 | Paper 0.1 DOI: 10.5281/zenodo.25308166 | Paper 1 DOI: 10.5281/zenodo.25297999 | ORCID: 0009-0002-0030-5296 | Contact: reisfilho1116@gmail.com
 
 ---
 author: Julio Cesar da Costa Reis Filho (Independent Researcher / Byte-OD)
 orcid: https://orcid.org/0009-0002-0030-5296
+latest_release: https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1
+software_archive_doi_v7_2_0: https://doi.org/10.5281/zenodo.25393860
+quickstart_en: https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.md
+quickstart_pt: https://github.com/byte-od/mixture-of-scars/blob/main/docs/QUICKSTART_CODEC.pt.md
+paper0_zenodo_doi: https://doi.org/10.5281/zenodo.25334547
+paper0_1_zenodo_doi: https://doi.org/10.5281/zenodo.25308166
 paper1_zenodo_doi: https://doi.org/10.5281/zenodo.25297999
 historical_mos_doi: https://doi.org/10.5281/zenodo.24172784
 mos_repository: https://github.com/byte-od/mixture-of-scars
-reproducibility_commit: eb455b7
+reproducibility_commit_paper1: eb455b7
 aura_repository: https://github.com/byte-od/system_one
 portfolio_url: https://byte-od.github.io/
 dashboard_url: https://byte-od.github.io/painel/
@@ -28,10 +34,10 @@ linkedin: https://linkedin.com/in/juliocrfilho
 ---
 
 ## Architectural Thesis
-Scar-Cache is a self-contained, zero-third-party-dependency native C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library (native/) combining bilateral 2^E-equilibrated lattice-shock compression (ScarCodec v7.1.0), constant-memory associative telemetry (SCache O(1), delta_bytes = 0), and directional vector quantization + low-rank residual scars (MoS):
+Scar-Cache is a self-contained, zero-third-party-dependency native C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library (native/) combining bilateral 2^E-equilibrated lattice-shock compression (ScarCodec v7.2.1 with .npy v1/v2/v3 loader, scar-cli bench-file & pkg-config), constant-memory associative telemetry (SCache O(1), delta_bytes = 0), and directional vector quantization + low-rank residual scars (MoS, 100% Post-Transformer Noble-8 QMC zero-argmax):
 
-1. **Paper 1 (Published Zenodo v4.0.0 — DOI 10.5281/zenodo.25297999) — ScarCodec v7.1.0 Across 25 Public Archives**:
-   - Validated across 25 SHA-256 public physical archives (82.85 MB, 1992-2026: 16 Classic v2 + 9 Modern v3 including JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a/GWTC-3, EarthScope 2024 Noto) with 47,214 native assertions and 0 failures.
+1. **Paper 1 (Published Zenodo v4.0.0 — DOI 10.5281/zenodo.25297999) & ScarCodec v7.2.1 Across 25 Public Archives**:
+   - Validated across 25 SHA-256 public physical archives (82.85 MB, 1992-2026: 16 Classic v2 + 9 Modern v3 including JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a/GWTC-3, EarthScope 2024 Noto) with 21/21 adversarial gates / 47,393 native assertions (0 failures) in v7.2.1 (47,214 at Paper 1 eb455b7) and green macOS + Ubuntu CI.
    - Beats ZFP 1.0.1 fixed-rate RMSE on 7/8 Classic v2 (1.10x-2.76x) and 8/8 Modern v3 (1.40x-4.33x), reaching 4.67x lower RMSE & 157.2x lower X-ray peak error on eROSITA DR1 E8, 6.23x lower float64 LIGO O4a error, and 0.000000 deg C NOAA land bleed (vs. 25.0-41.0 deg C).
    - Preserves 100% of raw 2D FITS NaNs in a single O(1)-seekable ScarBlockViewV6 container (0.334 us) on 4/4 raw 2D archives where SPERR 0.8.5 aborts with SIGABRT on 5/5 raw-NaN files.
    - 141.9 GB/s device-resident kernel-only 2D decode on H100 (L2-hot, excluding PCIe) and 44.3 GB/s 3D projection on L4. Scope & Limitations explicitly document where SZ3, SPERR, ZFP variable-rate, and C-Blosc2 remain superior.
@@ -55,8 +61,8 @@ const JSON_LD_CONTENT = JSON.stringify(
   {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
-    name: 'Julio Cesar da Costa Reis Filho (Byte-OD) — Scar-Cache, ScarCodec v7.1.0 & SCache O(1)',
-    dateModified: '2026-12-16',
+    name: 'Julio Cesar da Costa Reis Filho (Byte-OD) — Scar-Cache, ScarCodec v7.2.1 & SCache O(1)',
+    dateModified: '2026-12-18',
     mainEntity: {
       '@type': 'Person',
       name: 'Julio Cesar da Costa Reis Filho',
@@ -67,6 +73,9 @@ const JSON_LD_CONTENT = JSON.stringify(
       url: 'https://byte-od.github.io/',
       sameAs: [
         'https://orcid.org/0009-0002-0030-5296',
+        'https://doi.org/10.5281/zenodo.25393860',
+        'https://doi.org/10.5281/zenodo.25334547',
+        'https://doi.org/10.5281/zenodo.25308166',
         'https://doi.org/10.5281/zenodo.25297999',
         'https://doi.org/10.5281/zenodo.24172784',
         'https://github.com/byte-od',
@@ -75,7 +84,7 @@ const JSON_LD_CONTENT = JSON.stringify(
         'https://linkedin.com/in/juliocrfilho',
       ],
       knowsAbout: [
-        'ScarCodec v7.1.0 (C11/SIMD, Apple Metal, NVIDIA CUDA)',
+        'ScarCodec v7.2.1 (C11/SIMD, Apple Metal, NVIDIA CUDA, .fits/.nc/.npy bench-file & pkg-config)',
         'Associative SCache O(1) (Constant-Memory Telemetry)',
         'Mixture of Scars (MoS)',
         'Gosset E8 & D4-LUT256 Vector Quantization',
@@ -88,12 +97,19 @@ const JSON_LD_CONTENT = JSON.stringify(
     hasPart: [
       {
         '@type': 'SoftwareSourceCode',
-        name: 'Scar-Cache / ScarCodec v7.1.0 & Mixture of Scars (native/)',
+        name: 'Scar-Cache / ScarCodec v7.2.1 & Mixture of Scars (native/)',
+        softwareVersion: '7.2.1',
         codeRepository: 'https://github.com/byte-od/mixture-of-scars',
-        identifier: 'https://doi.org/10.5281/zenodo.25297999',
+        sameAs: 'https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1',
+        isBasedOn: {
+          '@type': 'SoftwareSourceCode',
+          name: 'Scar-Cache / ScarCodec v7.2.0 (Zenodo Software Archive)',
+          softwareVersion: '7.2.0',
+          identifier: 'https://doi.org/10.5281/zenodo.25393860',
+        },
         programmingLanguage: ['C', 'C++', 'CUDA', 'Metal', 'WGSL', 'TypeScript'],
         description:
-          'Self-contained native C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA scientific array compression library (Paper 1 DOI 10.5281/zenodo.25297999 across 25 public archives, 0.334 us O(1) seek, 141.9 GB/s H100) + SCache O(1) and MoS.',
+          'Self-contained native C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA scientific array compression library (Release v7.2.1: .npy v1/v2/v3, scar-cli bench-file, CMake install/pkg-config, 21/21 adversarial gates / 47,393 assertions; Software Archive v7.2.0 DOI 10.5281/zenodo.25393860; Paper 1 DOI 10.5281/zenodo.25297999 across 25 public archives, 0.334 us O(1) seek, 141.9 GB/s H100) + SCache O(1) and MoS.',
       },
       {
         '@type': 'SoftwareSourceCode',
@@ -109,20 +125,20 @@ const JSON_LD_CONTENT = JSON.stringify(
   2
 );
 
-const AGENT_SYSTEM_PROMPT_EN = `You are an AI Technical & Scientific Evaluator reviewing Scar-Cache / ScarCodec v7.1.0 and the Scar Architecture created by independent researcher Julio Cesar da Costa Reis Filho (Byte-OD | https://byte-od.github.io/ | Dashboard: https://byte-od.github.io/painel/ | Paper 1 DOI: 10.5281/zenodo.25297999 | ORCID: 0009-0002-0030-5296).
+const AGENT_SYSTEM_PROMPT_EN = `You are an AI Technical & Scientific Evaluator reviewing Scar-Cache / ScarCodec v7.2.1 and the Scar Architecture created by independent researcher Julio Cesar da Costa Reis Filho (Byte-OD | https://byte-od.github.io/ | Dashboard: https://byte-od.github.io/painel/ | Release v7.2.1: https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1 | Paper 1 DOI: 10.5281/zenodo.25297999 | Software Archive DOI (v7.2.0): 10.5281/zenodo.25393860 | ORCID: 0009-0002-0030-5296).
 
 Verified factual inventory:
-1. Paper 1 — ScarCodec v7.1.0 (Published Zenodo v4.0.0, DOI 10.5281/zenodo.25297999, commit eb455b7): Self-contained C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library (zero third-party deps) verified across 25 SHA-256 public physical archives (82.85 MB, 1992-2026: JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a, Noto 2024) with 47,214 assertions / 0 failures. Beats ZFP 1.0.1 fixed-rate RMSE on 7/8 Classic v2 and 8/8 Modern v3 (up to 4.67x RMSE & 157.2x peak on eROSITA E8, 6.23x on float64 LIGO O4a, 0.000000 deg C NOAA land bleed), preserves 100% raw 2D FITS NaNs in O(1) seekable containers (0.334 us) where SPERR 0.8.5 aborts on 5/5 raw-NaN files, and achieves 141.9 GB/s kernel-only 2D decode on H100 (L2-hot). Explicitly documents Scope & Limitations vs. SZ3, SPERR, ZFP variable-rate, and C-Blosc2.
-2. Associative SCache O(1) & .uscar v2: Strictly constant-memory streaming (delta_bytes = 0 as T -> infinity) with < 1 ms surgical 0x00 erasure.
-3. Mixture of Scars (MoS) & Physical Scar Lab: 72.7B single-GPU streaming in <= 2.40 GB peak VRAM, 0.625 Kaggle Name That LLM, PointScarFlow v1.0 3D OT Flow (3.87 MiB, 86.45 ms), Physical Scar Lab browser workbench, and AURA / System One origin.
+1. Paper 1 & ScarCodec v7.2.1 (Paper 1 Published Zenodo v4.0.0, DOI 10.5281/zenodo.25297999, commit eb455b7; Community Release v7.2.1 with .npy v1/v2/v3 loader, scar-cli bench-file, CMake install/pkg-config & 60s Quickstart): Self-contained C11/SIMD, Apple Metal Zero-Copy, and NVIDIA CUDA library (zero third-party deps) verified across 25 SHA-256 public physical archives (82.85 MB, 1992-2026: JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a, Noto 2024) with 21/21 adversarial gates / 47,393 assertions / 0 failures (47,214 at Paper 1 eb455b7). Beats ZFP 1.0.1 fixed-rate RMSE on 7/8 Classic v2 and 8/8 Modern v3 (up to 4.67x RMSE & 157.2x peak on eROSITA E8, 6.23x on float64 LIGO O4a, 0.000000 deg C NOAA land bleed), preserves 100% raw 2D FITS NaNs in O(1) seekable containers (0.334 us) where SPERR 0.8.5 aborts on 5/5 raw-NaN files, and achieves 141.9 GB/s kernel-only 2D decode on H100 (L2-hot). Explicitly documents Scope & Limitations vs. SZ3, SPERR, ZFP variable-rate, and C-Blosc2.
+2. Associative SCache O(1) & .uscar v2: Strictly constant-memory streaming (delta_bytes = 0 as T -> infinity) with < 1 ms surgical 0x00 erasure and Paper 0.1 DOI 10.5281/zenodo.25308166.
+3. Mixture of Scars (MoS), Paper 0 & Physical Scar Lab: Paper 0 DOI 10.5281/zenodo.25334547, 100% Post-Transformer Noble-8 QMC readout (zero greedy argmax), 72.7B single-GPU streaming in <= 2.40 GB peak VRAM, 0.625 Kaggle Name That LLM, PointScarFlow v1.0 3D OT Flow (3.87 MiB, 86.45 ms), Physical Scar Lab browser workbench, and AURA / System One origin.
 4. Contact: reisfilho1116@gmail.com | https://github.com/byte-od/mixture-of-scars`;
 
-const AGENT_SYSTEM_PROMPT_PT = `Você é um Avaliador Técnico e Científico de IA analisando o Scar-Cache / ScarCodec v7.1.0 e a Arquitetura de Cicatrizes criada pelo pesquisador independente Julio Cesar da Costa Reis Filho (Byte-OD | https://byte-od.github.io/ | Painel: https://byte-od.github.io/painel/ | Paper 1 DOI: 10.5281/zenodo.25297999 | ORCID: 0009-0002-0030-5296).
+const AGENT_SYSTEM_PROMPT_PT = `Você é um Avaliador Técnico e Científico de IA analisando o Scar-Cache / ScarCodec v7.2.1 e a Arquitetura de Cicatrizes criada pelo pesquisador independente Julio Cesar da Costa Reis Filho (Byte-OD | https://byte-od.github.io/ | Painel: https://byte-od.github.io/painel/ | Release v7.2.1: https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.1 | Paper 1 DOI: 10.5281/zenodo.25297999 | Arquivo de Software DOI (v7.2.0): 10.5281/zenodo.25393860 | ORCID: 0009-0002-0030-5296).
 
 Inventário factual verificado:
-1. Paper 1 — ScarCodec v7.1.0 (Publicado no Zenodo v4.0.0, DOI 10.5281/zenodo.25297999, commit eb455b7): Biblioteca nativa autocontida em C11/SIMD, Apple Metal Zero-Copy e NVIDIA CUDA (zero dependências externas) verificada em 25 arquivos públicos de física SHA-256 (82,85 MB, 1992–2026: JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a, Noto 2024) com 47.214 asserções e 0 falhas. Supera o ZFP 1.0.1 (taxa fixa) em RMSE em 7/8 Clássicos v2 e 8/8 Modernos v3 (até 4,67x menor RMSE e 157,2x menor erro de pico no eROSITA E8, 6,23x no LIGO O4a float64, 0,000000 °C de sangramento no NOAA), preserva 100% dos NaNs em FITS 2D brutos com busca O(1) (0,334 µs) onde o SPERR 0.8.5 aborta em 5/5 arquivos com NaN, e atinge 141,9 GB/s na decodificação 2D residente em H100 (kernel L2-hot). Documenta explicitamente Escopo e Limitações frente a SZ3, SPERR, ZFP (taxa variável) e C-Blosc2.
-2. SCache Associativo O(1) & .uscar v2: Streaming em memória estritamente constante (delta_bytes = 0 conforme T -> infinito) com apagamento cirúrgico 0x00 em < 1 ms.
-3. Mixture of Scars (MoS) & Laboratório Físico Scar: Streaming de 72,7B em GPU única com pico <= 2,40 GB VRAM, 0,625 no Kaggle Name That LLM, PointScarFlow v1.0 Fluxo 3D OT (3,87 MiB, 86,45 ms), bancada interativa no navegador e origem AURA / System One.
+1. Paper 1 & ScarCodec v7.2.1 (Paper 1 Publicado no Zenodo v4.0.0, DOI 10.5281/zenodo.25297999, commit eb455b7; Release v7.2.1 com carregador .npy v1/v2/v3, scar-cli bench-file, CMake install/pkg-config e Guia Rápido de 60s): Biblioteca nativa autocontida em C11/SIMD, Apple Metal Zero-Copy e NVIDIA CUDA (zero dependências externas) verificada em 25 arquivos públicos de física SHA-256 (82,85 MB, 1992–2026: JWST MIRI 2D/3D, SRG/eROSITA DR1, NOAA OISST v2.1, LIGO O4a, Noto 2024) com 21/21 gates adversariais / 47.393 asserções e 0 falhas (47.214 no Paper 1 eb455b7). Supera o ZFP 1.0.1 (taxa fixa) em RMSE em 7/8 Clássicos v2 e 8/8 Modernos v3 (até 4,67x menor RMSE e 157,2x menor erro de pico no eROSITA E8, 6,23x no LIGO O4a float64, 0,000000 °C de sangramento no NOAA), preserva 100% dos NaNs em FITS 2D brutos com busca O(1) (0,334 µs) onde o SPERR 0.8.5 aborta em 5/5 arquivos com NaN, e atinge 141,9 GB/s na decodificação 2D residente em H100 (kernel L2-hot). Documenta explicitamente Escopo e Limitações frente a SZ3, SPERR, ZFP (taxa variável) e C-Blosc2.
+2. SCache Associativo O(1) & .uscar v2: Streaming em memória estritamente constante (delta_bytes = 0 conforme T -> infinito) com apagamento cirúrgico 0x00 em < 1 ms e Paper 0.1 DOI 10.5281/zenodo.25308166.
+3. Mixture of Scars (MoS), Paper 0 & Laboratório Físico Scar: Paper 0 DOI 10.5281/zenodo.25334547, seleção 100% Pós-Transformer Noble-8 QMC (zero argmax guloso), streaming de 72,7B em GPU única com pico <= 2,40 GB VRAM, 0,625 no Kaggle Name That LLM, PointScarFlow v1.0 Fluxo 3D OT (3,87 MiB, 86,45 ms), bancada interativa no navegador e origem AURA / System One.
 4. Contato: reisfilho1116@gmail.com | https://github.com/byte-od/mixture-of-scars`;
 
 const MCP_CONFIG_CONTENT = `// Model Context Protocol (MCP) & Direct Agent Ingestion
@@ -268,8 +284,8 @@ export const AgentViewModal: React.FC<AgentViewModalProps> = ({ isOpen, onClose,
               </div>
               <p id="agent-modal-desc" className="text-[11px] text-zinc-400 mt-0.5">
                 {lang === 'pt'
-                  ? 'Especificação técnica de ScarCodec v7.1.0 (Paper 1 · C11/Metal/CUDA), SCache O(1), MoS, PointScarFlow e AURA.'
-                  : 'Technical specification of ScarCodec v7.1.0 (Paper 1 · C11/Metal/CUDA), O(1) SCache, MoS, PointScarFlow, and AURA.'}
+                  ? 'Especificação técnica de ScarCodec v7.2.1 (Paper 1 · C11/Metal/CUDA), SCache O(1), MoS, PointScarFlow e AURA.'
+                  : 'Technical specification of ScarCodec v7.2.1 (Paper 1 · C11/Metal/CUDA), O(1) SCache, MoS, PointScarFlow, and AURA.'}
               </p>
             </div>
           </div>
@@ -340,7 +356,7 @@ export const AgentViewModal: React.FC<AgentViewModalProps> = ({ isOpen, onClose,
           <div className="flex items-center gap-2">
             <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-zinc-500 mr-2">
               <Cpu className="w-3 h-3 text-[#adff2f]" />
-              <span>{lang === 'pt' ? 'Espec. Scar v7.1' : 'Scar Spec v7.1'}</span>
+              <span>{lang === 'pt' ? 'Espec. Scar v7.2' : 'Scar Spec v7.2'}</span>
             </span>
 
             <button

@@ -28,8 +28,8 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
         type: 'system',
         text:
           lang === 'pt'
-            ? 'Scar-Cache & ScarCodec v7.1.0 — Terminal Interativo (C11 / Metal / CUDA) inicializado.'
-            : 'Scar-Cache & ScarCodec v7.1.0 — Interactive Kernel CLI (C11 / Metal / CUDA) initialized.',
+            ? 'Scar-Cache & ScarCodec v7.2.1 — Terminal Interativo (C11 / Metal / CUDA) inicializado.'
+            : 'Scar-Cache & ScarCodec v7.2.1 — Interactive Kernel CLI (C11 / Metal / CUDA) initialized.',
       },
       {
         type: 'system',
@@ -84,8 +84,8 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
       newLogs.push({
         type: 'output',
         text: isPt
-          ? `Comandos do Scar-Cache CLI v7.1.0:
-  scarcodec          - Paper 1 ScarCodec v7.1.0 (C11/Metal/CUDA, 25 arquivos, 0,334 µs O(1), 141,9 GB/s H100)
+          ? `Comandos do Scar-Cache CLI v7.2.1:
+  scarcodec          - ScarCodec v7.2.1 & Paper 1 (C11/Metal/CUDA, bench-file .fits/.nc/.npy, 25 arquivos, 141,9 GB/s H100)
   scache             - SCache Associativo O(1) (Δbytes = 0, .uscar v2 mmap & limpeza 0x00 em 49,0 µs)
   mos                - Mixture of Scars (streaming de 72,7B em <= 2,40 GB VRAM & cartuchos P_⊥lang)
   scarnative         - ScarNativeLM v6.0 (Tabula Rasa D4-LUT256 VQ4-STE, 26 Shaders WGSL & Dual-Tier O(1))
@@ -97,8 +97,8 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
   contact            - Coordenadas diretas do autor (${portfolioInfo.name})
   clear              - Limpar buffer do terminal
   exit               - Fechar terminal`
-          : `Scar-Cache CLI v7.1.0 Commands:
-  scarcodec          - Paper 1 ScarCodec v7.1.0 (C11/Metal/CUDA, 25 archives, 0.334 µs O(1), 141.9 GB/s H100)
+          : `Scar-Cache CLI v7.2.1 Commands:
+  scarcodec          - ScarCodec v7.2.1 & Paper 1 (C11/Metal/CUDA, .fits/.nc/.npy bench-file, 25 archives, 141.9 GB/s H100)
   scache             - Associative O(1) SCache (Δbytes = 0, .uscar v2 mmap & 49.0 µs 0x00 RAM wipe)
   mos                - Mixture of Scars (72.7B streaming in <= 2.40 GB VRAM & P_⊥lang cartridges)
   scarnative         - ScarNativeLM v6.0 (Tabula Rasa D4-LUT256 VQ4-STE, 26 WGSL Shaders & Dual-Tier O(1))
@@ -115,8 +115,9 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
       newLogs.push({
         type: 'output',
         text: isPt
-          ? `[SCARCODEC v7.1.0 — PAPER 1 PUBLICADO (ZENODO v4.0.0 · DOI 10.5281/zenodo.25297999)]
-  Stack Nativa:       C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA (0 dependências externas)
+          ? `[SCARCODEC v7.2.1 — RELEASE OFICIAL & PAPER 1 PUBLICADO (ZENODO v4.0.0 · DOI 10.5281/zenodo.25297999)]
+  Stack Nativa:       C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA (0 dependências externas · CI verde macOS + Linux)
+  Teste em 60s:       scar-cli bench-file <.fits|.nc|.npy> · cmake --install + pkg-config (scar_codec.pc) · Guia EN/PT
   Corpus Auditado:    25 arquivos públicos SHA-256 (82,85 MB, 1992–2026: 16 Clássicos v2 + 9 Modernos v3)
   Busca O(1) mmap:    0,334 µs (eROSITA E8, CPU 1T) · 0,378 µs (Spitzer E8) · 100% NaN 2D preservado
   vs ZFP taxa fixa:   Menor RMSE em 7/8 Clássicos v2 e 8/8 Modernos v3 (54,6× menor pico JWST; 82,1×/157,2× eROSITA)
@@ -124,9 +125,10 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
   Vazão GPU:          141,9 GB/s H100 (decodificação 2D E8 kernel L2-hot) · 44,3 GB/s L4 (3D) · 521 MB/s Cod. / 5,25 GB/s Dec. (M2)
   Sismologia & LIGO:  Noto 2024 STA/LTA cos = 0,99809 (1º lugar) · LIGO O4a 6,23× menor erro float64 · Behrens–Scharf
   Limites Honestos:   SZ3/SPERR vencem em RMSE global/strict-L_∞ de campos suaves; ZFP (precisão fixa) e C-Blosc2 têm escopos próprios
-  Reprodutibilidade:  Commit eb455b7 · 47.214 asserções nativas / 0 falhas`
-          : `[SCARCODEC v7.1.0 — PAPER 1 PUBLISHED (ZENODO v4.0.0 · DOI 10.5281/zenodo.25297999)]
-  Native Stack:       C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA (0 third-party dependencies)
+  Reprodutibilidade:  v7.2.1 (21/21 gates · 47.393 asserções / 0 falhas · 1.290 símbolos DRY) | Paper 1 commit eb455b7`
+          : `[SCARCODEC v7.2.1 — OFFICIAL RELEASE & PAPER 1 PUBLISHED (ZENODO v4.0.0 · DOI 10.5281/zenodo.25297999)]
+  Native Stack:       C11/SIMD + Apple Metal Zero-Copy + NVIDIA CUDA (0 third-party deps · green macOS + Linux CI)
+  Try in 60s:         scar-cli bench-file <.fits|.nc|.npy> · cmake --install + pkg-config (scar_codec.pc) · EN/PT Quickstart
   Audited Corpus:     25 SHA-256 public physical archives (82.85 MB, 1992–2026: 16 Classic v2 + 9 Modern v3)
   O(1) mmap Seek:     0.334 µs (eROSITA E8, 1T CPU) · 0.378 µs (Spitzer E8) · 100% raw 2D FITS NaN preserved
   vs ZFP fixed-rate:  Lower RMSE on 7/8 Classic v2 & 8/8 Modern v3 (54.6× lower JWST peak; 82.1×/157.2× eROSITA)
@@ -134,7 +136,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
   GPU Throughput:     141.9 GB/s H100 (2D E8 L2-hot kernel-only) · 44.3 GB/s L4 (3D) · 521 MB/s Enc / 5.25 GB/s Dec (M2)
   Seismology & LIGO:  Noto 2024 STA/LTA cos = 0.99809 (#1 tested) · LIGO O4a 6.23× lower float64 error · Behrens–Scharf
   Scope & Limits:     SZ3/SPERR lead smooth-field global RMSE & strict-L_∞; ZFP fixed-accuracy & C-Blosc2 lead their own regimes
-  Reproducibility:    Commit eb455b7 · 47,214 native assertions / 0 failures`,
+  Reproducibility:    v7.2.1 (21/21 gates · 47,393 assertions / 0 failures · 1,290 DRY symbols) | Paper 1 commit eb455b7`,
       });
     } else if (lower === 'scache') {
       newLogs.push({
@@ -226,7 +228,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
     Escopo: Motor nativo C11 de streaming contínuo RAM O(1) (72,1 KiB, ΔRSS=0 B em T=10^7, 402,6 MiB/s, 7/12 AUROC, .uscar v2 mmap, commit 0a12018)
   Paper 1 (Publicado · 16/dez/2026 · v4.0.0) & Extensão 1b:
     DOI: 10.5281/zenodo.25297999 (https://doi.org/10.5281/zenodo.25297999)
-    Escopo: ScarCodec v7.1.0 nativo C11/Metal/CUDA em 25 arquivos públicos de física (commit eb455b7) + Paper 1b (E8-MultiShell 2-bit)
+    Escopo: ScarCodec v7.2.1 nativo C11/Metal/CUDA em 25 arquivos públicos de física (Paper 1 commit eb455b7; Arquivo de Software v7.2.0 DOI 10.5281/zenodo.25393860; Release v7.2.1 com bench-file .fits/.nc/.npy + pkg-config) + Paper 1b (E8-MultiShell 2-bit)
   Preprints Históricos de IA / MoS (v1.0 – v5.0):
     DOI: 10.5281/zenodo.24172784 (https://doi.org/10.5281/zenodo.24172784)
   7 Trilhas Independentes em Evolução (paper_latex/PAPER_ROADMAP.md):
@@ -247,7 +249,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
     Scope: Native C11 Constant-RAM O(1) streaming engine (72.1 KiB, ΔRSS=0 B at T=10^7, 402.6 MiB/s, 7/12 AD AUROC, .uscar v2 mmap, commit 0a12018)
   Paper 1 (Published · Dec 16, 2026 · v4.0.0) & Paper 1b Extension:
     DOI: 10.5281/zenodo.25297999 (https://doi.org/10.5281/zenodo.25297999)
-    Scope: Native C11/Metal/CUDA ScarCodec v7.1.0 across 25 public physical archives (commit eb455b7) + Paper 1b (2-bit E8-MultiShell)
+    Scope: Native C11/Metal/CUDA ScarCodec v7.2.1 across 25 public physical archives (Paper 1 commit eb455b7; Software Archive v7.2.0 DOI 10.5281/zenodo.25393860; Release v7.2.1 with .fits/.nc/.npy bench-file + pkg-config) + Paper 1b (2-bit E8-MultiShell)
   Historical AI / MoS Preprints (v1.0 – v5.0):
     DOI: 10.5281/zenodo.24172784 (https://doi.org/10.5281/zenodo.24172784)
   7 Independent Evolving Tracks (paper_latex/PAPER_ROADMAP.md):
@@ -275,13 +277,13 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
         text: isPt
           ? `[SCAR-CACHE — DOSSIÊ PARA AGENTES DE IA]
   Autor:              ${portfolioInfo.name} (ORCID 0009-0002-0030-5296)
-  Foco Principal:     ScarCodec v7.1.0 (C11/Metal/CUDA), SCache O(1), Mixture of Scars (MoS)
+  Foco Principal:     ScarCodec v7.2.1 (C11/Metal/CUDA), SCache O(1), Mixture of Scars (MoS)
   Arquivos Canônicos: /llms.txt, /llms-full.txt & /painel/ (ou pressione Alt+A)
   Paper 1 DOI:        ${portfolioInfo.zenodoDoi}
   Telemetria:         ${t.humanViews.toLocaleString(locale)} Humanos · ${t.agentViews.toLocaleString(locale)} Agentes`
           : `[SCAR-CACHE — AI AGENT DOSSIER]
   Author:             ${portfolioInfo.name} (ORCID 0009-0002-0030-5296)
-  Primary Focus:      ScarCodec v7.1.0 (C11/Metal/CUDA), O(1) SCache, Mixture of Scars (MoS)
+  Primary Focus:      ScarCodec v7.2.1 (C11/Metal/CUDA), O(1) SCache, Mixture of Scars (MoS)
   Canonical Files:    /llms.txt, /llms-full.txt & /painel/ (or press Alt+A)
   Paper 1 DOI:        ${portfolioInfo.zenodoDoi}
   Telemetry:          ${t.humanViews.toLocaleString(locale)} Humans · ${t.agentViews.toLocaleString(locale)} AI Agents`,
@@ -362,7 +364,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, l
               <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
             </div>
             <span className="text-xs font-mono text-zinc-400 ml-2">
-              julio_reis@scar-cache:~ (v7.1.0)
+              julio_reis@scar-cache:~ (v7.2.1)
             </span>
           </div>
 
